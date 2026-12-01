@@ -43,11 +43,12 @@ When an endpoint was down for a while, use **Resend failed events** in the actio
 <img src="images/feature-webhooks-7.png" alt="Resend failed events" class="img-thumbnail" />
 
 - Each event is sent once, without retries. Failed resends are listed as new send attempts.
+- Events that are still being retried automatically are skipped, so that they are not delivered twice. A failed event is retried until it has more than `MaxSendAttemptCount` attempts (5 by default, set with `Configuration.Webhooks.MaxSendAttemptCount`), with a longer wait before each retry. Until its retries are used up, an event is resent only when its last attempt is older than the longest of these waits (16 minutes with the default settings).
 - Up to 500 events are queued in one run (`AppWebhookConsts.MaxFailedEventResendCount`). If more failed, the result tells you how many were left; run it again after the queued ones have been sent. Events that were just tried move to the end of the line, so the next run picks up the rest even if the endpoint keeps rejecting the first ones.
 - The range goes back at most 30 days (`AppWebhookConsts.MaxFailedEventResendDays`). An earlier start date sent to the API is moved up to that limit.
 - The subscription must be active.
 
-An event can arrive more than once: the original send may still be retrying, or you may resend it again, for example by running **Resend failed events** a second time before the queued sends have run. The `Id` in the payload is the id of the webhook event and stays the same on every resend, so use it to ignore duplicates on your endpoint.
+An event can still arrive more than once, for example when you run **Resend failed events** a second time before the queued sends have run, or resend a single attempt while the original send is still retrying. The `Id` in the payload is the id of the webhook event and stays the same on every resend, so use it to ignore duplicates on your endpoint.
 
 This action requires the `Pages.Administration.Webhook.ResendWebhook` permission, the same one used to resend a single attempt.
 
