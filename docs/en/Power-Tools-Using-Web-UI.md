@@ -59,7 +59,7 @@ The Entity Information step defines the entity-level settings:
 5. **Base Class:** The entity base class, such as `Entity`, `AuditedEntity`, `CreationAuditedEntity`, or `FullAuditedEntity`.
 6. **Primary Key:** The primary key type.
 7. **Generate Overridable Entity:** Creates extension classes so custom code can survive re-generation.
-8. **Menu Position:** The application menu path for generated UI pages.
+8. **Menu Position:** The application menu path for generated UI pages: `main`, `admin`, a group path under the root menu such as `Catalog/Products`, or a group path under **Administration** such as `admin/Reports`. Click **Choose in menu** to pick the place in your project's menu instead. See [Choosing the Menu Location](#choosing-the-menu-location).
 9. **Create Excel Export Button:** Adds Excel export support.
 10. **Create Excel Import Button:** Adds Excel import support.
 11. **Track Entity History:** Enables entity history/audit support.
@@ -74,6 +74,23 @@ The Entity Information step defines the entity-level settings:
 > If you select both Host and Tenant, the generated entity is available in both sides.
 
 ![ASP.NET Zero Power Tools Entity Information](images/power-tools-entity-generation-entity-info-tab.png)
+
+### Choosing the Menu Location
+
+**Choose in menu** opens your project's menu, read from its navigation file: `app-navigation.service.ts` for Angular, `appNavigation.tsx` for React, or the area's `NavigationProvider` for MVC. The entity's menu item is shown where Power Tools will put it.
+
+Hover between two menu items to choose one of these:
+
+* **Move here:** Puts the menu item at that place.
+* **New group here:** Creates a group at that place and puts the menu item in it.
+
+The preview is produced by the same code that runs during generation, so the generated menu matches it. Power Tools can add items to the root menu, to **Administration**, and to the groups it can reach with a menu position, such as the groups it created itself, under the root menu or under **Administration**. ASP.NET Zero's own groups (such as **Saas** and **Notifications**) are shown locked.
+
+A group created under **Administration** gives a menu position such as `admin/Reports`. The entity stays an Administration entity: its permissions, routes and pages are the same as with `admin`, only its menu item goes into the group.
+
+**Apply** fills **Menu Position** and stores the place as `MenuPlacement` in the entity JSON file, so the menu item stays there when you generate the entity again. **Use default position** removes the stored place. Typing a different **Menu Position** also removes it, because the place refers to an item of the previous group.
+
+> In React projects, a menu item placed this way goes exactly where you put it. Without a stored place, React puts generated items in a group named after their namespace.
 
 ## Properties Step
 

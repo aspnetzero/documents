@@ -28,7 +28,8 @@ JSON fields are case sensitive.
 | Name | Description |
 | --- | --- |
 | IsRegenerate | Set `true` if this entity was generated before. |
-| MenuPosition | Menu path for the generated page. Examples: `main`, `admin`, or a custom menu position. |
+| MenuPosition | Menu path for the generated page. Examples: `main`, `admin`, a custom menu position such as `Catalog/Products` (groups under the root menu), or `admin/Reports` (groups under Administration; the entity keeps the permissions and routes of `admin`). |
+| MenuPlacement | Optional. Where the menu item goes in its group (the group is set by `MenuPosition`): `{ "After": "Users" }` or `{ "Before": "Users" }`, using the name of another menu item of that group (see the note below the table). When `MenuPosition` creates a new group, the group is placed there instead and the menu item goes inside it. If the item is not found, or the value is `null`, the default position is used. **Choose in menu** in the web UI fills it for you. |
 | RelativeNamespace | Namespace of your entity, not including the project's root namespace. |
 | EntityName | Singular entity name. |
 | EntityNamePlural | Plural entity name. |
@@ -60,6 +61,8 @@ JSON fields are case sensitive.
 | NavigationProperties | Foreign key navigation properties. See **Navigation Properties Table**. |
 | NavigationPropertyOneToManyTables | Child entities for master-detail pages. |
 | EnumDefinitions | Enum definitions used by the entity. See **Enum Definitions Table**. |
+
+> In `MenuPlacement`, a menu item is referred to by its name: the `AppMenuItem` name in Angular, the `id` in React, and the last part of the page name in MVC. When two items of the same group have the same name, as the host and tenant dashboards do, write the name and the permission separated by a vertical bar, such as `{ "After": "Dashboard|Pages.Tenant.Dashboard" }`.
 
 ## Properties Table
 
@@ -114,6 +117,7 @@ JSON fields are case sensitive.
 {
   "IsRegenerate": false,
   "MenuPosition": "main",
+  "MenuPlacement": null,
   "RelativeNamespace": "Products",
   "EntityName": "Product",
   "EntityNamePlural": "Products",
