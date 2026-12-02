@@ -61,6 +61,7 @@ JSON fields are case sensitive.
 | NavigationProperties | Foreign key navigation properties. See **Navigation Properties Table**. |
 | NavigationPropertyOneToManyTables | Child entities for master-detail pages. |
 | EnumDefinitions | Enum definitions used by the entity. See **Enum Definitions Table**. |
+| DefaultSorting | Optional. Order of the list page, and of the lookups of entities that refer to this entity. See **Default Sorting Table**. |
 
 > In `MenuPlacement`, a menu item is referred to by its name: the `AppMenuItem` name in Angular, the `id` in React, and the last part of the page name in MVC. When two items of the same group have the same name, as the host and tenant dashboards do, write the name and the permission separated by a vertical bar, such as `{ "After": "Dashboard|Pages.Tenant.Dashboard" }`.
 
@@ -110,6 +111,17 @@ JSON fields are case sensitive.
 | Name | Enum name. |
 | Namespace | Enum namespace. |
 | EnumProperties | Enum members. Example: `"EnumProperties": [{ "Name": "Liquid", "Value": 1 }]`. |
+
+## Default Sorting Table
+
+Each item of `DefaultSorting` is a sort column. The first item is the main sort column, and each next item orders the records that are equal in the items before it.
+
+| Name | Description |
+| --- | --- |
+| PropertyName | Column to sort by: `Id`, an audit column of the base class (`CreationTime` or `LastModificationTime`), or a property of the entity. File, JSON, list, and multilingual properties can't be used. |
+| Direction | `asc` or `desc`. The default is `asc`. |
+
+Items whose column can't be used are skipped with a warning during generation. When `DefaultSorting` is empty or missing, records are listed by `Id`. Example: `"DefaultSorting": [{ "PropertyName": "DisplayOrder", "Direction": "desc" }, { "PropertyName": "Name", "Direction": "asc" }]`. See [Default Sorting](Power-Tools-Using-Web-UI.md#default-sorting).
 
 ## Example JSON Input
 
@@ -215,6 +227,12 @@ JSON fields are case sensitive.
           "Value": 2
         }
       ]
+    }
+  ],
+  "DefaultSorting": [
+    {
+      "PropertyName": "Name",
+      "Direction": "asc"
     }
   ]
 }
