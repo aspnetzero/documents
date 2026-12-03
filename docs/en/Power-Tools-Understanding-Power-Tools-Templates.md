@@ -215,6 +215,10 @@ Placeholders are used to replace the content of the template. As you are familia
 | {{Is_Available_To_Tenant_Here}} | Is entity available to tenant |
 | {{Create_View_Only_Here}} | Is entity view only |
 | {{Create_Excel_Export_Here}} | Is entity excel export enabled |
+| {{Default_Sorting_Here}} | Default sort order of the list query, ending with `Id`, such as `DisplayOrder desc, Name asc, Id asc`. `id asc` when the entity has no default sorting |
+| {{Default_Sorting_OrderBy_Here}} | Sort calls of the Excel export query, from the default sorting of the entity and ending with `Id`, such as `.OrderByDescending(e => e.DisplayOrder).ThenBy(e => e.Name).ThenBy(e => e.Id)`. Empty when the entity has no default sorting |
+| {{Default_Sorting_Select_Here}} | Sort columns that the list query does not select yet, added to its projection |
+| {{NP_Lookup_Sorting_Here}} | Sort calls of a navigation property's lookup table, dropdown, and typeahead queries, from the default sorting of the foreign entity and ending with `Id`. Empty when the foreign entity has no default sorting |
 | {{Project_Version_Here}} | Project version |
 | {{Property_Name_Here}} | Property name |
 | {{Property_Type_Here}} | Property type |

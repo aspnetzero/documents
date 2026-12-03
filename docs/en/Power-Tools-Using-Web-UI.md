@@ -106,9 +106,37 @@ For each property, you can configure validation and UI behavior, including:
 * Advanced filtering.
 * Create/edit form visibility.
 
-The same step also lets you define enum types used by the entity.
+The same step also lets you define enum types used by the entity and the order in which its records are listed. See [Default Sorting](#default-sorting).
 
 ![ASP.NET Zero Power Tools Entity Property](images/power-tools-entity-generation-property-modal.png)
+
+### Default Sorting
+
+**Default Sorting** sets the order in which the entity's records are listed. Click **Add Sort Column**, then choose a column and **Ascending** or **Descending**. The first row (**Sort by**) is the main sort column. A **Then by** row orders the records that are equal in all the rows above it. Records that are equal in every row are ordered by `Id`. Use the arrows to reorder the rows and the delete button to remove one.
+
+You can sort by:
+
+* `Id`.
+* The audit columns of the base class: `CreationTime` for `CreationAuditedEntity`, and `CreationTime` and `LastModificationTime` for `AuditedEntity` and `FullAuditedEntity`.
+* The entity's properties, including enum properties and properties that are not shown on the list page (marked **not listed**). File, JSON, list, and multilingual properties can't be used. A selected column that can no longer be used, for example because its property became multilingual, is marked in the list and removed when you save the entity.
+
+![ASP.NET Zero Power Tools Default Sorting](images/power-tools-default-sorting.png)
+
+Power Tools uses the default sorting in three places:
+
+* **List page:** Records are listed in this order until a column header is clicked. Sort columns that are not shown on the list page are still used.
+* **Excel export:** The exported file lists the records in this order.
+* **Lookups of other entities:** When another entity has a navigation property to this entity, its lookup table, dropdown, or typeahead lists this entity's records in the same order.
+
+In the example above, categories are listed by `DisplayOrder` from highest to lowest, and categories with the same `DisplayOrder` are listed by name. The **Pick category** dialog of a product lists them in the same order:
+
+![ASP.NET Zero Power Tools Default Sorting in a Lookup Table](images/power-tools-default-sorting-lookup.png)
+
+The lookup methods are generated in the application service of the entity that has the navigation property. After you change the default sorting of an entity, generate the entities that refer to it again to update their lookups.
+
+Without a default sorting, the list page is ordered by `Id`, and the Excel export and lookups list the records in the order the database returns them.
+
+> If you customized the application service templates on the **Templates** page, add the `{{Default_Sorting_Here}}`, `{{Default_Sorting_Select_Here}}`, `{{Default_Sorting_OrderBy_Here}}`, and `{{NP_Lookup_Sorting_Here}}` placeholders to them to use the default sorting. See [Predefined Placeholders](Power-Tools-Understanding-Power-Tools-Templates.md#predefined-placeholders).
 
 ## Navigation Properties Step
 
