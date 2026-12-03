@@ -108,6 +108,8 @@ For each property, you can configure validation and UI behavior, including:
 
 The same step also lets you define enum types used by the entity.
 
+In the **Default Sorting** section of this step, you can choose the columns the entity's records are sorted by, each ascending or descending. The list page uses this order until the user sorts by a column, and the lookup tables and dropdowns of the entities that reference this entity list its records in the same order. For the columns you can use and the generated behavior, see the **Default Sorting Table** in the [Entity JSON Reference](Power-Tools-Creating-Entity-Json-File-Manually.md).
+
 ![ASP.NET Zero Power Tools Entity Property](images/power-tools-entity-generation-property-modal.png)
 
 ## Navigation Properties Step

@@ -61,6 +61,7 @@ JSON fields are case sensitive.
 | NavigationProperties | Foreign key navigation properties. See **Navigation Properties Table**. |
 | NavigationPropertyOneToManyTables | Child entities for master-detail pages. |
 | EnumDefinitions | Enum definitions used by the entity. See **Enum Definitions Table**. |
+| DefaultSorting | Default sort order of the entity's records. Optional. See **Default Sorting Table**. |
 
 > In `MenuPlacement`, a menu item is referred to by its name: the `AppMenuItem` name in Angular, the `id` in React, and the last part of the page name in MVC. When two items of the same group have the same name, as the host and tenant dashboards do, write the name and the permission separated by a vertical bar, such as `{ "After": "Dashboard|Pages.Tenant.Dashboard" }`.
 
@@ -110,6 +111,32 @@ JSON fields are case sensitive.
 | Name | Enum name. |
 | Namespace | Enum namespace. |
 | EnumProperties | Enum members. Example: `"EnumProperties": [{ "Name": "Liquid", "Value": 1 }]`. |
+
+## Default Sorting Table
+
+`DefaultSorting` is an optional list of sort columns. The columns are applied in the order they are written.
+
+| Name | Description |
+| --- | --- |
+| PropertyName | Column to sort by. Can be `Id`, an audit column of the base class, or a property whose type is `string`, `bool`, `byte`, `short`, `int`, `long`, `decimal`, `double`, `float`, `DateTime`, `Guid`, or an enum. |
+| Direction | `asc` or `desc`. Defaults to `asc`. |
+
+The audit columns depend on `BaseClass`: `CreationTime` for `CreationAuditedEntity`, and `CreationTime` and `LastModificationTime` for `AuditedEntity` and `FullAuditedEntity`. File, JSON object, list, and multilingual properties cannot be sort columns. A column that cannot be sorted is ignored, and Power Tools prints a warning while generating the entity.
+
+The default sorting is used in these places:
+
+* The list page shows the records in this order until the user sorts by a column.
+* The Excel export writes the records in this order.
+* Lookup tables and dropdowns of the entities that reference this entity list its records in the same order.
+
+Keep these points in mind:
+
+* `Id` is added as the last sort column when it is not in the list, so records with equal values keep the same order on every page.
+* A referencing entity reads this entity's JSON file when it is generated. After you change the default sorting, regenerate the entities that reference this one so that their lookup tables and dropdowns follow the new order.
+* If you customized the application service templates, the generated code keeps the previous order until you add the `{{Default_Sorting_Here}}`, `{{Default_Sorting_Select_Here}}`, `{{Default_Sorting_OrderBy_Here}}`, and `{{NP_Lookup_Sorting_Here}}` placeholders to your templates.
+* Without a default sorting, the list page is sorted by `Id`, and lookup tables and dropdowns are not sorted.
+
+Example: `"DefaultSorting": [{ "PropertyName": "DisplayOrder", "Direction": "desc" }, { "PropertyName": "Name" }]`.
 
 ## Example JSON Input
 
@@ -215,6 +242,12 @@ JSON fields are case sensitive.
           "Value": 2
         }
       ]
+    }
+  ],
+  "DefaultSorting": [
+    {
+      "PropertyName": "Name",
+      "Direction": "asc"
     }
   ]
 }
