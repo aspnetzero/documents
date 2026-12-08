@@ -52,7 +52,6 @@ ASP.NET Zero v16.0 upgrades the underlying ASP.NET Boilerplate packages to **ABP
 You can read the details here:
 
 - [ABP v12.0 Release Notes](https://github.com/aspnetzero/aspnetboilerplate/releases/tag/v12.0.0)
-- [ABP v12.1 Release Notes](https://github.com/aspnetzero/aspnetboilerplate/releases/tag/v12.1.0)
 
 ## 🔄 Upgrade Your Project with Power Tools
 
