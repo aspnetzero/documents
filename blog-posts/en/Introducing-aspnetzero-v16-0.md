@@ -59,13 +59,13 @@ Until now, moving a customized ASP.NET Zero project to a new release has been ma
 
 The upgrade compares three folders: the clean template your project started from, your project, and the clean template of the new release. Files that only ASP.NET Zero changed are updated, files that only you changed are left alone, and files that you both changed are merged. Only the edits that really overlap are handed back to you with conflict markers.
 
-![Power Tools upgrade analysis](/Images/Blog/power-tools-upgrade-04-analyze.png)
+![The upgrade summary in Power Tools](/Images/Blog/power-tools-upgrade-04-analyze.png)
 
 - **Safe to try:** Analysis, planning and every dry run are read-only. Changes are applied on a new git branch behind a backup tag, and a single click or command rolls them back.
 - **The clean templates come with your license:** Power Tools downloads both clean templates for you, named after your project. Your source code never leaves your machine.
 - **A readiness score** tells you how much manual work to expect before you change anything.
 - **Your own C# code too:** Migration rules find the places in your code that a release changed, and rewrite what can be rewritten safely, such as moved namespaces and renamed types.
-- **Ten guided steps in the UI, or one command per step** in the terminal. Both write the same files, so you can switch between them at any time.
+- **Five guided phases in the UI, or one command per step** in the terminal. The UI always shows the next thing to do, and everything left for you after the upgrade is gathered in one to-do list. Both write the same files, so you can switch between them at any time.
 
 To start, update Power Tools and run the upgrade from your project folder:
 

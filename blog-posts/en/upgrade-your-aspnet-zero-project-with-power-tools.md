@@ -9,7 +9,7 @@ A new release changes hundreds or thousands of files, and many of them are files
 
 Starting with [ASP.NET Zero v16.0](https://aspnetzero.com/blog/introducing-asp.net-zero-v16.0), **Power Tools upgrades your project for you**. In this post, we look at what the upgrade does, why it is safe to try, and how to use it step by step.
 
-![Power Tools upgrade analysis](/Images/Blog/power-tools-upgrade-04-analyze.png)
+![The upgrade summary in Power Tools](/Images/Blog/power-tools-upgrade-04-analyze.png)
 
 ## What Is the Upgrade?
 
@@ -73,7 +73,7 @@ The upgrade is part of the global tool only. It is not included in the Visual St
 
 ## Upgrading in the Power Tools UI
 
-The screenshots below come from a real run on **Acme.Helpdesk**, a customized Angular project upgraded from v15.4 to v15.5. The steps are the same for every release, including v16.0.
+The screenshots below come from a real run on **Acme.Helpdesk**, a customized Angular project upgraded from v15.4 to v15.5. The flow is the same for every release, including v16.0.
 
 Open a terminal in your project folder and run:
 
@@ -85,31 +85,37 @@ Power Tools opens in your browser on the **Upgrade** page. If Power Tools is alr
 
 ![Power Tools with the release badge in its header](/Images/Blog/power-tools-upgrade-00-power-tools.png)
 
-The upgrade page guides you through ten steps. The rail on the left shows your progress, and the console at the bottom shows the live log of whatever is running.
+The upgrade page follows the work in five phases: **Prepare**, **Review**, **Apply**, **Finish** and **Verify**. The bar at the top shows which phase you are in and what each phase is waiting for. The bar at the bottom always shows one button for the next thing to do, so you can go through the whole upgrade by clicking it. Below it, the activity bar shows the last line of whatever is running; click it to see the full log.
 
-### Step 1: License
+### Phase 1: Prepare
 
-If your project's `NuGet.Config` contains your license key, Power Tools signs you in with it. Otherwise, paste your license key and click **Sign in**. A card then shows your current version, the version you will upgrade to, and a button that downloads both clean templates.
+Prepare is a checklist of everything the upgrade needs before it changes anything:
 
-![The License step](/Images/Blog/power-tools-upgrade-01-license.png)
+- **License:** If your project's `NuGet.Config` contains your license key, Power Tools signs you in with it. Otherwise, paste your license key and click **Sign in**. Power Tools then shows the version your project is on and the version you will upgrade to.
+- **Clean templates:** With a license, click **Download both templates**. Power Tools detects your UI type, whether your project is a single solution, and the release your project was originally generated from. Click **Change…** only if the detection is wrong.
+- **Tools on this machine:** The tools that the **upgraded** project needs, such as the .NET SDK, Node.js, the package manager, `dotnet-ef` and git.
+- **Git working tree:** Apply refuses to run on top of uncommitted work, so Prepare tells you right away if there is any, and lists the changed files.
+- **Baseline build:** A build of your project as it is now, so that the upgrade can be compared with it later.
 
-### Step 2: Templates
+![The Prepare phase with the License item open](/Images/Blog/power-tools-upgrade-01-license.png)
 
-This step chooses the two clean templates. You can download them with your license, or point at folders that you already have. Check that **Version to use as the baseline** is the release your project was originally generated from. It is detected from your project, so you only need to change it if the detection is wrong.
+No license key, or do you already have the clean templates? Click **Skip and point at folders myself**, then choose the clean template your project started from and the target. Power Tools checks each folder and shows the version and the UI type it found there.
 
-![The Templates step](/Images/Blog/power-tools-upgrade-02-templates.png)
+![Choosing your own template folders](/Images/Blog/power-tools-upgrade-02-templates.png)
 
-### Step 3: Prerequisites
+**Tools on this machine** lists each tool next to the version installed on your machine. If something is missing, click **Install** on its row. The row shows the exact command before you run it. Node.js is never replaced: a new version is installed next to your existing one and used only by the upgrade.
 
-This step lists the tools that the **upgraded** project needs, such as the .NET SDK, Node.js, the package manager, `dotnet-ef` and git, next to the versions installed on your machine. If something is missing, click **Install** on its row. The row shows the exact command before you run it. Node.js is never replaced: a new version is installed next to your existing one and used only by the upgrade.
+We also recommend clicking **Record baseline** before you continue. After the upgrade, Verify compares the build and tests with this baseline and tells you exactly which warnings and errors the upgrade added.
 
-![The Prerequisites step](/Images/Blog/power-tools-upgrade-03-prerequisites.png)
+![The Prepare checklist with the tools, git and baseline checked](/Images/Blog/power-tools-upgrade-03-prerequisites.png)
 
-> **Tip:** Before you apply anything, open the **Validate** step, select **Save as the baseline** and click **Run validation**. After the upgrade, Validate compares the build and tests with this baseline and tells you exactly which warnings and errors the upgrade added.
+The analysis needs only the two clean templates. The tools and a clean working tree are what Apply needs, so you can fix them while you review. When the templates are ready, click **Analyze the project**.
 
-### Step 4: Analyze
+### Phase 2: Review
 
-Click **Run the analysis**. The upgrade compares the three folders and shows a **readiness score** between 0 and 100, together with the reasons that cost points:
+The analysis compares the three folders, builds the plan and opens **Review**. Nothing in your project changes yet. Review has four tabs.
+
+**Summary** answers the question "what will this do to my project?". It shows how many files differ, and splits them into files that are handled **automatically**, files that **need you**, and files that are **yours** and stay as they are. Click a card to see its files. Below the cards, the **readiness score** between 0 and 100 shows how much manual work to expect, together with the reasons that cost points:
 
 | Score | Meaning |
 |---|---|
@@ -118,61 +124,59 @@ Click **Run the analysis**. The upgrade compares the three folders and shows a *
 | 50–74 | Moderate manual work required |
 | below 50 | High-risk upgrade |
 
-Below the score, you see how many files you changed, how many can be merged automatically, how many need a decision, and how many package versions change. You can see this screen at the top of this post.
+The **Apply will** list shows what Apply is going to do: how many files take the new version, how many are merged with your changes, and how many package versions and migration rules are applied. You can see this screen at the top of this post.
 
 The first analysis of a large project takes a few minutes, because it reads three complete source trees. Later runs use a cache and are much faster.
 
-### Step 5: Plan
+Under **Advanced: what Apply may settle by itself**, four switches decide what is automatic: merging the files you both changed, replacing Power Tools generated files, updating package versions and following files that ASP.NET Zero moved. Leave them all on unless you have a reason to change them. If you change one, click **Rebuild the plan**.
 
-The plan is the list of things that **Apply** will do. Four switches decide what is automatic: three-way merging of conflicts, replacing Power Tools generated files, updating package versions and following files the template moved. Leave them all on unless you have a reason to change them, then click **Build the plan**.
+![The Summary tab with the plan options open](/Images/Blog/power-tools-upgrade-05-plan.png)
 
-![The Plan step](/Images/Blog/power-tools-upgrade-05-plan.png)
+**Rules** lists the migration rules of every release between your version and the target, in three groups: rules that run during Apply, rules that update your own C# code in Finish, and changes that only you can decide. You can turn off any automatic rule for your project, and it stays off when the plan is rebuilt.
 
-### Step 6: Rules
+![The Rules tab](/Images/Blog/power-tools-upgrade-06-rules.png)
 
-This step lists the migration rules of every release between your version and the target. Rules that run with Apply, semantic rules that run after Apply, and items that only you can decide are listed separately. You can turn off any automatic rule for your project.
+**Files** shows exactly what will happen to each file before anything changes. By default, the list shows the files that **need you**: files that you both changed, files that ASP.NET Zero may have moved, and generated files that were edited by hand. For each file, you can compare **yours with the target**, see **what you changed** in it, or see **what ASP.NET Zero changed** in it. The **Why ASP.NET Zero changed this file** panel lists the changes of the release behind the file.
 
-![The Rules step](/Images/Blog/power-tools-upgrade-06-rules.png)
+![The Files tab](/Images/Blog/power-tools-upgrade-07-review-files.png)
 
-### Step 7: Review Files
+**Packages** lists every package version that the upgrade changes.
 
-Here you can see exactly what will happen to each file before anything changes. By default, the list shows the files that **need attention**: conflicts, possible renames and files that only you changed. For each file, you can compare **your file with the target**, see **what you changed** in it, or see **what ASP.NET Zero changed** in it. The **Why ASP.NET Zero changed this file** panel lists the changes of the release behind the file.
+### Phase 3: Apply
 
-![The Review files step](/Images/Blog/power-tools-upgrade-07-review-files.png)
-
-### Step 8: Apply
-
-Click **Preview (dry run)** to see the result without changing anything, then click **Apply on a new branch**. A confirmation dialog shows exactly what will happen:
+Apply shows what it is going to do, and checks again that your working tree is clean, that the tools are ready and that you recorded a baseline. Click **Preview (dry run)** to see every change in the log without writing anything, then click **Apply on a new branch…**. A confirmation dialog shows exactly what will happen:
 
 ![The Apply confirmation dialog](/Images/Blog/power-tools-upgrade-09-apply-confirm.png)
 
-When Apply finishes, you are on the new `zero-upgrade/<from>-to-<to>` branch. Template changes and package updates are committed, and files that still contain conflict markers are left out of the commit on purpose, so `git status` shows exactly what is left. The **Left for you** list explains every item that the upgrade did not do, and the same list is saved as a checklist in `.zeroupgrade/manual-actions.md`.
+When Apply finishes, you are on the new `zero-upgrade/<from>-to-<to>` branch. Template changes and package updates are committed, and files that still contain conflict markers are left out of the commit on purpose, so `git status` shows exactly what is left. The result shows how many files still contain conflict markers, how many files were handed back to you whole, and how many items are still open. Everything that the upgrade did not do is waiting for you in Finish, and it is also saved as a checklist in `.zeroupgrade/manual-actions.md`.
 
-![The Apply step after the run](/Images/Blog/power-tools-upgrade-10-apply-done.png)
+![The Apply phase after the run](/Images/Blog/power-tools-upgrade-10-apply-done.png)
 
-### Step 9: Resolve
+### Phase 4: Finish
 
-The Resolve step lists the files that still contain conflict markers. For each conflict, you see **your version** and **ASP.NET Zero's version** side by side, and you choose **Yours**, **ASP.NET Zero's** or **Keep both**.
+Finish gathers everything that the upgrade left for you in a single to-do list: conflicts, files handed back whole, manual steps, committing your changes, and updating your own C# code. Select an item on the left, and work on it on the right. The list shows how many items are done.
 
-In the example below, the project added a `tickets` route, and ASP.NET Zero added the workflow routes in the same place. **Keep both** is the right choice here.
+For each conflict, you see **your version** and **ASP.NET Zero's version** side by side, and you choose **Use yours**, **Use ASP.NET Zero's** or **Keep both**. In the example below, the project added a `tickets` route, and ASP.NET Zero added the workflow routes in the same place. **Keep both** is the right choice here. **Save and next file** saves your choices and opens the next file with conflicts.
 
-![The Resolve step](/Images/Blog/power-tools-upgrade-11-resolve.png)
+![A conflict in the Finish phase](/Images/Blog/power-tools-upgrade-11-resolve.png)
 
-**Settle the ones that are not real disagreements** resolves, in one click, every conflict where both sides are the same, differ only in whitespace, or were changed by one side only. You can also resolve files in your own editor; the list updates either way. When you are done, commit your resolutions with git.
+**Settle the easy ones** resolves, in one click, every conflict where both sides are the same, differ only in whitespace, or were changed by one side only. You can also resolve files in your own editor; the list updates either way.
 
-Once the project builds again, go back to the **Rules** step and click **Apply semantic rules**. They update your own C# code for the new release, for example moved namespaces and renamed types, and list the places that you need to fix yourself, such as a changed method signature.
+Files handed back whole and manual steps come with an explanation of what to do and, where there is a file, a comparison with the target. Click **Mark as done** when you have made the change. When the conflicts are settled, the **Commit** item commits your resolutions on the upgrade branch.
 
-### Step 10: Validate
+Finally, once the project builds, **Your C# code** runs the semantic rules. They update your own C# code for the new release, for example moved namespaces and renamed types, and list the places that you need to fix yourself, such as a changed method signature. Click **Check what they would change** to see the changes first. The update makes its own commit behind a new backup tag, so it can be rolled back on its own.
 
-Finally, select what to run and click **Run validation**. Validate restores and builds the solution, runs the tests, and installs and builds the Angular, React or MVC frontend. It also checks two things that upgrades often break: an EF Core model snapshot that is older than the EF Core packages, and service proxies that are older than the services they call.
+### Phase 5: Verify
 
-If you saved a baseline, the result ends with a comparison of the warnings, errors and tests before and after the upgrade, and a **Clean** or **Regressions** verdict.
+Select what to run and click **Run validation**. Validation restores and builds the solution, runs the tests, and installs and builds the Angular, React or MVC frontend. It also checks two things that upgrades often break: an EF Core model snapshot that is older than the EF Core packages, and service proxies that are older than the services they call.
 
-![The Validate step](/Images/Blog/power-tools-upgrade-12-validate.png)
+If you recorded a baseline, the result ends with a comparison of the warnings, errors and tests before and after the upgrade, and a **Clean** or **Regressions** verdict. When the to-do list is done and the validation has run, Verify shows **Upgrade complete**, together with the git commands that merge the upgrade branch into your main branch.
+
+![The Verify phase](/Images/Blog/power-tools-upgrade-12-validate.png)
 
 ### Changed Your Mind? Roll Back
 
-If anything looks wrong, use **Roll back to the last backup** on the Apply step. The dialog shows how many upgrade commits will be undone, and if you made your own commits after the backup tag, it lists them first, because they would be lost too.
+If anything looks wrong, open the **Actions** menu at the top right and click **Roll back to the backup…**. The dialog shows how many upgrade commits will be undone, and if you made your own commits after the backup tag, it lists them first, because they would be lost too.
 
 ![The rollback confirmation dialog](/Images/Blog/power-tools-upgrade-13-rollback.png)
 
