@@ -405,7 +405,7 @@ The change logs in this page are just a summary of major changes. Detailed relea
 ## v6.8.0 (2019-03-14)
 
 * Added GraphQL integration.
-* Added Metronic [demo4](https://keenthemes.com/metronic/preview/?demo=demo4), [demo5](https://keenthemes.com/metronic/preview/?demo=demo5), [demo9](https://keenthemes.com/metronic/preview/?demo=demo9), [demo12](https://keenthemes.com/metronic/preview/?demo=demo12) themes.
+* Added Metronic demo4, demo5, demo9, demo12 themes.
 * Implemented Organization Unit Roles
 * Implemented importing users from excel/csv.
 * Added SMTP email support per tenant.
@@ -425,7 +425,7 @@ The change logs in this page are just a summary of major changes. Detailed relea
 
 ## v6.6 (2019-02-08)
 
-* Implemented Metronic [demo6](https://keenthemes.com/metronic/preview/?demo=demo6) and [demo10](https://keenthemes.com/metronic/preview/?demo=demo10) layouts.
+* Implemented Metronic demo6 and demo10 layouts.
 * Implemented refresh token for the Xamarin app.
 * Switched to Google OAuth2 from Google+ API.
 * Upgraded to ABP v4.2.
@@ -439,20 +439,20 @@ The change logs in this page are just a summary of major changes. Detailed relea
 
 ## v6.4 (2018-12-14)
 
-- Added different Metronic layout support ([demo7](https://keenthemes.com/metronic/preview/?demo=demo7) and [demo3](https://keenthemes.com/metronic/preview/?demo=demo3)).
+- Added different Metronic layout support (demo7 and demo3).
 - Added Twilio sms integration.
 - Bug fixes and enhancements.
 
 ## v6.3 (2018-11-20)
 
-- Added different Metronic layout support ([demo2](https://keenthemes.com/metronic/preview/?demo=demo2) and [demo11](https://keenthemes.com/metronic/preview/?demo=demo11))
+- Added different Metronic layout support (demo2 and demo11)
 - Implemented Entity History view per entity.
 - Upgraded to ABP v4.0.2.
 - Bug fixes and enhancements.
 
 ## v6.2 (2018-10-26)
 
-* Added different Metronic layout support ([default](https://keenthemes.com/metronic/preview/?demo=default) and [demo8](https://keenthemes.com/metronic/preview/?demo=demo8))
+* Added different Metronic layout support (default and demo8)
 * Upgraded to Angular v7.0.
 * Display cookie consent to users.
 * Upgraded to FontAwesome v5.

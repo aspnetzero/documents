@@ -1,6 +1,6 @@
 # Swagger UI
 
-[Swagger UI](http://swagger.io/swagger-ui/) is **integrated** to ASP.NET Zero but **disabled by default**. Swagger UI configuration is located in
+[Swagger UI](https://swagger.io/swagger-ui/) is **integrated** to ASP.NET Zero but **disabled by default**. Swagger UI configuration is located in
 **S**<span class="auto-style3">tartup</span> class in the **.Web** project. You can enable it by just uncommenting the related lines:
 
 In Startup.**ConfigureServices** method, enable the following line:

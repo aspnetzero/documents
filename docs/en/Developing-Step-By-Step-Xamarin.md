@@ -1212,7 +1212,7 @@ below:
 ```
 
 The text of button is fa-trash. This is a Font Awesome text. You can
-find other Font Awesome icons here: <http://fontawesome.io/icons/>
+find other Font Awesome icons here: <https://fontawesome.io/icons/>
 
 The command property of **IconButton** is a bit different than usual
 binding. The reason is **DeletePhoneNumberCommand** is not in

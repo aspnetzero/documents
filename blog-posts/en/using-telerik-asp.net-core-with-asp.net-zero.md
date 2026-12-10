@@ -22,7 +22,7 @@ The easiest way to add the Telerik NuGet feed to Visual Studio if you have purch
 
 * If you miss to set up the NuGet feed on login, go to the Progress Control Panel options and scroll to **NUGET SETTINGS**. Enter your Telerik credentials and click the **Save and Close** button.
 
-> You can find the more installation details from [here](https://docs.telerik.com/aspnet-core/getting-started/first-steps).
+> You can find the more installation details from [here](https://www.telerik.com/aspnet-core-ui/documentation/getting-started-core/first-steps).
 
 ### Adding Telerik UI to your Asp.Net Zero Project
 

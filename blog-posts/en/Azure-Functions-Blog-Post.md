@@ -13,9 +13,9 @@ In this guide, you’ll learn how to **integrate Azure Functions with ASP.NET Ze
 
 Start by adding a new **Azure Functions** project to your existing ASP.NET Zero solution. Since ASP.NET Zero is currently based on **.NET 9**, make sure to select the .NET 9 framework during the project setup.
 
-![Creating an Azure Function Project in .NET 9](./images/Blog/add-azure-funciton-project-step-1.jpg "Creating Azure Function Project")
+![Creating an Azure Function Project in .NET 9](/Images/Blog/add-azure-funciton-project-step-1.jpg "Creating Azure Function Project")
 
-![Choosing the .NET Framework for Azure Functions](./images/Blog/add-azure-funciton-project-step-2.jpg "Selecting .NET 9 Framework for Azure Functions")
+![Choosing the .NET Framework for Azure Functions](/Images/Blog/add-azure-funciton-project-step-2.jpg "Selecting .NET 9 Framework for Azure Functions")
 
 Once your function project is created, running it will expose an HTTP endpoint (e.g., `http://localhost:7154/api/Function1`) that returns a static message.
 

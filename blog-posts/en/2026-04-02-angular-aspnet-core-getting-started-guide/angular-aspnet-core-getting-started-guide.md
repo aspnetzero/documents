@@ -378,6 +378,6 @@ Now that your Angular + ASP.NET Core project is up and running, here are some ne
 
 - **Add authentication:** If you went with the manual setup or VS template, check out the [ASP.NET Core Identity documentation](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity) to add login and registration.
 - **Explore ASP.NET Zero:** If you are interested in the enterprise approach, [contact](https://aspnetzero.com/contact) ASP.NET Zero Team and explore the [documentation](https://docs.aspnetzero.com/). The Angular getting started guide will have you running in under 10 minutes.
-- **Try Power Tools:** If you are already using ASP.NET Zero, generate your first entity with [Power Tools](https://docs.aspnetzero.com/development-guide/rad-tool) and see how much time it saves.
+- **Try Power Tools:** If you are already using ASP.NET Zero, generate your first entity with [Power Tools](https://docs.aspnetzero.com/aspnet-core-angular/latest/Rapid-Application-Development) and see how much time it saves.
 
 Building enterprise applications is hard. Choosing the right foundation makes it significantly easier. Whether you start from scratch or stand on the shoulders of a mature framework, Angular and ASP.NET Core together give you a rock-solid stack for 2026 and beyond.

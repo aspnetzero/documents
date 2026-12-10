@@ -27,7 +27,7 @@ You can navigate users to the dynamic property value management page using React
 /app/admin/dynamic-entity-property-value/manage-all/:entityFullName/:rowId
 ```
 
-Here's an example of adding a "Dynamic Properties" action to a user's action menu in [users/index.tsx](../src/pages/admin/users/index.tsx):
+Here's an example of adding a "Dynamic Properties" action to a user's action menu in `src/pages/admin/users/index.tsx`:
 
 ```tsx
 import { useNavigate } from "react-router-dom";
@@ -88,7 +88,7 @@ const UsersPage: React.FC = () => {
 
 ### Using DynamicPropertyValueManager Component Directly
 
-You can also use the `DynamicPropertyValueManager` component directly in a modal or inline. The component is located at [DynamicPropertyValueManager.tsx](../src/pages/admin/dynamic-properties/dynamic-entity-property-values/components/DynamicPropertyValueManager.tsx):
+You can also use the `DynamicPropertyValueManager` component directly in a modal or inline. The component is located at `src/pages/admin/dynamic-properties/dynamic-entity-property-values/components/DynamicPropertyValueManager.tsx`:
 
 ```tsx
 import { useRef } from "react";

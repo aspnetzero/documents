@@ -5,12 +5,12 @@ Many open source frameworks and libraries are used to build the ASP.NET Zero Rea
 ### Core Framework
 - [React](https://react.dev/) - UI library
 - [Vite](https://vitejs.dev/) - Build tool and dev server
-- [TypeScript](http://typescriptlang.org/) - Type-safe JavaScript
+- [TypeScript](https://typescriptlang.org/) - Type-safe JavaScript
 
 ### UI Components & Styling
 - [Ant Design](https://ant.design/) - UI component library
-- [Metronic Theme](http://keenthemes.com/metronic/) - Admin theme
-- [Bootstrap](http://getbootstrap.com/) - CSS framework
+- [Metronic Theme](https://keenthemes.com/metronic/) - Admin theme
+- [Bootstrap](https://getbootstrap.com/) - CSS framework
 - [React Bootstrap](https://react-bootstrap.github.io/) - Bootstrap React components
 
 ### State Management & Routing
@@ -46,7 +46,7 @@ Many open source frameworks and libraries are used to build the ASP.NET Zero Rea
 - [React Grid Layout](https://github.com/react-grid-layout/react-grid-layout) - Draggable grid
 
 ### Icons
-- [Font Awesome](http://fontawesome.io/) - Icon library
+- [Font Awesome](https://fontawesome.io/) - Icon library
 - [Bootstrap Icons](https://icons.getbootstrap.com/) - Icon library
 - [Line Awesome](https://icons8.com/line-awesome) - Icon library
 - [Famfamfam Flags](https://github.com/legacy-icons/famfamfam-flags/) - Flag icons

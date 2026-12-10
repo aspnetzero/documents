@@ -1,6 +1,6 @@
 # Authorization
 
-You can use the `usePermissions` hook to check user permissions in React components. This hook is located at [src/hooks/usePermissions.ts](../src/hooks/usePermissions.ts).
+You can use the `usePermissions` hook to check user permissions in React components. This hook is located at `src/hooks/usePermissions.ts`.
 
 ## Usage
 

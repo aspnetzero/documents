@@ -7,9 +7,6 @@ If a user forgets the password, it can be retrieved by clicking the **Forgot Pas
 
 After receiving the email, user can click to Reset button in the email and user will be redirected to password reset page of AspNet Zero. In this page, user can change the existing password.
 
-
-<img src="images/password-reset-React.png" alt="Reset password" class="img-thumbnail" />
-
 ## Next
 
 * [Token Based Authentication](Features-React-Token-Based-Authentication)

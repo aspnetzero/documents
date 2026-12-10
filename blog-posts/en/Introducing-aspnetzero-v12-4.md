@@ -9,7 +9,7 @@ We're thrilled to introduce ASP.NET Zero v12.4, the latest version of our **fram
 
 Finding a user is now more **user-friendly** and easier than ever. We've **separated** the name, surname, and email fields to simplify the process of locating a user.
 
-![Finding User](./images/Blog/anz-enhanced-find-user.png)
+![Finding User](/Images/Blog/anz-enhanced-find-user.png)
 
 ## 🎨 UI Improvements
 
@@ -24,7 +24,7 @@ Finding a user is now more **user-friendly** and easier than ever. We've **separ
 
 Power Tools supports [master-detail](https://docs.aspnetzero.com/en/common/latest/Development-Guide-Rad-Tool-Master-Detail) entities, which involve a child-parent relationship and also navigation properties. For these, we have options to choose relations through either a lookup table or a dropdown menu, providing you with greater flexibility. And it is now possible with typeahead (autocomplete) option. 
 
-![Typeahead](./images/Blog/anz-typeahead.png)
+![Typeahead](/Images/Blog/anz-typeahead.png)
 
 ## 🎆 Upgrade to ASP.NET Boilerplate Framework 8.4
 
