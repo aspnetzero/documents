@@ -62,10 +62,11 @@ The upgrade compares three folders: the clean template your project started from
 ![The upgrade summary in Power Tools](/Images/Blog/power-tools-upgrade-04-analyze.png)
 
 - **Safe to try:** Analysis, planning and every dry run are read-only. Changes are applied on a new git branch behind a backup tag, and a single click or command rolls them back.
-- **The clean templates come with your license:** Power Tools downloads both clean templates for you, named after your project. Your source code never leaves your machine.
+- **The clean templates come with your license:** Power Tools downloads both clean templates for you, named after your project. Your source code stays on your machine, unless you turn on the optional AI assistant below.
 - **A readiness score** tells you how much manual work to expect before you change anything.
 - **Your own C# code too:** Migration rules find the places in your code that a release changed, and rewrite what can be rewritten safely, such as moved namespaces and renamed types.
 - **Five guided phases in the UI, or one command per step** in the terminal. The UI always shows the next thing to do, and everything left for you after the upgrade is gathered in one to-do list. Both write the same files, so you can switch between them at any time.
+- **An AI assistant can propose the merges (optional):** If you use Claude Code, Codex CLI or Cursor CLI, Power Tools can ask it to resolve the remaining conflicts. It sends the files only after you agree, under your own account, and you review and accept every proposal yourself.
 
 To start, update Power Tools and run the upgrade from your project folder:
 
