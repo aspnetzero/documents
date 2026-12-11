@@ -38,5 +38,5 @@ npm run preview
 
 ## Configuration
 
-Vite configuration is in [vite.config.ts](../vite.config.ts). See the [Vite documentation](https://vitejs.dev/) for more configuration options.
+Vite configuration is in `vite.config.ts`. See the [Vite documentation](https://vitejs.dev/) for more configuration options.
 

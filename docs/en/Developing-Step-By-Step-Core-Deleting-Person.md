@@ -37,7 +37,7 @@ Surely, we defined 'delete person' permission as like before.
 
 ### Style
 
-We're using a **[LESS](http://lesscss.org/)** style here to take button
+We're using a **[LESS](https://lesscss.org/)** style here to take button
 right. Created a file named **index.less** and added following lines:
 
 ```css

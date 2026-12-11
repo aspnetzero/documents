@@ -48,7 +48,7 @@ person' as we did for 'creating person' above.
 
 ## Style
 
-We're using **[LESS](http://lesscss.org/)** files for styling the components. We created a file named **phonebook.component.less** (in
+We're using **[LESS](https://lesscss.org/)** files for styling the components. We created a file named **phonebook.component.less** (in
 phonebook folder) with an empty content.
 
 ```css

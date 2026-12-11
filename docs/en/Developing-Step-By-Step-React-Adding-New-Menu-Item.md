@@ -17,7 +17,7 @@ export const buildRawMenu = (): AppMenuItem[] => [
 ];
 ```
 
-**PhoneBook** is the menu name, **book** is just an arbitrary icon class (from [this set](http://keenthemes.com/metronic/preview/?page=components/icons/flaticon&demo=default)) and **/phonebook** is the React route.
+**PhoneBook** is the menu name, **book** is just an arbitrary icon class (from [this set](https://keenthemes.com/keenicons)) and **/phonebook** is the React route.
 
 If you run the application, you will see a new menu item on the left menu, but it won't work (it redirects to default route) If you click to the menu item, since we haven't defined the React route yet.
 

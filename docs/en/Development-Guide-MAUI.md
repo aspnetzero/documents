@@ -168,7 +168,7 @@ Android Project Structure
 
 ASP.NET Zero MAUI uses ASP.NET Boilerplate Framework's dependency
 injection system. Therefore it uses [Castle
-Windsor](http://www.castleproject.org/projects/windsor/) as an Inversion of Control container. To resolve dependencies; you can use constructor or property injection, beside there's a shortcut class called *DependencyResolver,* which can be used to resolve dependencies as well.
+Windsor](https://www.castleproject.org/projects/windsor/) as an Inversion of Control container. To resolve dependencies; you can use constructor or property injection, beside there's a shortcut class called *DependencyResolver,* which can be used to resolve dependencies as well.
 ASP.NET Boilerplate provides *ITransientDependency* and
 *ISingletonDependency* interfaces as a shortcut to register classes. See [ASP.NET Boilerplate Dependency Injection](https://aspnetboilerplate.com/Pages/Documents/Dependency-Injection/)
 
@@ -212,7 +212,7 @@ first authorized menu item.
 
 ##### Login
 
-<img src="/images/images/maui-login.png" width="350" alt="MAUI Login Screen">
+<img src="images/maui-login.png" width="350" alt="MAUI Login Screen">
 
 When user enters credentials `AccessTokenManager` authenticates user,
 stores access token in memory. For authentication needed Api calls, this

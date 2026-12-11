@@ -22,7 +22,7 @@ We're creating and downloading the solution named `Acme.PhoneBookDemo` as descri
 
 <img src="/Images/Blog/solution-overall-core-5.png" alt="Solution Overall" class="img-thumbnail" />
 
-Also, run database migrations, create the database and login to the application as described in [Getting Started](Getting-Started-Core) document. After all completed and logged in to the application, we see a dashboard as shown below:
+Also, run database migrations, create the database and login to the application as described in [Getting Started](https://docs.aspnetzero.com/aspnet-core-mvc/latest/Getting-Started-Core) document. After all completed and logged in to the application, we see a dashboard as shown below:
 
 <img src="/Images/Blog/default-dashboard3.png" alt="Dashboard" class="img-thumbnail" />
 

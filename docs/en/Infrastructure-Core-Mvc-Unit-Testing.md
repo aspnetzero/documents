@@ -2,9 +2,9 @@
 
 ASP.NET Zero startup project contains **unit** and **integration** tests. Tests are developed using following tools:
 
-- [xUnit](http://xunit.github.io/) as as testing framework.
+- [xUnit](https://xunit.net/) as as testing framework.
 - [SQLite In-Memory](https://docs.microsoft.com/en-us/ef/core/miscellaneous/testing/sqlite) database for mocking entity framework and database.
-- [Abp.TestBase](http://www.nuget.org/packages/Abp.TestBase) to simplify integration testing for ABP based applications.
+- [Abp.TestBase](https://www.nuget.org/packages/Abp.TestBase) to simplify integration testing for ABP based applications.
 - [Shouldly](https://github.com/shouldly/shouldly) as assertion library.
 
 Tests cover **Domain** (core) and **Application** layers of the project. Open Test Explorer (Test\\Windows\\Test Explorer in VS main menu) to run unit tests:

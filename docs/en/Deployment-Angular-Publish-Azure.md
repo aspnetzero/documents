@@ -123,7 +123,7 @@ Files must be uploaded to the Azure via FTP. Transfer files from the **dist** to
 
 <img src="images/azure-publish-angular-filezilla.png">
 
-Angular application is live now. Browse the http://azure-publish-demo-client.azurewebsites.net and see it works.
+Angular application is live now. Browse the `http://azure-publish-demo-client.azurewebsites.net` and see it works.
 
 <img src="images/azure-publish-angular-angular-ui.png">
 

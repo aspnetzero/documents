@@ -257,7 +257,7 @@ This **BookAppService** class demonstrates how CRUD operations for books are imp
 
 ## Navigation and Page Management
 
-In ASP.NET Zero React, routes are defined in [src/routes/AppRouter.tsx](../src/routes/AppRouter.tsx). This file uses React Router to define all application routes with lazy loading for better performance.
+In ASP.NET Zero React, routes are defined in `src/routes/AppRouter.tsx`. This file uses React Router to define all application routes with lazy loading for better performance.
 
 **Adding a New Route (ASP.NET Zero React)**
 
@@ -282,7 +282,7 @@ const BooksPage = React.lazy(
 
 ### Adding Navigation Menu Items
 
-To add navigation items, modify the `buildRawMenu` function in [src/lib/navigation/appNavigation.tsx](../src/lib/navigation/appNavigation.tsx):
+To add navigation items, modify the `buildRawMenu` function in `src/lib/navigation/appNavigation.tsx`:
 
 **appNavigation.tsx (ASP.NET Zero React)**
 

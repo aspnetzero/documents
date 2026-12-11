@@ -338,7 +338,7 @@ empty templates to add a new blank page.
 
 ASP.NET Zero Xamarin uses ASP.NET Boilerplate Framework's dependency
 injection system. Therefore it uses [Castle
-Windsor](http://www.castleproject.org/projects/windsor/) as an Inversion
+Windsor](https://www.castleproject.org/projects/windsor/) as an Inversion
 of Control container. To resolve dependencies; you can use constructor
 or property injection, beside there's a shortcut class called
 *DependencyResolver,* which can be used to resolve dependencies as well.

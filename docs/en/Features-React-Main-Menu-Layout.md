@@ -2,14 +2,14 @@
 
 Menu and Layout files are located under the following folders:
 
-- Menu definition: [src/lib/navigation/appNavigation.tsx](../src/lib/navigation/appNavigation.tsx)
-- Layout components: [src/pages/admin/components/layout/](../src/pages/admin/components/layout/)
+- Menu definition: `src/lib/navigation/appNavigation.tsx`
+- Layout components: `src/pages/admin/components/layout/`
 
-ASP.NET Zero has 13 theme options and some of them use left menu while others use top menu. Both menu types get the menu definition from the `buildRawMenu` function and `useAppMenu` hook in [appNavigation.tsx](../src/lib/navigation/appNavigation.tsx). If you need to add new menu items, modify this file.
+ASP.NET Zero has 13 theme options and some of them use left menu while others use top menu. Both menu types get the menu definition from the `buildRawMenu` function and `useAppMenu` hook in `src/lib/navigation/appNavigation.tsx`. If you need to add new menu items, modify this file.
 
 React routes are defined in:
 
-- [src/routes/AppRouter.tsx](../src/routes/AppRouter.tsx) - defines all application routes
+- `src/routes/AppRouter.tsx` - defines all application routes
 
 ## Menu Item Properties
 
@@ -49,7 +49,7 @@ export interface AppMenuItem {
 
 ## Adding a New Menu Item
 
-To add a new menu item, modify the `buildRawMenu` function in [appNavigation.tsx](../src/lib/navigation/appNavigation.tsx):
+To add a new menu item, modify the `buildRawMenu` function in `src/lib/navigation/appNavigation.tsx`:
 
 ```typescript
 export const buildRawMenu = (): AppMenuItem[] => [
@@ -67,7 +67,7 @@ export const buildRawMenu = (): AppMenuItem[] => [
 
 Make sure to:
 1. Add the localization key `MyNewPage` to your localization files
-2. Create the corresponding route in [AppRouter.tsx](../src/routes/AppRouter.tsx)
+2. Create the corresponding route in `src/routes/AppRouter.tsx`
 3. Create the page component
 
 ## Feature Dependency Example

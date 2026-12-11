@@ -1160,11 +1160,11 @@ app.UseEmbeddedFiles();
 ```
 Here is the final product
 
-![Final Product](images/Blog/modular-monolith-application-result.png)
+![Final Product](/Images/Blog/modular-monolith-application-result.png)
 
 ## Source Code
 
-You can find the source code of the example project on [GitHub](https://github.com/aspnetzero/aspnet-zero-samples/tremastere/master/LibraryAppDemo)
+You can find the source code of the example project on [GitHub](https://github.com/aspnetzero/aspnet-zero-samples/tree/master/ModularMonolithMvcDemo)
 
 ## Conclusion
 

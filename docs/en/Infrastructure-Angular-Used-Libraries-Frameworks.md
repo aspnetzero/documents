@@ -7,7 +7,7 @@ project. Here's the list of the main libraries used by the Angular UI:
 
 - [Angular](https://angular.dev/)
 - [Angular CLI](https://angular.dev/tools/cli)
-- [Typescript](http://typescriptlang.org/)
+- [Typescript](https://typescriptlang.org/)
 - [RxJS](https://rxjs.dev/)
 - [abp-ng2-module](https://github.com/aspnetboilerplate/abp-ng2-module)
 - [SignalR](https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction)
@@ -22,7 +22,7 @@ project. Here's the list of the main libraries used by the Angular UI:
 - [angular-gridster2](https://github.com/tiberiuzuld/angular-gridster2)
 - [animate.css](https://github.com/animate-css/animate.css)
 - [Famfamfam flags](https://github.com/legacy-icons/famfamfam-flags/)
-- [Simple Line Icons](http://thesabbir.github.io/simple-line-icons/)
+- [Simple Line Icons](https://thesabbir.github.io/simple-line-icons/)
 - [Perfect Scrollbar](https://github.com/mdbootstrap/perfect-scrollbar)
 - [ngx-scrollbar](https://github.com/MurhafSousli/ngx-scrollbar)
 - [ngx-spinner](https://github.com/Napster2210/ngx-spinner)
@@ -34,7 +34,7 @@ project. Here's the list of the main libraries used by the Angular UI:
 - [Quill](https://quilljs.com/)
 - [Monaco Editor](https://microsoft.github.io/monaco-editor/) and [ngx-monaco-editor-v2](https://github.com/materiahq/ngx-monaco-editor)
 - [ngx-image-cropper](https://github.com/Mawi137/ngx-image-cropper)
-- [ng-recaptcha-2](https://github.com/kolkov/ng-recaptcha)
+- [ng-recaptcha-2](https://github.com/LakhveerChahal/ng-recaptcha-2)
 - [zxcvbn-ts](https://zxcvbn-ts.github.io/zxcvbn/) (password strength)
 
 ### Charts
