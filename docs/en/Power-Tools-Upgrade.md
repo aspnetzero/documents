@@ -303,6 +303,16 @@ button that does the work:
 
 The step is marked done when the work succeeds.
 
+**A file ASP.NET Zero moved.** When a release moves a file you had changed, such as `AppPermissions.cs` from
+`*.Core` to `*.Core.Shared` in 15.5, the upgrade keeps your copy at the old place rather than lose your change. Kept,
+it declares the same type as the new file and hides it from its own project, so the build fails on everything only
+the new one has. The item says where the file went, lists what you changed in it, and offers
+**Carry my changes over**: your changes, compared with the template your project came from, go into the file at its
+new place, and the old file is deleted. Lines you only added are put after the same line in the new file, at its
+indent, even when the release reshaped the file. A change the tool cannot place is not guessed at: it says so, and
+**Merge with conflict markers** writes it as a conflict to resolve like any other. **Undo** puts both files back as
+they were.
+
 **Commit.** Commits what you resolved, with the message you give. It waits until no file holds conflict markers.
 
 **Your C# code.** The release's API changes (moved namespaces, renamed types, removed members) are checked against
@@ -429,7 +439,37 @@ Tick what to run, then click **Run validation**:
 |---|---|
 | Restore and build | A full rebuild. Also checks the EF Core model snapshot and the service proxies |
 | Run the tests | `dotnet test` across the solution |
+| Start the application | Starts the host (`*.Web.Host`, or `*.Web.Mvc`) in the background and waits until it answers, so a startup error shows here instead of on your first run. It runs against a database name that does not exist (yours with `_UpgradeCheck` added), so your own database is never opened, and it is stopped afterwards |
 | Frontend | Installs the Angular, React or MVC packages, then runs their build and lint scripts |
+
+**What to fix.** When the build or the frontend build fails, Verify reads the errors and groups them by cause, with
+the fix next to each:
+
+| Cause | Fix |
+|---|---|
+| A file ASP.NET Zero moved, kept at the old place, hides the new one (for example, `'AppPermissions' does not contain a definition for …`) | **Carry my changes over**, as in Finish |
+| A file still uses AutoMapper, which the release replaced | **Convert AutoMapper again**. Registrations ASP.NET Zero itself dropped no longer hold the file back |
+| The frontend uses a service or DTO that `service-proxies.ts` does not have yet (for example, `Property 'getProductStockSummary' does not exist on type 'DashboardServiceProxy'`) | **Regenerate the service proxies** |
+| A Finish item that does not compile | **Open in Finish**, or **Open it again in Finish** if it was marked done. If you resolved its conflict and the merged result does not compile, **Let the assistant fix these** |
+| Anything else, grouped by what the compiler says | **Let the assistant fix these**: each file goes on the assistant's list with its errors |
+
+Most frontend warnings are left out. One is not: Angular's `NG8103` says a template uses `*ngIf` or `*ngFor` without
+importing it. The build passes, but that part of the page does not render. ASP.NET Zero's Angular components are
+standalone since 15.x, so a page you added before needs its own `imports`.
+
+**Show where** lists the file and line of each error. A hundred errors often come down to one cause, so start at the
+top and run validation again after each fix. Errors that the last run found in a file you have since carried over or
+removed show at the bottom as **fixed**, until the next run confirms it.
+
+**Service proxies and database.** What you would otherwise run by hand after an upgrade:
+
+- **Regenerate the service proxies** does what `refresh.bat` does, without starting the host yourself: the tool
+  starts it in the background (again against a database name that does not exist), runs NSwag with your
+  `service.config.nswag` against it, and stops it. It needs the frontend packages installed: run validation with
+  **Frontend** once, or `npm install` in the frontend folder.
+- **Update the development database** runs your `*.Migrator` project, which applies the migrations to the database
+  its `appsettings.json` names, and to each tenant database. It changes your database, so it asks first and names the
+  server and database. Connection strings never reach the log.
 
 If you recorded a baseline, **Compared with the baseline** shows the warnings, errors and tests before and after,
 with a **Clean** or **Regressions** verdict. Each check is compared with its own baseline, so a fix in one check
@@ -741,7 +781,9 @@ With a baseline saved, the run ends with a comparison like this:
   New warnings introduced:     3
 ```
 
-Add `--frontend` to also install and build the Angular, React or MVC front end, or `--all` for everything.
+Add `--frontend` to also install and build the Angular, React or MVC front end, or `--all` for both. Add `--host` to
+also start the application in the background and check that it answers; it runs against a database name that does
+not exist, so your own database is never opened.
 
 ### 10. Undo
 
@@ -797,7 +839,8 @@ uncommitted change.
 | `manual-actions.json` | The same list, for the UI's **Finish** phase |
 | `remaining-state.json` | Which of those items you marked done in the UI |
 | `journal-*.json` | A record of each applied run |
-| `baseline.json` / `validation.json` | The saved baseline and the latest validation result |
+| `baseline.json` / `validation.json` | The saved baseline and the latest validation result, with the build's errors |
+| `carried.json`, `carried/` | Moved files whose changes you carried over, and both files as they were, for **Undo** |
 | `cache.json` | File hashes that make later analyses fast |
 | `ai/` | Only if you use an AI assistant: your consent, its proposals, `audit.jsonl` (which file went to which assistant) and `handoff/` |
 
@@ -851,6 +894,11 @@ That is normal. It reads three full source trees. Later runs use the cache. If y
 **"Skipping the build" after Apply.**
 Files still contain conflict markers, and a build would fail for that reason alone. Resolve them, commit, then run
 `aspnetzero-powertools upgrade validate --tests`.
+
+**The build fails with dozens of `'AppPermissions' does not contain a definition for …` errors.**
+ASP.NET Zero moved the file, and your changed copy was kept at the old place, where it hides the new one. Verify
+names it under **What to fix**; **Carry my changes over** moves your changes into the new file and deletes the old
+one. The same goes for any type the release moved to another project.
 
 **Verify says "Regressions" although the totals went down.**
 Each check is compared with its own baseline. The verdict names the check that got worse, for example
