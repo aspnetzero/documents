@@ -157,29 +157,38 @@ Each conflict shows **your version** and **ASP.NET Zero's version** side by side
 - **Settle the N easy ones** decides, in one click, every block where both sides are the same or only one side changed.
 - You can also fix files in your own editor. The list reads your files and git, so it updates either way.
 - Files handed back whole and manual steps say what to do. Click **Mark as done** when you have made the change.
+- Some manual steps come with a button that does the work: **Create the migration** turns the template's new EF Core migrations into one migration of your own, **Generate a development key** puts the Workflow module's secret key into your user secrets, and **Let the assistant do it** hands code that still uses PrimeNG to your AI assistant.
 - **Commit** commits your resolutions on the upgrade branch.
-- **Your C# code** runs the semantic rules once the project builds. **Check what they would change** shows the changes first; the update makes its own commit behind its own backup tag.
+- **Your C# code** checks your own C# against the release's API changes as soon as it opens, and shows only what matched: the files **Update the code** rewrites for you, in its own commit behind its own backup tag, and the places it can only point at. When nothing matches, it is done by itself.
 
 ### Let an AI Assistant Propose the Merges (Optional)
 
-If you use **Claude Code**, **Codex CLI** or **Cursor CLI** (experimental) on your machine, Power Tools can ask it to propose the merges for the conflicts and the files handed back whole. The assistant only proposes: Power Tools checks every answer, you read it as a diff, and nothing is written until you accept it.
+Merging a conflict usually means reading both versions and working out how to carry your change into the new code. If you use **Claude Code**, **Codex CLI** or **Cursor CLI** (experimental) on your machine, Power Tools can do that part for you: it asks your assistant to propose the merges for the conflicts and the files handed back whole, and the changes for a manual step you hand to it. The assistant only proposes. Power Tools checks every answer, you can read it as a diff, and nothing is written until you accept it.
 
-1. **Open it:** Click **Resolve with an assistant** at the top of the Finish list.
-2. **Agree once:** This is the only part of the upgrade that sends code off your machine, so Power Tools asks first, once per project. The files go to the assistant you pick, under **your own account** with its vendor. Values that look like secrets are masked before sending, and nothing goes to ASP.NET Zero. Click **Allow assistants for this project**.
+1. **Open it:** Click **Resolve with an assistant** at the top of the Finish list. It opens a page of its own, with the files on the left grouped by what is next for each one.
+2. **Agree once:** This is the only part of the upgrade that sends code off your machine, so Power Tools asks first, once per project. Each file goes to the assistant you pick, under **your own account** with its vendor, together with the few files that belong with it (for example the rest of an Angular component) so that the answer fits them. Values that look like secrets are masked before sending, and nothing goes to ASP.NET Zero. Click **Allow assistants for this project**.
 
    ![Agreeing to send files to an assistant](/Images/Blog/power-tools-upgrade-14-assistant-consent.png)
 
-3. **Ask:** Power Tools finds the assistant and uses the sign-in it already has, for example *Claude Code · Signed in with your plan*. It never asks for an API key. Click **Ask Claude Code about N files**. The answers appear as they arrive, so you can start reviewing at once.
+3. **Pick the model:** Power Tools uses the sign-in your assistant already has, for example *Claude Code · Signed in with your plan*, and never asks for an API key. The model and the effort are in the bar at the top of the page. The model list comes from the assistant's own command line, with the version each name stands for, so a new model shows up as soon as you update the assistant. The default is a good start.
 
-   ![The assistant's proposals, grouped by what to do](/Images/Blog/power-tools-upgrade-15-assistant.png)
+   ![Choosing the model, each with the version it stands for](/Images/Blog/power-tools-upgrade-15-assistant-model.png)
 
-4. **Review:** Click **Start reviewing**. Each proposal shows a verdict such as *Ready to accept*, what the assistant did, the checks Power Tools ran, and the difference against ASP.NET Zero's new version. A failed check blocks Accept. Click **Accept and next**, **Reject** or **Skip for now**. For sensitive files, such as authorization code, the button is **Accept after review…** and asks you to confirm that you read the whole difference.
+4. **Ask:** Click **Ask Claude Code about N files**. The first file is asked alone, then three at a time. The assistant follows one rule: ASP.NET Zero's new release decides the structure, and your change is carried into it. While it works, you see what it is doing for each file, how long each answer took, and, with Claude Code, how much of your plan's limits the run used. An answer that cannot be accepted as it is, for example one that leaves a part undecided, is sent back to the assistant automatically. The answers appear as they arrive, so you can start reviewing at once.
 
-   ![Reviewing a proposal](/Images/Blog/power-tools-upgrade-16-assistant-review.png)
+   ![Claude Code answering the files, with each file's progress and the run's tokens](/Images/Blog/power-tools-upgrade-16-assistant-asking.png)
 
-5. **Finish the rest:** Files the assistant handed back come with its notes. Resolve them in the conflict editor, or ask again.
+5. **Accept them all at once:** When the answers are in, click **Accept all N**. A single confirmation lists every proposal and names the ones that deserve a second look, such as authorization code. Accept, and every file is written, each with a copy kept so that you can undo it.
 
-Every accepted file can be undone, and the checks catch broken files, not changed behavior. So build and run **Verify** before you commit. Everything this feature stores, including a log of which file went to which assistant, stays in `.zeroupgrade/ai/`, which git ignores.
+   ![Accepting every proposal with one confirmation](/Images/Blog/power-tools-upgrade-17-assistant-accept-all.png)
+
+6. **Or review them one by one:** Click **Review one by one**. Each proposal shows a verdict such as *Ready to accept*, what the assistant did, its choice for each conflict region with the reason, the checks Power Tools ran, and the difference against ASP.NET Zero's new version. A failed check blocks Accept. Click **Accept and next**, **Reject** or **Skip for now**. For sensitive files, such as authorization code, the button is **Accept after review…** and asks you to confirm that you read the whole difference.
+
+   ![Reviewing a proposal](/Images/Blog/power-tools-upgrade-18-assistant-review.png)
+
+7. **Ask again about what is left:** A file the assistant could not settle is listed under **Not settled**, with a one-line reason. Click **Ask again about N files** and the assistant is told what it found the last time; you can also add a note for one file, such as *keep our menu items, use the new layout*. Whatever is still open, you resolve in the conflict editor as usual.
+
+Every accepted file can be undone, one by one or with **Undo all**. The checks catch broken files, not changed behavior, so build and run **Verify** before you commit. Everything this feature stores, including a log of which file went to which assistant, stays in `.zeroupgrade/ai/`, which git ignores.
 
 ### Phase 5: Verify
 

@@ -273,9 +273,10 @@ opens the next.
 | **Conflicts** | Files with `<<<<<<<` markers | No markers are left |
 | **Handed back whole** | Files the upgrade would not merge | You carry the change over and click **Mark as done** |
 | **Files to check** | Generated files you edited, moves to confirm | You click **Mark as done** |
-| **Manual steps** | What the release asks you to do by hand | You click **Mark as done** |
+| **Manual steps** | What the release asks you to do by hand | The tool does it when you ask, or you click **Mark as done** |
 | **Commit** | What you resolved, still uncommitted | You click **Commit** |
-| **Your C# code** | The semantic rules | You click **Update the code…** |
+| **Your C# code** | What the release's API changes touch in your own C# | You click **Update the code**, or nothing matched |
+| **Good to know** | What the release changed that asks nothing of this project | Nothing to do; not counted |
 
 The list reads your files and git, so a file you fix in your own editor counts too.
 
@@ -291,43 +292,88 @@ ASP.NET Zero added the workflow routes in the same place, so **Keep both** is ri
 **Handed back whole, files to check, manual steps.** Each item says what to do (**Do:**), and a file item shows its
 diff against the target. Click **Mark as done** when you are finished.
 
+Some manual steps need a decision or a tool run the upgrade does not make on its own, so they wait for you, with a
+button that does the work:
+
+| Step | Button | What it does |
+|---|---|---|
+| New EF Core migrations, and a model snapshot to reconcile | **Create the migration** | Keeps your model snapshot (as it was before the upgrade), takes the template's new migrations out again and runs `dotnet ef migrations add Upgraded_To_AspNetZero_<version>`, so one migration of your own holds the same changes. Nothing is committed; **Undo** puts everything back. Settle your DbContext first: the migration is made from the model your code defines. |
+| A secret key the release needs, such as the Workflow module's | **Generate a development key** | Puts one new 32-byte key into the user secrets of every host (Web.Host, Web.Mvc), as `dotnet user-secrets set` would. A key already there is never replaced, and the key never goes into a file of the project. On a server, set the environment variable it names instead. |
+| Code of your own that still uses what the release replaced, such as PrimeNG | **Let the assistant do it** | Searches your code for the step again and puts each file it finds on the assistant's list (see below). The step is marked done once every file's proposal is accepted. |
+
+The step is marked done when the work succeeds.
+
 **Commit.** Commits what you resolved, with the message you give. It waits until no file holds conflict markers.
 
-**Your C# code.** Once the project builds, the semantic rules update your own code for the release, such as moved
-namespaces and renamed types. **Check what they would change** changes nothing; **Update the code…** applies them in
-their own commit, behind their own backup tag. Rules that can only report, such as a changed method signature, list
-the file and line for you to fix.
+**Your C# code.** The release's API changes (moved namespaces, renamed types, removed members) are checked against
+your own C# as soon as the item opens and no file holds conflict markers. The check changes nothing, and only what
+matched is shown: the files **Update the code** can rewrite for you, and, under **To look at**, the places it can only
+point at, such as a changed method signature, each with what changed and the file and line. **Update the code**
+makes its own commit, behind its own backup tag, so it can be rolled back by itself; commit what you resolved first.
+When nothing in your code matches, the item is done by itself. **Check again** reads the code again after you change
+it.
 
 #### Let an AI assistant propose the resolutions
 
 If you use **Claude Code**, **Codex CLI** or **Cursor CLI** (experimental) on this machine, Power Tools can ask it to
-propose the merges for the files under **Conflicts** and **Handed back whole**. It is optional: you can ignore it and
-resolve everything yourself.
+propose the merges for the files under **Conflicts** and **Handed back whole**, and the changes for a manual step you
+hand to it with **Let the assistant do it**. It is optional: you can ignore it and resolve everything yourself.
 
 The assistant only proposes. Power Tools checks every answer, you read it as a diff, and nothing is written until you
 accept it.
 
-1. **Open it.** Click **Resolve with an assistant** at the top of the Finish list.
+1. **Open it.** Click **Resolve with an assistant** at the top of the Finish list. It opens a page of its own: the
+   files on the left, grouped by what is next for each, and on the right either the **Overview** or the file you
+   picked. **Finish list** at the top takes you back.
 2. **Agree once.** This is the one part of the upgrade that sends code off your machine, so Power Tools asks first,
-   once per project. The files go to the assistant you pick, under **your own account** with its vendor. Values that
-   look like secrets are masked before sending, and nothing goes to ASP.NET Zero. Click **Allow assistants for this
-   project**.
+   once per project. The files go to the assistant you pick, under **your own account** with its vendor, together
+   with the few files that go with each one (the rest of an Angular or React component, or an interface and its
+   class) so that its answer agrees with them. Values that look like secrets are masked before sending, and nothing
+   goes to ASP.NET Zero. Click **Allow assistants for this project**.
 
    ![Agreeing to send files to an assistant](images/power-tools-upgrade-14-assistant-consent.png)
 
-3. **Check the assistant.** A card shows the assistant Power Tools found and how it is signed in, for example
-   *Claude Code · Signed in with your plan*. Click **Change** to pick another one, set a model, or
-   **Test the connection** (a short request that carries none of your code). Power Tools uses the sign-in the command
-   line already has and never asks for an API key.
-4. **Ask.** Click **Ask Claude Code about N files**. Each file is one request, usually under two minutes. The card
-   shows the file being asked, and the answers appear as they arrive, so you can start reviewing at once. **Stop**
-   cancels the run and keeps the answers already in.
+3. **Check the assistant.** A card on the Overview shows the assistant Power Tools found and how it is signed in, for
+   example *Claude Code · Signed in with your plan*. Click **Change** to pick another one, choose how many files are
+   asked **At a time**, or **Test the connection** (a short request that carries none of your code). Power Tools uses
+   the sign-in the command line already has and never asks for an API key.
+4. **Choose the model and the effort.** Both are in the bar at the top of the page:
+   - **Model**: the assistant's default, one of the models its command line offers, or **Another model…** to type
+     any name it accepts. The list comes from the command line itself, so a new model shows up when you update it.
+     Each name shows the version it stands for, such as *Opus 5.5*, and so does the default
+     (*Default model · Opus 5.5*). **Look up the model versions** (in the assistant card) learns them with one short
+     request per name that carries none of your code.
+   - **Effort** (Claude Code and Codex CLI): how long it may think. A lower effort answers sooner and uses less of
+     your plan; a higher one helps with a file it could not settle. Most conflicts do not need more than the default.
 
-   ![The assistant's progress and the files grouped by what to do](images/power-tools-upgrade-15-assistant.png)
+   ![Choosing the model, each with the version it stands for](images/power-tools-upgrade-15-assistant-model.png)
 
-5. **Review each proposal.** Click **Start reviewing**. Each proposal shows:
-   - a verdict at the top, such as *Ready to accept* or *Claude Code handed this back*,
-   - what the assistant did, and its notes for you,
+5. **Ask.** Click **Ask Claude Code about N files**. Each file is one request, usually a minute or two. The first file
+   is asked alone; once its answer is in, three are asked at a time. The answers appear as they arrive, so you can
+   start reviewing at once. **Stop** cancels the requests in flight and keeps the answers already in.
+
+   The assistant is told to decide every region by one rule: ASP.NET Zero's new release decides the structure, and
+   your change is carried into it, or kept working beside it when the new structure has no place for it. An answer
+   that cannot be accepted as it is (edits that do not match the file, a failed check, or a part left undecided) is
+   sent back automatically, at most three requests per file, and the best answer is kept.
+
+   While it runs, the Overview lists every file of the run: the ones being asked, with the last line of what the
+   assistant is thinking, and the ones answered, with how long each took and how many tokens it read and wrote. For
+   Claude Code, it also shows how much of your plan's 5-hour and weekly limits is used. A file's **Assistant output**
+   tab shows the assistant's reasoning as it streams in, and keeps the whole answer afterwards.
+
+   ![Claude Code answering the files, with each file's progress and the run's tokens](images/power-tools-upgrade-16-assistant-asking.png)
+
+6. **Accept them all, or review them one by one.** Once answers are in, the Overview offers **Accept all N**: one
+   confirmation lists every proposal ready to review and names what deserves a second look (a file in a sensitive
+   area, a file settled only in part, a change outside the conflicts). Each file is written as accepting it alone
+   would write it, with its own copy kept, so you can still undo any of them.
+
+   ![Accepting every proposal with one confirmation](images/power-tools-upgrade-17-assistant-accept-all.png)
+
+   To read them first, click **Review one by one**. The **Proposal** tab shows:
+   - a verdict at the top, such as *Ready to accept* or *Claude Code could not settle this file*,
+   - what the assistant did, its notes for you, and the model, effort, time and tokens of the request,
    - **Region by region**: its choice for each conflict block, with the reason,
    - the checks Power Tools ran (no marker left, every masked value put back, the file still parses). **A failed
      check blocks Accept**,
@@ -336,10 +382,13 @@ accept it.
    Then click **Accept and next**, **Reject**, or **Skip for now**. A file in a sensitive area, such as authorization
    code, has **Accept after review…** instead, and asks you to confirm that you read the whole difference.
 
-   ![Reviewing a proposal](images/power-tools-upgrade-16-assistant-review.png)
+   ![Reviewing a proposal](images/power-tools-upgrade-18-assistant-review.png)
 
-6. **Finish what is handed back.** Files the assistant could not settle are under **Needs you**, with its notes.
-   Open the file in the conflict editor and follow them, or click **Ask Claude Code again**.
+7. **Ask again about what is not settled.** Files the assistant could not settle are under **Not settled**, each
+   with a one-line reason. Click **Ask again about N files**: the assistant is told what it found the last time, and
+   a higher effort often settles the rest. To tell it what you want for one file, open it and write a note in the box
+   next to **Ask … again**, for example *keep our menu items, use the new layout*. Whatever is still open after that,
+   resolve in the conflict editor.
 
 When a proposal is waiting for a file, the file's own page in Finish says so and offers **Review the proposal**, so
 you can switch between resolving by hand and reviewing at any time.
@@ -348,10 +397,11 @@ The files are grouped by what you need to do:
 
 | Group | Meaning |
 |---|---|
+| **Asking now** | The assistant is working on it; its **Assistant output** tab shows what it is doing |
 | **Ready to review** | A proposal is waiting for you |
-| **Needs you** | The assistant handed the file back, or a check failed |
-| **Not asked yet** | No proposal yet; **Ask** asks about that file alone |
-| **Accepted** | Written to your project. **Undo** puts the file back as it was |
+| **Not settled** | The assistant could not settle the file, the request failed, or a check failed |
+| **Not asked yet** | No proposal yet. Open the file to ask about it alone. During a run, the files waiting their turn are **Queued**. A file a manual step was handed over for carries a **Manual step** badge and the lines the step found |
+| **Accepted** | Written to your project. **Undo** puts the file back as it was; **Undo all** at the top of the group does it for every file, except one edited since |
 | **Resolve by hand** | Not offered to an assistant: not UTF-8, deleted on one side, or over 300,000 characters |
 
 > A proposal that passes every check can still be wrong: the checks catch broken files, not changed behavior. Build
@@ -365,7 +415,10 @@ Good to know:
 - If an API key such as `ANTHROPIC_API_KEY` is set in your environment, the assistant would bill per use instead of
   your plan. Power Tools tells you and offers to leave it out.
 - Everything this feature stores is in `.zeroupgrade/ai/`, which git ignores, including `audit.jsonl`, a log of which
-  file went to which assistant. **Withdraw consent** (under **Change**) turns the feature off again.
+  file went to which assistant, and `transcripts/`, what the assistant showed for each file. **Withdraw consent**
+  (under **Change**) turns the feature off again.
+- The token counts and the API price are what the assistant's command line reports. Signed in with a plan, you are
+  not billed that price; the requests count against the plan's limits instead.
 - To add another assistant, or follow a renamed flag, describe it in `~/.zeroupgrade/ai-agents.json`.
 
 ### Phase 5: Verify
@@ -637,7 +690,8 @@ $ git status --short
 - [ ] `**/src/*.Web.{Host,Mvc}/appsettings.json` — Give the Workflow module its secret encryption key — …
 ```
 
-Resolve the markers in your editor, or run `aspnetzero-powertools upgrade` and work through **Finish**. Then
+Resolve the markers in your editor, or run `aspnetzero-powertools upgrade` and work through **Finish**, which can also
+add the EF Core migration, write the development key and hand code steps such as PrimeNG to an assistant. Then
 commit:
 
 ```powershell
