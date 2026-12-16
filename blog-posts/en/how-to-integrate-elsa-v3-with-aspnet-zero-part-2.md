@@ -622,6 +622,8 @@ The Angular app will start on `http://localhost:4200`.
 | "Authentication token not found" error | User not logged in or token expired | Log out and log back in |
 | CORS errors in browser console | ElsaServer origin not in CORS list | Ensure `https://localhost:44311` is in `App:CorsOrigins` in Web.Host's `appsettings.json` |
 | Blazor connection error | SignalR can't connect with token | Check that the JWT `SecurityKey`, `Issuer`, and `Audience` match between Web.Host and ElsaServer |
+| ElsaServer keeps running after the IIS site stops | The process was started before the shutdown code was added | Compare `ChildProcessHostedService.cs` and the ElsaServer `Program.cs` with Step 9 of Part 1, then end the remaining `YourProjectName.ElsaServer.exe` processes once |
+| ElsaServer logs "address already in use" after a recycle | The previous ElsaServer process still uses the port | Set **Disable Overlapped Recycle** to `True` on the Web.Host application pool |
 
 ## Summary
 

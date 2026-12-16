@@ -1248,6 +1248,8 @@ namespace YourProjectName.Web.ElsaServer;
 
 public abstract class ChildProcessHostedService : IDisposable
 {
+    private static readonly TimeSpan GracefulStopTimeout = TimeSpan.FromSeconds(5);
+
     private readonly ILogger _logger;
     private Process? _process;
 
@@ -1291,10 +1293,12 @@ public abstract class ChildProcessHostedService : IDisposable
             WorkingDirectory = workingDirectory,
             UseShellExecute  = false,
             CreateNoWindow   = true,
+            RedirectStandardInput  = true,
             RedirectStandardOutput = true,
             RedirectStandardError  = true,
         };
 
+        startInfo.Environment["ExitWithParent"] = "true";
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = options.Environment;
 
         if (!string.IsNullOrWhiteSpace(options.Urls))
@@ -1337,6 +1341,8 @@ public abstract class ChildProcessHostedService : IDisposable
         {
             _logger.LogError(ex, 
                 "Failed to start {Name} process.", options.Name);
+            _process.Dispose();
+            _process = null;
         }
 
         return Task.CompletedTask;
@@ -1351,21 +1357,20 @@ public abstract class ChildProcessHostedService : IDisposable
         _logger.LogInformation(
             "Stopping {Name} (PID {Pid})...", options.Name, _process.Id);
 
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(GracefulStopTimeout);
+
         try
         {
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                _process.CloseMainWindow();
-            else
-                _process.Kill(entireProcessTree: false);
-
-            await _process.WaitForExitAsync(cancellationToken);
+            _process.StandardInput.Close();
+            await _process.WaitForExitAsync(timeout.Token);
             _logger.LogInformation("{Name} stopped.", options.Name);
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, 
-                "Error while stopping {Name}. Forcing kill.", options.Name);
-            try { _process.Kill(entireProcessTree: true); } catch { }
+                "{Name} did not stop in time. Killing it.", options.Name);
+            try { _process.Kill(entireProcessTree: true); } catch (InvalidOperationException) { }
         }
     }
 
@@ -1413,6 +1418,8 @@ public sealed class ChildProcessOptions
 
 The key feature of this base class is the `ResolveExecutablePath` method, it automatically finds the compiled executable of the child project relative to the host's build output. This means **you don't need to configure any paths** during development; it just works after building both projects.
 
+`StopAsync` closes the standard input of the child process, which tells ElsaServer to shut down. If ElsaServer is still running after 5 seconds, `StopAsync` kills it. Keep this limit below 10 seconds, because that is how long IIS waits for the application to stop by default. With a longer limit, the IIS worker process ends first and ElsaServer keeps running in the background.
+
 ### ElsaServerHostedService
 
 Create `YourProjectName.Web.Host/ElsaServer/ElsaServerHostedService.cs`:
@@ -1453,6 +1460,23 @@ public class ElsaServerHostedService : ChildProcessHostedService, IHostedService
 }
 ```
 
+### Shut Down ElsaServer with Web.Host
+
+ElsaServer has to react when its standard input is closed. In the ElsaServer project's `Program.cs`, add the following right after `var app = builder.Build();`:
+
+```csharp
+if (app.Configuration.GetValue<bool>("ExitWithParent"))
+{
+    _ = Task.Run(async () =>
+    {
+        await Console.OpenStandardInput().CopyToAsync(Stream.Null);
+        app.Lifetime.StopApplication();
+    });
+}
+```
+
+`ChildProcessHostedService` sets `ExitWithParent` only for the process it starts, so ElsaServer isn't affected when you run it on its own. This also covers a crash of Web.Host: the operating system closes the standard input when the parent process ends, and ElsaServer shuts down.
+
 ## Step 10: CORS & Web.Host Configuration Changes
 
 With the hosted services and ElsaServer project in place, the final step is to wire everything together in the Web.Host project, adding configuration sections, registering the hosted services, and allowing cross-origin requests from the ElsaServer.
@@ -1477,7 +1501,7 @@ Configuration options:
 | Property | Description |
 |---|---|
 | `AutoStart` | Whether to automatically launch the child process when Web.Host starts. Set to `true` for ElsaServer.
-| `ExecutablePath` | Leave empty for development, the hosted service auto-resolves the path relative to the build output. Set an absolute path for production deployments. |
+| `ExecutablePath` | Leave empty for development, the hosted service auto-resolves the path relative to the build output. Set an absolute path if you need to point to a specific binary. |
 | `Environment` | The `ASPNETCORE_ENVIRONMENT` passed to the child process. |
 | `Urls` | The URLs the child process will listen on. Must match the URL configuration in the child project's `launchSettings.json`. |
 
@@ -1561,7 +1585,37 @@ You can verify the setup by navigating to:
 - **Elsa Server API**: `https://localhost:44311/elsa/api` Elsa workflow API endpoints
 - **Elsa Studio (Blazor Server)**: `https://localhost:44311` The embedded workflow designer
 
-> **Important:** When you stop Web.Host (Ctrl+C), the `ChildProcessHostedService` base class will automatically terminate the ElsaServer child process via its `StopAsync` method.
+> **Important:** When you stop Web.Host, `ChildProcessHostedService` shuts down the ElsaServer child process in its `StopAsync` method. This works only if you added the `ExitWithParent` code to the ElsaServer `Program.cs` in Step 9. Without it, ElsaServer is killed after 5 seconds, and it keeps running if Web.Host crashes.
+
+### Hosting ElsaServer in Production
+
+Starting ElsaServer as a child process is convenient during development. In production, we recommend hosting it as its own IIS site with its own application pool, or as a Windows Service. Recycling Web.Host then doesn't stop your workflows.
+
+To host ElsaServer as a separate IIS site:
+
+1. Publish the project:
+   ```bash
+   dotnet publish src/YourProjectName.ElsaServer -c Release -o ./publish/elsa-server
+   ```
+2. Create an IIS site with a new application pool for the published folder. Create an `App_Data` folder inside it and give the application pool identity write access to that folder, because Elsa keeps its lock files in `App_Data/locks`.
+3. In the Web.Host project's `appsettings.json`, set `ElsaServer:AutoStart` to `false` and add the public address of the ElsaServer site to `App:CorsOrigins`.
+4. In the ElsaServer project's `appsettings.json`, replace the `localhost` addresses in the `App` and `Elsa` sections with your production addresses.
+5. In the Angular project, set `elsaServerUrl` to the public address of the ElsaServer site. We add this setting in Part 2.
+
+Use these settings for the ElsaServer application pool:
+
+| Setting | Value | Reason |
+|---|---|---|
+| Start Mode | `AlwaysRunning` | Starts ElsaServer together with the application pool |
+| Idle Time-out (minutes) | `0` | Timers and scheduled workflows run only while ElsaServer is running |
+| Maximum Worker Processes | `1` | Each process has its own in-memory scheduler |
+| Disable Overlapped Recycle | `True` | Prevents two ElsaServer processes from running at the same time during a recycle |
+
+Also set **Preload Enabled** to `True` on the ElsaServer site, so ElsaServer starts without waiting for the first request. This setting requires the IIS Application Initialization feature.
+
+> **Note:** If you keep the child process approach on IIS, use the same settings for the Web.Host application pool and site. By default, IIS starts the new worker process before the old one has stopped. The new ElsaServer process then can't bind to its port and exits.
+
+Restarting ElsaServer doesn't delete your workflow instances, because they are stored in SQL Server. Waiting instances continue after the restart, and Elsa restarts the instances that were interrupted while they were executing. An activity can run more than once after a restart, so make sure that activities such as sending an email or calling an external API are safe to repeat.
 
 ## Summary
 
@@ -1583,7 +1637,7 @@ In this first part, we built the complete backend infrastructure for integrating
 
 8. **Extended the permission system**: Added `Pages_Elsa` and its child permissions (workflow definitions, workflow instances) to `AppPermissions` and registered the permission tree in `AppAuthorizationProvider`.
 
-9. **Auto-started ElsaServer from Web.Host**: Built a `ChildProcessHostedService` base class that manages child process lifecycle, with concrete `ElsaServerHostedService` implementations.
+9. **Auto-started ElsaServer from Web.Host**: Built a `ChildProcessHostedService` base class that starts and stops the child process, with concrete `ElsaServerHostedService` implementations.
 
 10. **Wired up CORS and configuration**: Added ElsaServer configuration sections to Web.Host's `appsettings.json`, registered the hosted services, and added the ElsaServer origin to the CORS policy.
 
