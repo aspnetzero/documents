@@ -8,7 +8,7 @@ Below are my top 10 picks for 2026, with short and practical notes on why they m
 
 ## 1) EF Core
 
-![EF Core logo](/images/blog/ef-core.png)
+![EF Core logo](/Images/Blog/ef-core.png)
 
 If your app stores data (and let’s be honest, allmost all do), EF Core is still the default choice. It’s mature, fast enough for most workloads, and integrates perfectly with ASP.NET Core and modern patterns (LINQ, migrations, interceptors, etc.).  
 In 2026, you’re not “choosing EF Core”, you’re choosing how well you’ll use it.
@@ -29,7 +29,7 @@ var affordableProducts = await _context.Products
 ```
 ## 2) Mapperly
 
-![Mapperly logo](/images/blog/mapperly.jpg)
+![Mapperly logo](/Images/Blog/mapperly.jpg)
 
 Mapping is unavoidable once you have DTOs, ViewModels, contracts, and domain models. Mapperly is a great alternative to older runtime-based mappers, especially after the ecosystem got more complicated around “paid vs free” tooling and support models.  
 The big win: source-generation style mapping that stays predictable and performs well.
@@ -47,7 +47,7 @@ var dto = _mapper.ToDto(product);
 ```
 ## 3) xUnit
 
-![xUnit logo](/images/blog/xunit.webp)
+![xUnit logo](/Images/Blog/xunit.webp)
 
 With the ERA of AI generating code faster than humans, the real question becomes: “can we trust it?” Tests are one of the best answers. xUnit remains a clean, popular, and highly compatible testing framework in the .NET ecosystem.  
 If you want maintainable AI-assisted code, you want testable code.
@@ -71,7 +71,7 @@ public class ProductServiceTests
 ```
 ## 4) NSubstitute
 
-![NSubstitute logo](/images/blog/nsubstitute.jpg)
+![NSubstitute logo](/Images/Blog/nsubstitute.jpg)
 
 Mocks and substitutes are essential for unit tests (and sometimes integration tests too). NSubstitute is super readable, quick to adopt, and helps your tests stay focused on behavior rather than complicated setup.  
 It’s one of those libraries that makes testing feel less painful, and more like… normal development.
@@ -88,7 +88,7 @@ await emailService.Received(1).SendAsync("user@test.com", Arg.Any<string>());
 ```
 ## 5) Hangfire
 
-![Hangfire logo](/images/blog/hangfire.svg)
+![Hangfire logo](/Images/Blog/hangfire.svg)
 
 Background jobs are everywhere: sending emails, generating reports, syncing data, cleaning up files, retrying external calls, etc. Hangfire makes this easy without needing a separate Windows Service or a custom scheduler that you’ll regret later.  
 Delayed jobs, recurring cron jobs, retries, dashboards — it’s just very practical.
@@ -104,7 +104,7 @@ RecurringJob.AddOrUpdate("daily-report", () => _reportService.GenerateDaily(), "
 ```
 ## 6) OpenIddict
 
-![OpenIddict logo](/images/blog/openiddict.jpg)
+![OpenIddict logo](/Images/Blog/openiddict.jpg)
 
 A few years ago, many .NET teams used IdentityServer; then the world shifted and commercial licensing became a reality for many setups. OpenIddict is a strong option if you want to build modern OAuth2/OpenID Connect flows inside .NET.  
 In the ERA of AI and automation, Authentication and Autorization is not optional — it’s the front door of your system.
@@ -124,7 +124,7 @@ builder.Services.AddOpenIddict()
 ```
 ## 7) SignalR
 
-![SignalR logo](/images/blog/signalr.webp)
+![SignalR logo](/Images/Blog/signalr.webp)
 
 Realtime features used to be “nice to have”. Now they’re expected: notifications, dashboards, live tracking, chat, collaborative UI, and status updates. SignalR is still the simplest “it just works” approach in ASP.NET Core for realtime communication.  
 Also: it can reduce weird polling logic that makes APIs sad.
@@ -161,7 +161,7 @@ app.MapGet("/products/{id}", (int id) => GetProduct(id))
 
 ## 9) MailKit
 
-![MailKit logo](/images/blog/mailkit.jpg)
+![MailKit logo](/Images/Blog/mailkit.jpg)
 
 “Just send an email” is never just that. MailKit is a solid, widely used library for SMTP and mail handling in .NET. Password resets, invitations, alerts, invoices, notifications — email remains a key workflow in most business apps.  
 If your app is real, it probably needs to send mail sooner or later.
@@ -181,7 +181,7 @@ await client.DisconnectAsync(true);
 ```
 ## 10) StackExchange.Redis
 
-![Redis logo](/images/blog/redis.png)
+![Redis logo](/Images/Blog/redis.png)
 
 Redis is basically the “make it fast (and distributed)” button: caching, pub/sub, distributed locks (carefully), backplanes, rate limiting helpers, etc. StackExchange.Redis is the go-to client library and is battle-tested at scale.  
 Once you scale out even a bit, Redis quickly becomes super useful.

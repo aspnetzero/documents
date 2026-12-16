@@ -50,7 +50,7 @@ We are constantly improving the Power Tools feature based on your feedback. In t
 
 ## 🌅 Upgrade to ABP 9.3
 
-ASP.NET Zero v13.3 is based on ABP 9.3. ABP 9.3 is a major release that includes performance improvement and bug fixes. For more information, see the [ABP 9.3 release notes](https://github.com/aspnetboilerplate/aspnetboilerplate/releases/tag/v9.3).
+ASP.NET Zero v13.3 is based on ABP 9.3. ABP 9.3 is a major release that includes performance improvement and bug fixes. For more information, see the [ABP 9.3 release notes](https://github.com/aspnetboilerplate/aspnetboilerplate/releases/tag/v9.3.0).
 
 ## ✨ Upgrade to Angular 18
 

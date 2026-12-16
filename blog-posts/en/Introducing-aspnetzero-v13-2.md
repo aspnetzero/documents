@@ -32,7 +32,7 @@ We have upgraded the `datatables.net` library to version `2.0.1`. With this vers
 
 ## 🌅 Upgrade to ABP 9.2
 
-ASP.NET Zero v13.2 is based on ABP 9.2. ABP 9.2 is a major release that includes performance improvement and bug fixes. For more information, see the [ABP 9.2 release notes](https://github.com/aspnetboilerplate/aspnetboilerplate/releases/tag/v9.2).
+ASP.NET Zero v13.2 is based on ABP 9.2. ABP 9.2 is a major release that includes performance improvement and bug fixes. For more information, see the [ABP 9.2 release notes](https://github.com/aspnetboilerplate/aspnetboilerplate/releases/tag/v9.2.0).
 
 ## 🐛 Update packages and bug fixes
 

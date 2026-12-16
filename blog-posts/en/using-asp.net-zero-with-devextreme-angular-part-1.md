@@ -8,7 +8,7 @@ By the end of this tutorial, you will have a solid understanding of how to use A
 
 ## Creating & Running The Project
 
-We're creating and downloading the solution named `Acme.PhoneBookDemo` as described in [Getting Started]([Getting-Started-Angular](https://docs.aspnetzero.com/en/aspnet-core-angular/latest/Getting-Started-Angular)) document. Please follow the getting started document, run the application, login as default tenant admin (select `Default` as tenancy name, use `admin` as username and `123qwe` as the password) and see the dashboard below:
+We're creating and downloading the solution named `Acme.PhoneBookDemo` as described in [Getting Started](https://docs.aspnetzero.com/aspnet-core-angular/latest/Getting-Started-Angular) document. Please follow the getting started document, run the application, login as default tenant admin (select `Default` as tenancy name, use `admin` as username and `123qwe` as the password) and see the dashboard below:
 
 <img src="/Images/Blog/dashboard1.png" alt="Dashboard" style="width:100.0%" />
 
@@ -41,7 +41,7 @@ Open `*\src\app\shared\layout\nav\app-navigation.service.ts` in the client side 
 new AppMenuItem("PhoneBook", null, "flaticon-book", "/app/main/phonebook")
 ```
 
-`PhoneBook` is the menu name (will localize below), `null` is for permission name (will set it later), `flaticon-book` is just an arbitrary icon class (from [this set](http://keenthemes.com/metronic/preview/?page=components/icons/flaticon&demo=default)) and `/phonebook` is the Angular route.
+`PhoneBook` is the menu name (will localize below), `null` is for permission name (will set it later), `flaticon-book` is just an arbitrary icon class (from [this set](https://keenthemes.com/metronic)) and `/phonebook` is the Angular route.
 
 If you run the application, you can see a new menu item on the left menu, but it won't work (it redirects to default route) if you click to the menu item, since we haven't defined the Angular route yet.
 
@@ -67,7 +67,7 @@ If we don't define "PhoneBook"s value for other localization dictionaries, defau
 
 ### Angular Route
 
-Angular has a powerful URL routing system. ASP.NET Zero has defined routes in a few places (for modularity, see [main menu & layout]([Features-Angular-Main-Menu-Layout.md](https://docs.aspnetzero.com/en/aspnet-core-angular/latest/Features-Angular-Main-Menu-Layout))). We want to add phone book page to the main module. So, open `*\src\app\main\main-routing.module.ts` in the client side and add a new route just below to the dashboard:
+Angular has a powerful URL routing system. ASP.NET Zero has defined routes in a few places (for modularity, see [main menu & layout](https://docs.aspnetzero.com/aspnet-core-angular/latest/Features-Angular-Main-Menu-Layout)). We want to add phone book page to the main module. So, open `*\src\app\main\main-routing.module.ts` in the client side and add a new route just below to the dashboard:
 
 ```ts
 {

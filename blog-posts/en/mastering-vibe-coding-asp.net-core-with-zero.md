@@ -307,7 +307,7 @@ I want to create a page in my MVC app to manage products. Each product will have
 
 ### The Result
 
-![The Result](./images/anz-ai-guides-result.gif)
+![The Result](/Images/Blog/anz-ai-guides-result.gif)
 
 From this single natural language prompt, the AI generated:
 

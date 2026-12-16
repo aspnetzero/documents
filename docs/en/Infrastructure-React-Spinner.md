@@ -4,7 +4,7 @@ ASP.NET Zero React UI uses [Ant Design's Spin component](https://ant.design/comp
 
 ## Route Loading Spinner
 
-When lazy-loaded routes are being loaded, a centered spinner is shown. This is implemented in [AppRouter.tsx](../src/routes/AppRouter.tsx):
+When lazy-loaded routes are being loaded, a centered spinner is shown. This is implemented in `src/routes/AppRouter.tsx`:
 
 ```tsx
 import { Spin } from "antd";

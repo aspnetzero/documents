@@ -228,6 +228,10 @@
                 {
                   "text": "Google Authenticator",
                   "path": "Google-Authenticator-Usage.md"
+                },
+                {
+                  "text": "Cookie Consent",
+                  "path": "Features-Angular-Cookie-Consent.md"
                 }
               ]
             },
@@ -515,7 +519,7 @@
           "path": "Infrastructure-Angular-Npm-Packages.md"
         },
         {
-          "text": "Angular CLI & WebPack",
+          "text": "Angular CLI",
           "path": "Infrastructure-Angular-Angular-CLI-WebPack.md"
         },
         {
@@ -604,6 +608,10 @@
           "path": "Power-Tools-How-It-Works.md"
         },
         {
+          "text": "Upgrading Your Project",
+          "path": "Power-Tools-Upgrade.md"
+        },
+        {
           "text": "Development Guide",
           "items": [
             {
@@ -657,6 +665,10 @@
     {
       "text": "Migration from AutoMapper to Mapperly",
       "path": "Migrating-From-AutoMapper-To-Mapperly.md"
+    },
+    {
+      "text": "Migration to Signal Forms",
+      "path": "Migrating-To-Signal-Forms-Angular.md"
     },
     {
       "text": "Change Logs",

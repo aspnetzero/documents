@@ -190,7 +190,7 @@ There are 31 instances of this alert. AspNet Zero doesn't return any HTML respon
 To block XSS attacks, you must prevent malicious code from entering the DOM. When a value is inserted into the DOM from a template, via property, attribute, style, class binding, or interpolation, you need to sanitize and escape untrusted values.
 
 - http://projects.webappsec.org/Cross-Site-Scripting
-- http://cwe.mitre.org/data/definitions/79.html
+- https://cwe.mitre.org/data/definitions/79.html
 
 
 

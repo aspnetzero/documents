@@ -50,7 +50,7 @@ With the new Power Tools experience, you can also use the **Regenerate All** fea
 
 You can read the dedicated blog post here:
 
-[Global .NET Tool for Power Tools](https://aspnetzero.com/global-dotnet-tool-for-power-tools)
+[Global .NET Tool for Power Tools](https://aspnetzero.com/blog/introducing-power-tools-as-a-global-net-tool)
 
 ## 📦 Migrated from Yarn to pnpm
 
@@ -87,8 +87,8 @@ Elsa v3 is a powerful workflow engine for .NET applications. The new integration
 
 You can find the related posts here:
 
-- [How to Integrate Elsa v3 with ASP.NET Zero - Part 1: Backend Setup](https://aspnetzero.com/how-to-integrate-elsa-v3-with-aspnet-zero-part-1)
-- [How to Integrate Elsa v3 with ASP.NET Zero - Part 2: Angular Frontend Integration](https://aspnetzero.com/how-to-integrate-elsa-v3-with-aspnet-zero-part-2)
+- [How to Integrate Elsa v3 with ASP.NET Zero - Part 1: Backend Setup](https://aspnetzero.com/blog/how-to-integrate-elsa-v3-with-aspnet-zero-part-1)
+- [How to Integrate Elsa v3 with ASP.NET Zero - Part 2: Angular Frontend Integration](https://aspnetzero.com/blog/how-to-integrate-elsa-v3-with-aspnet-zero-part-2)
 
 We also published guidance for the ASP.NET Core MVC & jQuery architecture to help MVC users integrate Elsa 3.x into their projects.
 

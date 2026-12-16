@@ -29,4 +29,4 @@ See the [road map](Road-Map.md) for some planned features for next releases.
 ASP.NET Zero is developed based on the **ASP.NET Boilerplate** web application framework and the **Metronic** UI Theme. So, you can refer to their web sites to learn more about capabilities of ASP.NET Zero, other details and UI options.
 
 - [ASP.NET Boilerplate](https://aspnetboilerplate.com/Pages/Documents)
-- [Metronic](http://www.keenthemes.com/preview/metronic/)
+- [Metronic](https://www.keenthemes.com/preview/metronic/)

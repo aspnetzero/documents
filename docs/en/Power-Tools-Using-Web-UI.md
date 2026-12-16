@@ -59,7 +59,7 @@ The Entity Information step defines the entity-level settings:
 5. **Base Class:** The entity base class, such as `Entity`, `AuditedEntity`, `CreationAuditedEntity`, or `FullAuditedEntity`.
 6. **Primary Key:** The primary key type.
 7. **Generate Overridable Entity:** Creates extension classes so custom code can survive re-generation.
-8. **Menu Position:** The application menu path for generated UI pages.
+8. **Menu Position:** The application menu path for generated UI pages: `main`, `admin`, a group path under the root menu such as `Catalog/Products`, or a group path under **Administration** such as `admin/Reports`. Click **Choose in menu** to pick the place in your project's menu instead. See [Choosing the Menu Location](#choosing-the-menu-location).
 9. **Create Excel Export Button:** Adds Excel export support.
 10. **Create Excel Import Button:** Adds Excel import support.
 11. **Track Entity History:** Enables entity history/audit support.
@@ -75,6 +75,23 @@ The Entity Information step defines the entity-level settings:
 
 ![ASP.NET Zero Power Tools Entity Information](images/power-tools-entity-generation-entity-info-tab.png)
 
+### Choosing the Menu Location
+
+**Choose in menu** opens your project's menu, read from its navigation file: `app-navigation.service.ts` for Angular, `appNavigation.tsx` for React, or the area's `NavigationProvider` for MVC. The entity's menu item is shown where Power Tools will put it.
+
+Hover between two menu items to choose one of these:
+
+* **Move here:** Puts the menu item at that place.
+* **New group here:** Creates a group at that place and puts the menu item in it.
+
+The preview is produced by the same code that runs during generation, so the generated menu matches it. Power Tools can add items to the root menu, to **Administration**, and to the groups it can reach with a menu position, such as the groups it created itself, under the root menu or under **Administration**. ASP.NET Zero's own groups (such as **Saas** and **Notifications**) are shown locked.
+
+A group created under **Administration** gives a menu position such as `admin/Reports`. The entity stays an Administration entity: its permissions, routes and pages are the same as with `admin`, only its menu item goes into the group.
+
+**Apply** fills **Menu Position** and stores the place as `MenuPlacement` in the entity JSON file, so the menu item stays there when you generate the entity again. **Use default position** removes the stored place. Typing a different **Menu Position** also removes it, because the place refers to an item of the previous group.
+
+> In React projects, a menu item placed this way goes exactly where you put it. Without a stored place, React puts generated items in a group named after their namespace.
+
 ## Properties Step
 
 The Properties step defines entity properties such as strings, integers, booleans, decimals, dates, GUIDs, and enums.
@@ -89,9 +106,37 @@ For each property, you can configure validation and UI behavior, including:
 * Advanced filtering.
 * Create/edit form visibility.
 
-The same step also lets you define enum types used by the entity.
+The same step also lets you define enum types used by the entity and the order in which its records are listed. See [Default Sorting](#default-sorting).
 
 ![ASP.NET Zero Power Tools Entity Property](images/power-tools-entity-generation-property-modal.png)
+
+### Default Sorting
+
+**Default Sorting** sets the order in which the entity's records are listed. Click **Add Sort Column**, then choose a column and **Ascending** or **Descending**. The first row (**Sort by**) is the main sort column. A **Then by** row orders the records that are equal in all the rows above it. Records that are equal in every row are ordered by `Id`. Use the arrows to reorder the rows and the delete button to remove one.
+
+You can sort by:
+
+* `Id`.
+* The audit columns of the base class: `CreationTime` for `CreationAuditedEntity`, and `CreationTime` and `LastModificationTime` for `AuditedEntity` and `FullAuditedEntity`.
+* The entity's properties, including enum properties and properties that are not shown on the list page (marked **not listed**). File, JSON, list, and multilingual properties can't be used. A selected column that can no longer be used, for example because its property became multilingual, is marked in the list and removed when you save the entity.
+
+![ASP.NET Zero Power Tools Default Sorting](images/power-tools-default-sorting.png)
+
+Power Tools uses the default sorting in three places:
+
+* **List page:** Records are listed in this order until a column header is clicked. Sort columns that are not shown on the list page are still used.
+* **Excel export:** The exported file lists the records in this order.
+* **Lookups of other entities:** When another entity has a navigation property to this entity, its lookup table, dropdown, or typeahead lists this entity's records in the same order.
+
+In the example above, categories are listed by `DisplayOrder` from highest to lowest, and categories with the same `DisplayOrder` are listed by name. The **Pick category** dialog of a product lists them in the same order:
+
+![ASP.NET Zero Power Tools Default Sorting in a Lookup Table](images/power-tools-default-sorting-lookup.png)
+
+The lookup methods are generated in the application service of the entity that has the navigation property. After you change the default sorting of an entity, generate the entities that refer to it again to update their lookups.
+
+Without a default sorting, the list page is ordered by `Id`, and the Excel export and lookups list the records in the order the database returns them.
+
+> If you customized the application service templates on the **Templates** page, add the `{{Default_Sorting_Here}}`, `{{Default_Sorting_Select_Here}}`, `{{Default_Sorting_OrderBy_Here}}`, and `{{NP_Lookup_Sorting_Here}}` placeholders to them to use the default sorting. See [Predefined Placeholders](Power-Tools-Understanding-Power-Tools-Templates.md#predefined-placeholders).
 
 ## Navigation Properties Step
 

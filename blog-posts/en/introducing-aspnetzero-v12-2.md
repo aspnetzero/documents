@@ -44,10 +44,10 @@ npm test tests/mvc
 ```
 
 UI Test Report
-![Ui Test](/images/blog/ui-test-report.png)
+![Ui Test](/Images/Blog/ui-test-report.png)
 
 UI Test Report Detail
-![Ui Test](/images/blog/ui-test-report-detail.png)
+![Ui Test](/Images/Blog/ui-test-report-detail.png)
 
 ### 🌙 Better contract for readibility in Dark mode
 
@@ -74,7 +74,7 @@ We have decided to **remove** the **Xamarin** template from our product. This **
 
 **Don't worry** 😟, though! We are still **committed** to **providing** you with the best **mobile development** experience with **MAUI**. We will continue to support our **existing Xamarin** customers and provide them with the necessary resources **to migrate** to other platforms.
 
-![Xamarin](/images/blog/maui-application.png)
+![Xamarin](/Images/Blog/maui-application.png)
 
 Check out for more -> [https://docs.aspnetzero.com/en/aspnet-core-mvc/latest/Development-Guide-MAUI](https://docs.aspnetzero.com/en/aspnet-core-mvc/latest/Development-Guide-MAUI)
 

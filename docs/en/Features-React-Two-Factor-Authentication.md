@@ -30,7 +30,7 @@ if (DebugHelper.IsDebug)
 
 ## SMS Verification
 
-This is available if user has a confirmed phone number. In order to validate a phone number, a user should open my settings modal as explained in [here](Features-React-User-Menu#profile-settings). 
+This is available if user has a confirmed phone number. In order to validate a phone number, a user should open my settings modal as explained in [here](Features-React-User-Menu#my-settings). 
 When the user enters the phone number, a button will appear to validate to phone number. 
 When the validate button is clicked, an SMS message is sent to entered phone number including a validation code and another modal window is opened for entering the validation code. 
 When user enters this validation code, the phone number for the user will be set as validated. SMS sending is implemented in ASP.NET Zero using Twilio but an empty SmsSender class is used by default which writes SMS messages to log file.

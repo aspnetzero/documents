@@ -90,17 +90,13 @@ After all, Nginx ingress controller will allow AspNet Zero app tp use "." in req
 
 Open the OWASP ZAP application and load the script from "aspnet-core\etc\owasp\abpzerotemplate-React\abpzerotemplate-React-http-sender-script.js" by clicking the scripts area and then load icon as shown below;
 
-<img src="images/owas-zap-load-script-React.png" alt="Load Zest Script" class="thumbnail" />
+<img src="images/owas-zap-load-script-angular.png" alt="Load Zest Script" class="thumbnail" />
 
-When the script load window appears, select the properties as shown below;
-
-<img src="images/owas-zap-load-script-React-props.png" alt="Load Zest Script Properties" class="thumbnail" />
+When the script load window appears, select "HTTP Sender" as the script type and an ECMAScript script engine, then save it.
 
 This script will be used to automatically add "authorization" header to each request. The script itself contains "ACCESS_TOKEN_HERE" placeholder for the token value. So, you need to go to [https://abpzerotemplate-host-www/swagger/](https://abpzerotemplate-host-www/swagger/) endpoint and get a token from "TokenAuth/Authenticate" endpoint and replace this placeholder.
 
 Don't forget to enable the HTTP Sender script after importing it. Otherwise, OWASP ZAP can't make authorized requests to your API endpoints.
-
-<img src="images/owas-zap-load-context-React.png" alt="Load OWASP Context" class="thumbnail" />
 
 
 

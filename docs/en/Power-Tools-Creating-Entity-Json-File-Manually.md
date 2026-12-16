@@ -28,7 +28,8 @@ JSON fields are case sensitive.
 | Name | Description |
 | --- | --- |
 | IsRegenerate | Set `true` if this entity was generated before. |
-| MenuPosition | Menu path for the generated page. Examples: `main`, `admin`, or a custom menu position. |
+| MenuPosition | Menu path for the generated page. Examples: `main`, `admin`, a custom menu position such as `Catalog/Products` (groups under the root menu), or `admin/Reports` (groups under Administration; the entity keeps the permissions and routes of `admin`). |
+| MenuPlacement | Optional. Where the menu item goes in its group (the group is set by `MenuPosition`): `{ "After": "Users" }` or `{ "Before": "Users" }`, using the name of another menu item of that group (see the note below the table). When `MenuPosition` creates a new group, the group is placed there instead and the menu item goes inside it. If the item is not found, or the value is `null`, the default position is used. **Choose in menu** in the web UI fills it for you. |
 | RelativeNamespace | Namespace of your entity, not including the project's root namespace. |
 | EntityName | Singular entity name. |
 | EntityNamePlural | Plural entity name. |
@@ -60,6 +61,9 @@ JSON fields are case sensitive.
 | NavigationProperties | Foreign key navigation properties. See **Navigation Properties Table**. |
 | NavigationPropertyOneToManyTables | Child entities for master-detail pages. |
 | EnumDefinitions | Enum definitions used by the entity. See **Enum Definitions Table**. |
+| DefaultSorting | Optional. Order of the list page, of the Excel export, and of the lookups of entities that refer to this entity. See **Default Sorting Table**. |
+
+> In `MenuPlacement`, a menu item is referred to by its name: the `AppMenuItem` name in Angular, the `id` in React, and the last part of the page name in MVC. When two items of the same group have the same name, as the host and tenant dashboards do, write the name and the permission separated by a vertical bar, such as `{ "After": "Dashboard|Pages.Tenant.Dashboard" }`.
 
 ## Properties Table
 
@@ -108,12 +112,24 @@ JSON fields are case sensitive.
 | Namespace | Enum namespace. |
 | EnumProperties | Enum members. Example: `"EnumProperties": [{ "Name": "Liquid", "Value": 1 }]`. |
 
+## Default Sorting Table
+
+Each item of `DefaultSorting` is a sort column. The first item is the main sort column, and each next item orders the records that are equal in the items before it.
+
+| Name | Description |
+| --- | --- |
+| PropertyName | Column to sort by: `Id`, an audit column of the base class (`CreationTime` or `LastModificationTime`), or a property of the entity, including enum properties. File, JSON, list, and multilingual properties can't be used. |
+| Direction | `asc` or `desc`. The default is `asc`. |
+
+Items whose column can't be used are skipped with a warning during generation. `Id` is added as the last sort column when it is not in the list, so records that are equal in all the items keep the same order on every page. When `DefaultSorting` is empty or missing, the list page is ordered by `Id`, and the Excel export and lookups list the records in the order the database returns them. Example: `"DefaultSorting": [{ "PropertyName": "DisplayOrder", "Direction": "desc" }, { "PropertyName": "Name", "Direction": "asc" }]`. See [Default Sorting](Power-Tools-Using-Web-UI.md#default-sorting).
+
 ## Example JSON Input
 
 ```json
 {
   "IsRegenerate": false,
   "MenuPosition": "main",
+  "MenuPlacement": null,
   "RelativeNamespace": "Products",
   "EntityName": "Product",
   "EntityNamePlural": "Products",
@@ -211,6 +227,12 @@ JSON fields are case sensitive.
           "Value": 2
         }
       ]
+    }
+  ],
+  "DefaultSorting": [
+    {
+      "PropertyName": "Name",
+      "Direction": "asc"
     }
   ]
 }

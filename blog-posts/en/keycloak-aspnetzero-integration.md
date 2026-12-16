@@ -96,11 +96,11 @@ Inside the Keycloak admin panel:
 
 Fill the form as shown below:
 
-![Keycloack Client - General Settings](./images/Blog/keycloack-configuration-1.jpg)
+![Keycloack Client - General Settings](/Images/Blog/keycloack-configuration-1.jpg)
 
-![Keycloack Client - Capability Config](./images/Blog/keycloack-configuration-2.jpg)
+![Keycloack Client - Capability Config](/Images/Blog/keycloack-configuration-2.jpg)
 
-![Keycloack Client - Login Settings](./images/Blog/keycloack-configuration-3.jpg)
+![Keycloack Client - Login Settings](/Images/Blog/keycloack-configuration-3.jpg)
 
 Save the form after filling all the sections. Then go to **Credentials** and copy the **Client Secret** — we will use it in our ASP.NET Zero project.
 

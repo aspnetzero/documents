@@ -1,14 +1,14 @@
 # Integrating ELSA with ASP.NET Zero
 
-[Elsa](https://elsa-workflows.github.io/elsa-core/) is a great open source .NET Standard workflows library. Elsa allows creation of workflows by code, by JSON definition or by its workflow designer UI. In this document, we will basically integrate Elsa with ASP.NET Zero and create a simple workflow following official [Elsa Dashboard + Server](https://elsa-workflows.github.io/elsa-core/docs/next/quickstarts/quickstarts-aspnetcore-server-dashboard-and-api-endpoints) document.
+[Elsa](https://v2.elsaworkflows.io/) is a great open source .NET Standard workflows library. Elsa allows creation of workflows by code, by JSON definition or by its workflow designer UI. In this document, we will basically integrate Elsa with ASP.NET Zero and create a simple workflow following official [Elsa Dashboard + Server](https://v2.elsaworkflows.io/docs/quickstarts/elsa-dashboard-and-server) document.
 
-Fully integrated Elsa sample project can be found on [GitHub](https://github.com/aspnetzero/aspnet-zero-samples/tree/master/ElsaDemo).
+Fully integrated Elsa sample project can be found on [GitHub](https://github.com/aspnetzero/aspnet-zero-samples/tree/master/ElsaAngularDemo).
 
 > Warning: In ASP.NET Zero versions prior to v13.0.0, Angular 16 is used. Elsa v2 is compatible with Angular 16, so it works seamlessly with these versions. However, when upgrading to newer versions of ASP.NET Zero, you should consider Elsa v2's compatibility.
 
 ## Create Project
 
-In order to start integrating Elsa with ASP.NET Zero, first follow ASP.NET Zero's [Getting Started](Getting-Started-Core.md) document and create a new project. 
+In order to start integrating Elsa with ASP.NET Zero, first follow ASP.NET Zero's [Getting Started](https://docs.aspnetzero.com/aspnet-core-angular/latest/Getting-Started-Angular) document and create a new project. 
 
 ## Configuring Host Project
 
@@ -771,7 +771,7 @@ new AppMenuItem('Workflows', null, 'flaticon2-setup', '/app/admin/elsa'),
 
 ### Authentication of Elsa Dsahboard
 
-Elsa's Dashboard uses its own http client to call the server APIs. So, we need to send ASP.NET Zero's authentication token with Elsa's HTTP requests to server. In order to do this, we will be using Elsa Studio's custom plugin approach. For more info, you can check its [documentation](https://elsa-workflows.github.io/elsa-core/docs/next/extensibility/extensibility-designer-plugins#custom-plugins).
+Elsa's Dashboard uses its own http client to call the server APIs. So, we need to send ASP.NET Zero's authentication token with Elsa's HTTP requests to server. In order to do this, we will be using Elsa Studio's custom plugin approach. For more info, you can check its [documentation](https://v2.elsaworkflows.io/docs/extensibility/designer-plugins#custom-plugins).
 
 So, we need to add code block below to `index.html` file;
 
@@ -820,4 +820,4 @@ That's all. You can now run the application and navigate to Elsa Dashboard page 
 
 ## Sample Workflow
 
-You can create a sample workflow as explained in [Elsa Documentation](https://elsa-workflows.github.io/elsa-core/docs/next/quickstarts/quickstarts-aspnetcore-server-dashboard-and-api-endpoints#the-workflow). This sample workflow starts with a request to `/hello-world` endpoint and returns the specified HTTP response.
+You can create a sample workflow as explained in [Elsa Documentation](https://v2.elsaworkflows.io/docs/quickstarts/elsa-dashboard-and-server#the-workflow). This sample workflow starts with a request to `/hello-world` endpoint and returns the specified HTTP response.

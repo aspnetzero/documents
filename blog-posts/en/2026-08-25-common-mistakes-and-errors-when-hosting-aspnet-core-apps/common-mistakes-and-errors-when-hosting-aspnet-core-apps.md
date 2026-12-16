@@ -25,7 +25,7 @@ Errors like `500.30`, `500.31` and `502.5` are not real error messages. They are
 
 Open **Event Viewer** and go to **Windows Logs > Application**. Look for the most recent entry with the source `IIS AspNetCore Module V2`. This is where the ASP.NET Core Module writes the actual exception it caught while starting your app.
 
-![Event Viewer showing an IIS AspNetCore Module V2 error entry with the real startup exception](images/01-event-viewer-ancm-error.jpg)
+![Event Viewer showing an IIS AspNetCore Module V2 error entry with the real startup exception](/Images/Blog/01-event-viewer-ancm-error.jpg)
 
 Nine times out of ten, the answer is right there — a missing configuration key, a `SqlException`, or a `FileNotFoundException` for an assembly.
 
@@ -81,11 +81,11 @@ dotnet --list-runtimes
 
 You should see both `Microsoft.NETCore.App` and `Microsoft.AspNetCore.App` at a version equal to or newer than your target framework.
 
-![Terminal output of dotnet --list-runtimes showing Microsoft.AspNetCore.App and Microsoft.NETCore.App entries](images/02-dotnet-list-runtimes.png)
+![Terminal output of dotnet --list-runtimes showing Microsoft.AspNetCore.App and Microsoft.NETCore.App entries](/Images/Blog/02-dotnet-list-runtimes.png)
 
 You can also confirm the module in IIS Manager. Select the server node, open **Modules**, and look for `AspNetCoreModuleV2`.
 
-![IIS Manager Modules list with AspNetCoreModuleV2 highlighted](images/03-iis-modules-aspnetcoremodulev2.jpg)
+![IIS Manager Modules list with AspNetCoreModuleV2 highlighted](/Images/Blog/03-iis-modules-aspnetcoremodulev2.jpg)
 
 **Note:** A common variation of this problem is installing the correct bundle but targeting a newer framework. If your app targets .NET 10 and the server only has the .NET 8 runtime, you get `500.31`. Either install the matching runtime or publish self-contained.
 
@@ -110,7 +110,7 @@ If your application pool runs in 32-bit mode but your app was published for x64 
 
 **Solution:** In IIS Manager, select your application pool, open **Advanced Settings**, and check **Enable 32-Bit Applications**. For a normal 64-bit publish this must be `False`.
 
-![IIS application pool Advanced Settings dialog with the Enable 32-Bit Applications option highlighted](images/04-app-pool-32bit-setting.jpg)
+![IIS application pool Advanced Settings dialog with the Enable 32-Bit Applications option highlighted](/Images/Blog/04-app-pool-32bit-setting.jpg)
 
 On Azure App Service, go to **Configuration > General settings** and confirm that **Platform** matches the bitness of your build.
 
@@ -185,7 +185,7 @@ CREATE USER [IIS APPPOOL\MyAppPool] FOR LOGIN [IIS APPPOOL\MyAppPool];
 ALTER ROLE db_owner ADD MEMBER [IIS APPPOOL\MyAppPool];
 ```
 
-![SQL Server Management Studio showing a login created for the IIS APPPOOL identity](images/05-sql-server-apppool-login.jpg)
+![SQL Server Management Studio showing a login created for the IIS APPPOOL identity](/Images/Blog/05-sql-server-apppool-login.jpg)
 
 Do not grant `sysadmin` just to make it work. Give the login access to the one database it needs.
 
@@ -286,11 +286,11 @@ This shows every key, its value, and which provider supplied it. Remove the endp
 
 This is one of the most confusing hosting problems, because it only appears in production. IIS Express installs WebDAV but leaves it commented out, so you never see it locally. On a real IIS server, the WebDAV module is registered and it claims the `PUT` and `DELETE` verbs before your application ever sees the request.
 
-![A DELETE request answered with 405 Method Not Allowed and an Allow header listing only GET, HEAD, OPTIONS and TRACE](images/06-405-method-not-allowed.png)
+![A DELETE request answered with 405 Method Not Allowed and an Allow header listing only GET, HEAD, OPTIONS and TRACE](/Images/Blog/06-405-method-not-allowed.png)
 
 It also produces a false CORS error. Because the WebDAV module rejects the request before your CORS middleware runs, the response has no `Access-Control-Allow-Origin` header, and the browser reports it as a CORS failure. Developers then spend hours on CORS configuration for a problem that has nothing to do with CORS. The giveaway is that only `DELETE` or `PUT` fails while every other verb is fine.
 
-![Diagram comparing the IIS pipeline with WebDAV registered, where a DELETE returns 405 before reaching the app, and with the module removed, where it reaches the controller and returns 204](images/07-webdav-pipeline-diagram.png)
+![Diagram comparing the IIS pipeline with WebDAV registered, where a DELETE returns 405 before reaching the app, and with the module removed, where it reaches the controller and returns 204](/Images/Blog/07-webdav-pipeline-diagram.png)
 
 **Solution:** Remove the module and the handler in your `web.config`:
 
@@ -319,7 +319,7 @@ There are **three independent limits** in play, and raising only one of them doe
 | Kestrel / ANCM | `MaxRequestBodySize` | 30,000,000 bytes |
 | Multipart form parsing | `FormOptions.MultipartBodyLengthLimit` | 134,217,728 bytes |
 
-![Diagram of a 50 MB upload passing through IIS request filtering, Kestrel and FormOptions, blocked at the first 30 MB gate before reaching the upload action](images/11-request-size-limits-diagram.png)
+![Diagram of a 50 MB upload passing through IIS request filtering, Kestrel and FormOptions, blocked at the first 30 MB gate before reaching the upload action](/Images/Blog/11-request-size-limits-diagram.png)
 
 **Solution:** Raise all of them consistently. In `web.config`:
 
@@ -426,7 +426,7 @@ app.MapFallbackToFile("index.html");
 
 When nginx, Apache, ARR, or a cloud load balancer terminates TLS, it talks to Kestrel over plain HTTP. Your app sees `Request.Scheme == "http"` and `RemoteIpAddress` as the proxy address. Anything that builds an absolute URL — authentication callbacks, password reset links, generated emails — produces the wrong scheme.
 
-![Diagram showing a browser connecting over HTTPS to a reverse proxy which forwards over HTTP to Kestrel, with X-Forwarded-Proto carrying the original scheme](images/08-reverse-proxy-forwarded-headers-diagram.png)
+![Diagram showing a browser connecting over HTTPS to a reverse proxy which forwards over HTTP to Kestrel, with X-Forwarded-Proto carrying the original scheme](/Images/Blog/08-reverse-proxy-forwarded-headers-diagram.png)
 
 **Solution:** Enable the forwarded headers middleware, and place it **before** authentication, HTTPS redirection and HSTS.
 
@@ -475,7 +475,7 @@ location / {
 
 ASP.NET Core encrypts authentication cookies and antiforgery tokens with the Data Protection key ring. By default, on IIS the key ring is tied to the app and can be lost on recycle; in a container it lives in the filesystem and disappears on restart; and in a scaled-out deployment each instance generates **its own** key ring. A cookie issued by instance A cannot be decrypted by instance B.
 
-![Diagram of two load-balanced application instances, each with its own key ring, versus both instances sharing a single persisted key ring](images/09-data-protection-key-ring-diagram.png)
+![Diagram of two load-balanced application instances, each with its own key ring, versus both instances sharing a single persisted key ring](/Images/Blog/09-data-protection-key-ring-diagram.png)
 
 **Solution:** Persist the keys to a shared store and pin the application name so every instance reads the same ring.
 
@@ -539,7 +539,7 @@ In production, terminate TLS at the reverse proxy or ingress instead, and let th
 
 If you host an ASP.NET Core backend and a SPA frontend (Angular, React, Vue) as two separate sites, the browser enforces CORS on every API call. Locally you probably used a dev-server proxy, so the problem never appeared.
 
-![Browser console showing a CORS policy error for a request from the SPA origin to the API origin](images/10-cors-console-error.png)
+![Browser console showing a CORS policy error for a request from the SPA origin to the API origin](/Images/Blog/10-cors-console-error.png)
 
 **Solution:** Configure CORS on the backend with the exact production origin of your SPA:
 

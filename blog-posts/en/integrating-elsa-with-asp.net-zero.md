@@ -1,6 +1,6 @@
 # Integrating ELSA with ASP.NET Zero
 
-[Elsa](https://elsa-workflows.github.io/elsa-core/) is a great open source .NET Standard workflows library. Elsa allows creation of workflows by code, by JSON definition or by its workflow designer UI. In this document, we will basically integrate Elsa with ASP.NET Zero and create a simple workflow following official [Elsa Dashboard + Server](https://elsa-workflows.github.io/elsa-core/docs/next/quickstarts/quickstarts-aspnetcore-server-dashboard-and-api-endpoints) document.
+[Elsa](https://v2.elsaworkflows.io/) is a great open source .NET Standard workflows library. Elsa allows creation of workflows by code, by JSON definition or by its workflow designer UI. In this document, we will basically integrate Elsa with ASP.NET Zero and create a simple workflow following official [Elsa Dashboard + Server](https://v2.elsaworkflows.io/docs/quickstarts/elsa-dashboard-and-server) document.
 
 Fully integrated Elsa sample project can be found on [GitHub](https://github.com/aspnetzero/aspnet-zero-samples/tree/master/ElsaMvcDemo).
 
@@ -598,4 +598,4 @@ That's all. You can now run the application and navigate to `/Workflows` page an
 
 ## Sample Workflow
 
-You can create a sample workflow as explained in [Elsa Documentation](https://elsa-workflows.github.io/elsa-core/docs/next/quickstarts/quickstarts-aspnetcore-server-dashboard-and-api-endpoints#the-workflow). This sample workflow starts with a request to `/hello-world` endpoint and returns the specified HTTP response.
+You can create a sample workflow as explained in [Elsa Documentation](https://v2.elsaworkflows.io/docs/quickstarts/elsa-dashboard-and-server#the-workflow). This sample workflow starts with a request to `/hello-world` endpoint and returns the specified HTTP response.

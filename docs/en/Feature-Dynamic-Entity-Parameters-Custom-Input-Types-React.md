@@ -56,7 +56,7 @@ src/pages/admin/components/common/input-types/
 
 ## Frontend: Creating a Custom Input Component
 
-First, understand the interface your component must implement. The `InputTypeComponentProps` interface is defined in [types.ts](../src/pages/admin/components/common/input-types/types.ts):
+First, understand the interface your component must implement. The `InputTypeComponentProps` interface is defined in `src/pages/admin/components/common/input-types/types.ts`:
 
 ```typescript
 export interface InputTypeComponentProps {
@@ -175,7 +175,7 @@ After creating the input component, you need to register it in the input types c
 
 ### Step 1: Add the Type Name
 
-Open [types.ts](../src/pages/admin/components/common/input-types/types.ts) and add your new type to the `InputTypeName` union:
+Open `src/pages/admin/components/common/input-types/types.ts` and add your new type to the `InputTypeName` union:
 
 ```typescript
 export type InputTypeName =
@@ -188,7 +188,7 @@ export type InputTypeName =
 
 ### Step 2: Register in Constants
 
-Open [input-types.constants.ts](../src/pages/admin/components/common/input-types/input-types.constants.ts) and add your component:
+Open `src/pages/admin/components/common/input-types/input-types.constants.ts` and add your component:
 
 ```typescript
 import type { InputTypeConfigurationDefinition } from "./types";

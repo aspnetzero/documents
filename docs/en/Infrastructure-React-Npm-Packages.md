@@ -16,4 +16,4 @@ ASP.NET Zero React UI uses [pnpm](https://pnpm.io/) (preferred) or [NPM](https:/
 
 ## Package.json
 
-Dependencies are defined in [package.json](../package.json). After modifying dependencies, run `pnpm install` or `npm install` to update your `node_modules` folder.
+Dependencies are defined in `package.json`. After modifying dependencies, run `pnpm install` or `npm install` to update your `node_modules` folder.

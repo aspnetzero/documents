@@ -10,7 +10,7 @@ Open **src\\app\\shared\\layout\\nav\\app-navigation.service.ts** in the client 
 new AppMenuItem("PhoneBook", null, "flaticon-book", "/app/main/phonebook")
 ```
 
-**PhoneBook** is the menu name (will localize below), **null** is for permission name (will set it later), **flaticon-book** is just an arbitrary icon class (from [this set](http://keenthemes.com/metronic/preview/?page=components/icons/flaticon&demo=default)) and **/phonebook** is the Angular route.
+**PhoneBook** is the menu name (will localize below), **null** is for permission name (will set it later), **flaticon-book** is just an arbitrary icon class (from Metronic's Flaticon icon set) and **/phonebook** is the Angular route.
 
 If you run the application, you can see a new menu item on the left menu, but it won't work (it redirects to default route) if you click to the menu item, since we haven't defined the Angular route yet.
 

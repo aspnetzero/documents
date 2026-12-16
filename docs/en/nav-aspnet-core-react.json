@@ -224,6 +224,10 @@
                 {
                   "text": "Google Authenticator",
                   "path": "Google-Authenticator-Usage.md"
+                },
+                {
+                  "text": "Cookie Consent",
+                  "path": "Features-React-Cookie-Consent.md"
                 }
               ]
             },
@@ -598,6 +602,10 @@
         {
           "text": "How it Works",
           "path": "Power-Tools-How-It-Works.md"
+        },
+        {
+          "text": "Upgrading Your Project",
+          "path": "Power-Tools-Upgrade.md"
         },
         {
           "text": "Development Guide",
