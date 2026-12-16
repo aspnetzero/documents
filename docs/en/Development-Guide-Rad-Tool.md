@@ -24,4 +24,5 @@ aspnetzero-powertools
 * [Power Tools Getting Started](Power-Tools-Getting-Started.md)
 * [Using Power Tools Web UI](Power-Tools-Using-Web-UI.md)
 * [How Power Tools Works](Power-Tools-How-It-Works.md)
+* [Upgrading Your Project with Power Tools](Power-Tools-Upgrade.md)
 * [Power Tools Configuration](Power-Tools-Configuration.md)

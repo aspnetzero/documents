@@ -648,6 +648,10 @@
           "path": "Power-Tools-How-It-Works.md"
         },
         {
+          "text": "Upgrading Your Project",
+          "path": "Power-Tools-Upgrade.md"
+        },
+        {
           "text": "Development Guide",
           "items": [
             {

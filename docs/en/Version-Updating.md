@@ -1,5 +1,7 @@
 # Version Updating
 
+> **ASP.NET Zero Power Tools can do this for you.** It compares your project with the clean template it started from and the clean template of the latest release, applies the template's changes, merges the files you both changed, and hands back only the real conflicts, on a git branch behind a backup tag. See [Upgrading Your Project with Power Tools](Power-Tools-Upgrade.md). The manual approach below still works.
+
 AspNet Zero is designed to be a startup template. Updatability of AspNet Zero is not automatic and straightforward. But, it is possible to upgrade an AspNet Zero solution with the latest version using source control.
 
 ### New Projects
