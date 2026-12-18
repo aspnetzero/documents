@@ -12,7 +12,7 @@ ASP.NET Zero Power Tools reduces the effort required to create CRUD pages. You d
 
 Depending on the selected project type and entity options, Power Tools can generate entities, DTOs, application services, permissions, localization entries, migrations, Angular/MVC/React UI files, MAUI files, unit tests, UI tests, Excel import/export code, and master-detail pages.
 
-Power Tools also upgrades your project to the latest ASP.NET Zero release. It merges ASP.NET Zero's changes into your customized project on a git branch, and hands back only the changes that really conflict. See [Upgrading Your Project with Power Tools](Power-Tools-Upgrade.md).
+Power Tools also upgrades your project to the latest ASP.NET Zero release. It merges ASP.NET Zero's changes into your customized project on a git branch, and hands back only the changes that really conflict. See [Upgrading Your Project with Power Tools](Power-Tools-Upgrade.md). Projects of the older ASP.NET MVC 5.x line, with AngularJS or jQuery, can be moved too. See [Migrating from ASP.NET MVC 5.x & AngularJS](Migrating-From-AspNet-Mvc-5-And-AngularJS.md).
 
 Power Tools keeps its project-specific state in the `AspNetZeroRadTool` working folder of your ASP.NET Zero solution. This folder contains files such as `config.json`, entity JSON definitions, and customizable generation templates.
 
@@ -50,3 +50,4 @@ Use the web UI for day-to-day generation, and use headless mode when you need au
 * [Getting Started](Power-Tools-Getting-Started.md)
 * [Using Power Tools Web UI](Power-Tools-Using-Web-UI.md)
 * [Upgrading Your Project with Power Tools](Power-Tools-Upgrade.md)
+* [Migrating from ASP.NET MVC 5.x & AngularJS](Migrating-From-AspNet-Mvc-5-And-AngularJS.md)

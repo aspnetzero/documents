@@ -12,7 +12,7 @@ Because the backend is shared, everything that lives on the server side (applica
 
 ### Legacy project types
 
-**ASP.NET MVC 5.x** and **AngularJS 1.x** based project types are no longer developed. Beginning from [v4.1](Change-Logs), new features are implemented only for the ASP.NET Core based project types. See [Old Project Type Info](Old-Project-Type-Info) for details.
+**ASP.NET MVC 5.x** and **AngularJS 1.x** based project types are no longer developed. Beginning from [v4.1](Change-Logs), new features are implemented only for the ASP.NET Core based project types. See [Old Project Type Info](Old-Project-Type-Info) for details, and [Migrating from ASP.NET MVC 5.x & AngularJS](Migrating-From-AspNet-Mvc-5-And-AngularJS.md) to move such a project to the current release.
 
 ## Version Differences
 

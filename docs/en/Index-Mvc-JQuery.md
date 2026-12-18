@@ -9,6 +9,7 @@ In this document, you will find the below topics:
 * [Getting Started](Getting-Started-Mvc-Angularjs.md) to download and run the source code.
 * [Development Guide](Development-Guide-Mvc-Angularjs.md) to understand the solution structure and start your development.
 * [Step by Step Development](Developing-Step-By-Step-MPA.md) tutorial leads you to develop a multi-tenant, localized, authorized, configurable and testable application step by step.
+* [Migrating to the current release](Migrating-From-AspNet-Mvc-5-And-AngularJS.md) to move an existing project to ASP.NET Core with Power Tools.
 
 ## Miscellaneous
 
