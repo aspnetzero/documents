@@ -7,6 +7,9 @@ the same work and write the same files, so you can switch between them at any po
 The screenshots and terminal output come from real runs on **Acme.Helpdesk**, a customized Angular project going from
 **15.4.0 to 15.5.0**. The steps are the same for every release.
 
+> **Is your project on ASP.NET MVC 5.x, with AngularJS or jQuery?** It takes one step before this guide and up to two after
+> it. Start with [Migrating from ASP.NET MVC 5.x & AngularJS](Migrating-From-AspNet-Mvc-5-And-AngularJS.md).
+
 ## Contents
 
 1. [How the upgrade works](#1-how-the-upgrade-works)

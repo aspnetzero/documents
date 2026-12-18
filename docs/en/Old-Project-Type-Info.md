@@ -10,6 +10,11 @@ ASP.NET MVC 5.x still supported by Microsoft, see [details](https://dotnet.micro
 
 You can't create ASP.NET MVC 5.x projects from ASP.NET Zero download page but if you still need an MVC 5.x project, please contact with info@aspnetzero.com.
 
+### Moving an Existing Project to the Current Release
+
+You don't have to start over. ASP.NET Zero Power Tools can carry an existing ASP.NET MVC 5.x project, with AngularJS or jQuery, to the current ASP.NET Core based release, together with its code and its database. See [Migrating from ASP.NET MVC 5.x & AngularJS](Migrating-From-AspNet-Mvc-5-And-AngularJS.md).
+
+### Documents of ASP.NET MVC 5.x
 
 If you already have an existing MVC 5.x project, you can find documentation related to ASP.NET MVC 5.x projects below.
 
