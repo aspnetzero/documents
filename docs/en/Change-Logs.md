@@ -8,6 +8,26 @@ See [version comparison table](Version-Differences.md) for more details.
 
 The change logs in this page are just a summary of major changes. Detailed release notes are shared on the GitHub repository (only available to the customers).
 
+## 16.0.0 (2026-12-16) [Release Announcement](https://aspnetzero.com/blog/introducing-asp.net-zero-v16.0)
+
+* Upgraded to .NET 11
+* Upgraded to ABP 12.1
+* Power Tools can now upgrade a customized project to a new ASP.NET Zero release, with an optional AI assistant for merge conflicts
+* Power Tools: menu position of generated pages, default sorting, decimal precision and returning the Id from CreateOrEdit
+* Migrated Angular forms to Signal Forms (breaking change)
+* Added mass notifications to the users of a role
+* Added sending test webhook events and resending failed ones
+* Added switching back to the original account after a linked account switch
+* Added resetting static role permissions to their defaults
+* Added cookie consent with Google Consent Mode v2
+* Security improvements: tamper-proof account links and auth tokens, permission checks for subscription and payment APIs, locally generated authenticator QR codes with a visible setup key
+* Allowed managed identity for Azure Key Vault
+* Replaced Push.js with the native Notifications API
+* Migrated Angular unit tests from Karma to Vitest
+* Upgraded to Angular 22.3 and React 19.3
+* Upgraded NPM and NuGet packages
+* Enhancements and bug fixes
+
 ## 15.5.0 (2026-11-04) [Release Announcement](https://aspnetzero.com/blog/introducing-asp.net-zero-v15.5)
 
 * Added workflow and approval builder
