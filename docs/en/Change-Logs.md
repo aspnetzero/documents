@@ -8,6 +8,19 @@ See [version comparison table](Version-Differences.md) for more details.
 
 The change logs in this page are just a summary of major changes. Detailed release notes are shared on the GitHub repository (only available to the customers).
 
+## 16.0.0 (2026-12-16) [Release Announcement](https://aspnetzero.com/blog/introducing-asp.net-zero-v16.0)
+
+* Upgraded to .NET 11
+* Upgraded to ABP 12.1
+* Added project upgrade to Power Tools
+* Added menu position, default sorting and decimal precision to Power Tools
+* Migrated Angular forms to Signal Forms (breaking change)
+* Added mass notifications to roles
+* Added webhook test events and resending failed events
+* Security improvements
+* Upgraded NPM and NuGet packages
+* Enhancements and bug fixes
+
 ## 15.5.0 (2026-11-04) [Release Announcement](https://aspnetzero.com/blog/introducing-asp.net-zero-v15.5)
 
 * Added workflow and approval builder
