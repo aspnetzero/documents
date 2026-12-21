@@ -703,6 +703,10 @@
       "path": "Migration-from-Boilerplate-to-AspNet-Zero-Mvc.md"
     },
     {
+      "text": "Migration from ASP.NET MVC 5.x & AngularJS",
+      "path": "Migrating-From-AspNet-Mvc-5-And-AngularJS.md"
+    },
+    {
       "text": "Migration from AutoMapper to Mapperly",
       "path": "Migrating-From-AutoMapper-To-Mapperly.md"
     },

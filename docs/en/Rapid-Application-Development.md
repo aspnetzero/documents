@@ -2,7 +2,7 @@
 
 ASP.NET Zero Power Tools is a .NET global tool that opens a web-based UI for generating application code from entity definitions. It can create entity classes, permissions, application services, DTOs, client-side pages, menu items, database migrations, tests, and related files.
 
-Notice that Power Tools is available for ASP.NET Core based ASP.NET Zero templates. It is not available for ASP.NET MVC 5.x templates.
+Notice that Power Tools is available for ASP.NET Core based ASP.NET Zero templates. It does not generate code for ASP.NET MVC 5.x templates, but it can [move such a project to the current release](Migrating-From-AspNet-Mvc-5-And-AngularJS.md).
 
 ## Prerequisites
 
