@@ -1,18 +1,9 @@
 # Road Map
 
-We are constantly getting feedbacks from our customers to improve ASP.NET Zero. Here, **some** of the features will be implemented in the next versions. The up to date roadmap, with the work in progress and what the recent releases shipped, is on [aspnetzero.com/roadmap](https://aspnetzero.com/roadmap).
+We are constantly getting feedbacks from our customers to improve ASP.NET Zero. Here, **some** of the features will be implemented in the next versions:
 
-## Next Version (v16.1)
 
--   Power Tools: Custom page and component templates
--   Upgrade to TypeScript 7
--   Easier theming of Metronic to a corporate design (no leftover markup in the Power Tools templates and the Angular app)
--   Faster builds by excluding old EF Core migration designer files from compilation
--   Tenant change modal improvements
-
-## Later
-
--   **ASP.NET Zero AI SDK:** A first-class AI layer for your application, built on `Microsoft.Extensions.AI`:
+-   **AI SDK:** A first-class AI layer for your application, built on `Microsoft.Extensions.AI`:
     -   Agents as plain C# classes with instructions, tools and typed structured output
     -   Tools that require human approval before they run
     -   One API for OpenAI, Azure OpenAI, Anthropic, Google Gemini, Ollama and other OpenAI-compatible providers, with automatic failover between them
@@ -24,6 +15,8 @@ We are constantly getting feedbacks from our customers to improve ASP.NET Zero. 
     -   Test fakes for agents and models, so AI features can be unit tested without calling a provider
     -   Power Tools support for generating agents and tools
 -   AI Code generation via ABP Studio
+-   Power Tools: Custom page and component templates
+-   Upgrade to TypeScript 7
 -   Tenant login page customization
 -   Code Analysis Rules
 -   Coupon for Subscriptions
