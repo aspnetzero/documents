@@ -603,6 +603,10 @@
           "path": "Infrastructure-Core-Mvc-OpenIddict-Integration.md"
         },
         {
+          "text": "MCP Integration",
+          "path": "Infrastructure-Core-Mvc-MCP-Integration.md"
+        },
+        {
           "text": "Unit Testing",
           "path": "Infrastructure-Core-Mvc-Unit-Testing.md"
         },

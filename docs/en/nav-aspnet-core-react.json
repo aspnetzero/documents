@@ -571,6 +571,10 @@
           "path": "Infrastructure-Core-React-OpenIddict-Integration.md"
         },
         {
+          "text": "MCP Integration",
+          "path": "Infrastructure-Core-React-MCP-Integration.md"
+        },
+        {
           "text": "Spinner service",
           "path": "Infrastructure-React-Spinner.md"
         },
