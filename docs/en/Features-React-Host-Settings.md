@@ -29,6 +29,8 @@ You can enable/disable captcha on tenant email activation page.
 
 You can enable/disable email domain restriction for users.
 
+You can choose whether tenants manage [single sign-on](Features-Single-Sign-On) themselves.
+
 You can also select a default edition, so a newly registered tenant will be assigned to this edition automatically unless the tenant subscribes to a specific edition.
 
 ## User Management
