@@ -36,7 +36,7 @@ Write your own directory ID into the issuer URL. Shared addresses such as `commo
 
 The **User ID claim** in the next step is `oid`. It is already filled in. Keep `profile` in the scopes, because Microsoft Entra sends the `oid` claim only with this scope.
 
-Click **Continue** and check the options in the **Users** step. Then run the test and activate the connection in the last step. If the email address is missing in the test result, check that the user has an email address in Microsoft Entra.
+Click **Continue** and turn on at least one of the options under **User accounts** in the **Users** step, and enter your domain into **Allowed email domains**. Then run the test and activate the connection in the last step. If the email address is missing in the test result, check that the user has an email address in Microsoft Entra.
 
 > Microsoft Entra does not guarantee that the email address of a user is verified. Turn on **Connect users to the existing account with the same email address** only if your administrators control the email addresses in your directory.
 
@@ -81,6 +81,8 @@ The claims mapping in the **Users** step is filled in with the claims that Micro
 | **Surname claim** | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname` |
 
 The object identifier never changes and is never given to another user. Keep it as the user ID.
+
+Turn on at least one of the options under **User accounts** and enter your domain into **Allowed email domains**.
 
 Run the test in the last step, then activate the connection. If your administrators changed the claims of the application in Microsoft Entra, compare the mapping with **Received claims** in the test result.
 

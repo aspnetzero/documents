@@ -141,7 +141,7 @@ The mapping tells ASP.NET Zero which value is which. It is filled in when you ch
 
 > Do not use an email address as the user ID if you can avoid it. Email addresses change, and they can be given to another person later.
 
-Choose the user ID claim before your users start to sign in. Accounts are connected to the value of this claim, so users who are already connected are not recognized after you change it. If you have to change it later, create a new connection with the new claim and activate that one.
+Choose the user ID claim before your users start to sign in. Accounts are connected to the value of this claim, so changing it later removes those connections. See [Changing the identity provider or the user ID claim](#changing-the-identity-provider-or-the-user-id-claim).
 
 ### User accounts
 
@@ -153,7 +153,9 @@ When a user signs in for the first time, ASP.NET Zero does one of the following:
 | **Create an account automatically when a new user signs in** is on, and there is no account with that email address | A new account is created. It gets the default roles of the tenant and counts toward its user limit. |
 | Otherwise | The sign-in is refused. |
 
-Both options are off by default. The following rules apply to both:
+Both options are off by default. Turn on at least one of them for a new connection. Otherwise no user can be connected to an account, so the test fails and the connection cannot be activated.
+
+The following rules apply to both options:
 
 - **Allowed email domains** must contain the domain of the email address. Subdomains are not included, so enter each one.
 - The sign-in is refused if the identity provider says that the email address is not verified.
@@ -196,7 +198,23 @@ You can edit the active connection at any time. Your users keep signing in with 
 
 To go back to the active settings, select **Actions > Discard unpublished changes**.
 
-Changes to a connection that is not active are saved directly, because nobody signs in with it.
+Changes to a connection that is not active are usually saved directly, because nobody signs in with it. If users are already connected through it and you change the protocol, the identity provider or the user ID claim, the changes are kept as unpublished changes until you activate the connection.
+
+### Changing the identity provider or the user ID claim
+
+Accounts are connected to the user ID that one identity provider sends in one claim. With another protocol, issuer or user ID claim, the same value may belong to another person. When you publish such a change:
+
+- The connections between the users and their accounts are removed.
+- Everyone who has signed in through this connection is signed out.
+- Users are connected to their accounts again by email address at their next sign-in.
+
+> Turn on **Connect users to the existing account with the same email address** before you publish such a change, and make sure that the email addresses of the accounts are confirmed. Otherwise the existing users cannot sign in with single sign-on.
+
+The same applies when you activate a different connection, because each connection has its own connected users. In that case, the connected users of the previous connection are kept, and nobody is signed out.
+
+### Deactivating or deleting a connection
+
+**Actions > Deactivate** turns single sign-on off until you activate a connection. **Actions > Delete** also removes the connections between the users and their accounts. Both sign out everyone who has signed in through that connection, including you if you are one of them.
 
 ## Signing in
 
@@ -235,6 +253,7 @@ Then click **Require single sign-on**. Everyone except the emergency access user
 | Login method | When single sign-on is required |
 |---|---|
 | Password, passkey | Only emergency access users |
+| Password flow of OpenIddict (`grant_type=password`) | Not available, not even for emergency access users |
 | QR code, one-time code by email or SMS | Not available |
 | Social and external logins | Not available |
 | Registration | Not available |
@@ -254,7 +273,7 @@ While single sign-on is required, the active connection cannot be deactivated or
 Emergency access users can still sign in with their password or passkey, for example when the identity provider is down. They use the **Emergency access** link on the login page.
 
 - Each emergency sign-in is recorded and reported to the administrators of the tenant with a notification.
-- The last emergency access user who can manage the requirement cannot be removed, deactivated or deleted.
+- The last emergency access user who can manage the requirement cannot be removed, deactivated or deleted. Changes to roles, permissions and organization units that would take the **Enforcing single sign-on** permission from that user are refused too.
 - Turn on two-factor authentication for these accounts, because only a password protects them. The page shows a warning when it is off.
 - Choose at least two users, and keep the password of one of them in a safe place.
 
@@ -271,7 +290,7 @@ The audit logs contain every other operation, for example tests, activations and
 
 The following checks always apply and cannot be turned off:
 
-- The signature, the issuer, the audience and the validity period of every answer. A clock difference of 3 minutes is accepted.
+- The signature, the issuer, the audience and the validity period of every answer. A clock difference of 3 minutes is accepted, with one exception: a SAML answer is refused as soon as the `NotOnOrAfter` time of its subject confirmation has passed.
 - The answer must belong to a sign-in that was started in the same browser, for the same connection, within the last 10 minutes.
 - An answer that was already used is refused.
 - **Microsoft Entra ID (OpenID Connect):** The issuer URL must contain the ID of one directory, and the user must belong to it. Shared addresses such as `common` are refused.
@@ -293,11 +312,16 @@ Users see only a short reason when a sign-in is refused. Test the connection to 
 |---|---|
 | The sign-in request has expired or was already used. | The user waited longer than 10 minutes, used the back button or started at the identity provider. If it happens often on more than one server, check the shared cache. |
 | The response of your identity provider could not be verified. | Common reasons are a wrong certificate, a wrong entity ID and a clock that is not correct. |
+| This single sign-on connection is not available. | The connection was deactivated or is incomplete, for example because its last signing certificate has expired. |
+| Your identity provider did not complete the sign-in. | The user is not assigned to the application at the identity provider, or canceled the sign-in. |
 | Your identity provider refused the request of this application. | The client ID or the client secret is wrong, or the secret has expired. |
 | Your identity provider could not be reached. | The server cannot connect to the issuer URL. Check the firewall and `AllowPrivateNetworkAddresses`. |
 | The identity provider settings do not match the connection. | The **Issuer URL** must be exactly the issuer of the identity provider. |
 | Your account belongs to an organization that may not sign in here. | Microsoft Entra ID: the user belongs to another directory. Google: the Google Workspace domain of the user is not in **Allowed email domains**. |
 | Your identity provider did not send the value that identifies you. | The **User ID claim** is not in the answer, or the SAML NameID is transient. Compare the mapping with **Received claims**. |
+| Your identity provider did not send a valid email address. | The **Email claim** is not in the answer, or the user has no email address at the identity provider. |
+| Your identity provider has not verified your email address. | The user must verify the address at the identity provider. |
+| Your email domain may not sign in with this connection. | The domain of the email address is not in **Allowed email domains**. Subdomains must be entered separately. |
 | There is no account for this user. | Both options under **User accounts** are off, or the user has no account and automatic creation is off. |
 | Another account already uses this email address. | An account with this address exists, but connecting by email is off, or the account is already connected to another user of the identity provider. |
 | The email address of the existing account is not confirmed. | The user must confirm the address with the activation email first. |
@@ -308,7 +332,7 @@ The reason of every refused sign-in is also written to the application logs.
 |---|---|
 | The **Single sign-on** page is not in the menu. | The user needs the **Single sign-on** permission, the host setting must be on, and `Authentication:Sso:IsEnabled` must be `true`. |
 | The connection cannot be tested. | Some required details are missing. The last step says so. |
-| The connection cannot be activated. | It was changed after the last successful test. Test it again. |
+| The connection cannot be activated. | It has no successful test, or it was changed after the last one. If the test says that the user has no account, turn on one of the options under **User accounts**. |
 
 ## Next
 

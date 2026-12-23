@@ -32,7 +32,9 @@ Go to the **Provider details** step in ASP.NET Zero and enter these values:
 
 In the **Users** step, enter the domain of your Google Workspace into **Allowed email domains**, for example `example.com`. The **User ID claim** is `sub`, which is already filled in.
 
-**Allowed email domains** is required for Google, even if both options under **User accounts** are off. Every Google account has the same issuer, so ASP.NET Zero accepts only the users whose Google Workspace domain is in this list. Personal Gmail accounts are always refused.
+Turn on at least one of the options under **User accounts**. Otherwise the test of a new connection fails, because no user can be connected to an account.
+
+**Allowed email domains** is always required for Google. Every Google account has the same issuer, so ASP.NET Zero accepts only the users whose Google Workspace domain is in this list. Personal Gmail accounts are always refused.
 
 Run the test in the last step, then activate the connection.
 
@@ -72,6 +74,8 @@ You need a super administrator account in the Google Admin console.
 In the **Provider details** step of ASP.NET Zero, select the file that you downloaded under **Import from metadata > Metadata file**.
 
 In the **Users** step, leave **User ID claim** empty to use the NameID, which is the primary email address by default. If the primary email address of a user changes, ASP.NET Zero no longer recognizes that user. If this can happen in your organization, use OpenID Connect or send another attribute that does not change and enter its name as the **User ID claim**.
+
+Turn on at least one of the options under **User accounts** and enter your domain into **Allowed email domains**.
 
 Run the test in the last step, then activate the connection.
 

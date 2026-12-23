@@ -33,7 +33,7 @@ The **User ID claim** in the next step is `sub`. It is already filled in.
 
 If you use a custom authorization server, the issuer URL is `https://{yourOktaDomain}/oauth2/{authorizationServerId}`. The default custom server is `https://{yourOktaDomain}/oauth2/default`.
 
-Click **Continue** and check the options in the **Users** step. Then run the test and activate the connection in the last step.
+Click **Continue** and turn on at least one of the options under **User accounts** in the **Users** step, and enter your domain into **Allowed email domains**. Then run the test and activate the connection in the last step.
 
 ## SAML 2.0
 
@@ -69,6 +69,8 @@ Click **Continue** and check the options in the **Users** step. Then run the tes
 Open the **Sign On** tab of the application in Okta and take the metadata of the identity provider from there. In the **Provider details** step of ASP.NET Zero, use **Import from metadata** with its address or its file. You can also copy the issuer, the sign-on URL and the signing certificate one by one.
 
 In the **Users** step, leave **User ID claim** empty to use the NameID, which is the application user name in Okta. If user names can change in your organization, send a value that does not change. For example, add an attribute statement named `userId` with the value `user.getInternalProperty("id")`, which is the ID of the user in Okta, and enter `userId` as the **User ID claim**. Check in the test result that the value arrives.
+
+Turn on at least one of the options under **User accounts** and enter your domain into **Allowed email domains**.
 
 Run the test in the last step, then activate the connection.
 
