@@ -65,9 +65,7 @@ Here is the final version of **create-tenant.component.html**:
                             class="form-control"
                             [ngClass]="{ edited: tenant().name }"
                             [formField]="tenantForm.name" />
-                        <validation-messages
-                            [field]="tenantForm.name"
-                            [customMessages]="{ pattern: 'Name_Regex_Description' }" />
+                        <validation-messages [field]="tenantForm.name" />
                     </div>
                     <label class="form-check form-check-custom form-check-solid py-1 mb-5">
                         <input
@@ -103,9 +101,7 @@ Here is the final version of **create-tenant.component.html**:
                             class="form-control"
                             [formField]="tenantForm.adminName"
                             [ngClass]="{ edited: tenant().adminName }" />
-                        <validation-messages
-                            [field]="tenantForm.adminName"
-                            [customMessages]="{ pattern: 'AdminName_Regex_Description' }" />
+                        <validation-messages [field]="tenantForm.adminName" />
                     </div>
                     <div class="mb-5">
                         <label class="form-label required" for="AdminSurname">
@@ -117,9 +113,7 @@ Here is the final version of **create-tenant.component.html**:
                             class="form-control"
                             [formField]="tenantForm.adminSurname"
                             [ngClass]="{ edited: tenant().adminSurname }" />
-                        <validation-messages
-                            [field]="tenantForm.adminSurname"
-                            [customMessages]="{ pattern: 'AdminSurname_Regex_Description' }" />
+                        <validation-messages [field]="tenantForm.adminSurname" />
                     </div>
                     <div class="mb-5">
                         <label class="form-label required" for="AdminEmailAddress">
@@ -325,7 +319,7 @@ import { ButtonBusyDirective } from '../../../shared/utils/button-busy.directive
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { toFormModel } from '@shared/utils/forms/form-model';
 
-const namePattern = /^[a-zA-Z][a-zA-Z0-9_-]{1,}$/;
+const tenancyNamePattern = /^[a-zA-Z][a-zA-Z0-9_-]{1,}$/;
 const emailPattern = /^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
 
 const emptyTenantModel = () => ({
@@ -395,11 +389,10 @@ export class CreateTenantComponent extends AppComponentBase implements OnInit, A
         (tenant) => {
             required(tenant.tenancyName);
             maxLength(tenant.tenancyName, 64);
-            pattern(tenant.tenancyName, namePattern);
+            pattern(tenant.tenancyName, tenancyNamePattern);
 
             required(tenant.name);
             maxLength(tenant.name, 128);
-            pattern(tenant.name, namePattern);
 
             hidden(tenant.connectionString, () => this.useHostDb());
             required(tenant.connectionString);
@@ -407,11 +400,9 @@ export class CreateTenantComponent extends AppComponentBase implements OnInit, A
 
             required(tenant.adminName);
             maxLength(tenant.adminName, 64);
-            pattern(tenant.adminName, namePattern);
 
             required(tenant.adminSurname);
             maxLength(tenant.adminSurname, 64);
-            pattern(tenant.adminSurname, namePattern);
 
             required(tenant.adminEmailAddress);
             maxLength(tenant.adminEmailAddress, 256);
@@ -613,9 +604,7 @@ Here is the final version of **edit-tenant.component.html**:
                                 class="form-control"
                                 [ngClass]="{ edited: tenant().name }"
                                 [formField]="tenantForm.name" />
-                            <validation-messages
-                                [field]="tenantForm.name"
-                                [customMessages]="{ pattern: 'Name_Regex_Description' }" />
+                            <validation-messages [field]="tenantForm.name" />
                         </div>
                         @if (currentConnectionString()) {
                             <div class="mb-5">
@@ -760,7 +749,7 @@ import {
     viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { disabled, form, FormField, FormRoot, hidden, maxLength, pattern, required } from '@angular/forms/signals';
+import { disabled, form, FormField, FormRoot, hidden, maxLength, required } from '@angular/forms/signals';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
     CommonLookupServiceProxy,
@@ -779,8 +768,6 @@ import { NzDatePickerLuxonModifierDirective } from '../../../shared/utils/date-t
 import { ButtonBusyDirective } from '../../../shared/utils/button-busy.directive';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { toFormModel } from '@shared/utils/forms/form-model';
-
-const namePattern = /^[a-zA-Z][a-zA-Z0-9_-]{1,}$/;
 
 const toTenantFormModel = (tenant: TenantEditDto) => toFormModel(tenant, { name: '', connectionString: '' });
 
@@ -831,7 +818,6 @@ export class EditTenantComponent extends AppComponentBase implements OnInit {
         (tenant) => {
             required(tenant.name);
             maxLength(tenant.name, 128);
-            pattern(tenant.name, namePattern);
 
             hidden(tenant.connectionString, () => !this.currentConnectionString());
             required(tenant.connectionString);
