@@ -38,22 +38,13 @@ Creating an empty view, **Index.cshtml** under
 ViewBag.CurrentPageName = AppPageNames.Tenant.PhoneBook;
 }
 
-<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor">
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-container ">
-            <div class="kt-subheader__main">
-                <h3 class="kt-subheader__title">
-                    <span>@L("PhoneBook")</span>
-                </h3>
-                <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-                <span class="kt-subheader__desc">
-                        @L("PhoneBookInfo")
-                </span>
-            </div>
+<abp-page-subheader title="@L("PhoneBook")" description="@L("PhoneBookInfo")"></abp-page-subheader>
+
+<div class="@(await GetContainerClass())">
+    <div class="card">
+        <div class="card-body">
+            <p>PHONE BOOK CONTENT COMES HERE!</p>
         </div>
-    </div>
-    <div class="kt-container kt-grid__item kt-grid__item--fluid">
-        <p>PHONE BOOK CONTENT COMES HERE!</p>
     </div>
 </div>
 ```

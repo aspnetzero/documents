@@ -213,8 +213,8 @@ Angular HTML templates contain named `az:begin` / `az:end` markers. You can plac
 
 ```html
 <!-- az:begin(filters) -->
-<div class="form-group">
-  <label for="myCustomFilter">Custom Filter</label>
+<div class="mb-5">
+  <label for="myCustomFilter" class="form-label">Custom Filter</label>
   <input id="myCustomFilter" type="text" class="form-control"
          [(ngModel)]="myCustomFilter"
          (keydown.enter)="getProducts()">

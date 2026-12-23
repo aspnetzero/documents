@@ -475,6 +475,10 @@
               "path": "Customization-React.md"
             },
             {
+              "text": "Theming",
+              "path": "Theming-React.md"
+            },
+            {
               "text": "Adding a new Metronic theme",
               "path": "Adding-New-Metronic-Theme-React.md"
             },

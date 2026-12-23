@@ -130,7 +130,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerF
         </abp-page-subheader>
     
         <div class="@(await GetContainerClass())">
-            <div class="card card-custom gutter-b">
+            <div class="card">
                 <div class="card-body">
                     @(Html.DevExpress().WebDocumentViewer("DocumentViewer")
                         .Height("1000px")

@@ -197,8 +197,8 @@ In the JavaScript file (`.js`):
 
 ```html
 <!-- az:begin(form-fields) -->
-<div class="form-group">
-    <label asp-for="InternalNotes" class="control-label"></label>
+<div class="mb-5">
+    <label asp-for="InternalNotes" class="form-label"></label>
     <textarea asp-for="InternalNotes" class="form-control" rows="3"></textarea>
 </div>
 <!-- az:end(form-fields) -->

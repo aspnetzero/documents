@@ -15,52 +15,23 @@ shown here):
 <div id="AllPeopleList" class="list-group">
     @foreach (var person in Model.Items)
     {
-        <a href="javascript:;" class="list-group-item" data-person-id="@person.Id">
-            <h4 class="list-group-item-heading">
-                @person.Name @person.Surname
-        @if (IsGranted(AppPermissions.Pages_Tenant_PhoneBook_DeletePerson))
-        {
-            <button title="@L("Delete")" class="btn btn-circle btn-icon-only btn-danger delete-person" href="javascript:;">
-                <i class="la la-trash"></i>
-            </button>
-        }
-            </h4>
-            <p class="list-group-item-text">
-                @person.EmailAddress
-            </p>
-        </a>
+        <div class="list-group-item" data-person-id="@person.Id">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>@person.Name @person.Surname</h4>
+                @if (IsGranted(AppPermissions.Pages_Tenant_PhoneBook_DeletePerson))
+                {
+                    <button type="button" title="@L("Delete")" class="btn btn-sm btn-icon btn-light-danger delete-person">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                    </button>
+                }
+            </div>
+            <p class="mb-0">@person.EmailAddress</p>
+        </div>
     }
 </div>
 ```
 
 Surely, we defined 'delete person' permission as like before.
-
-### Style
-
-We're using a **[LESS](https://lesscss.org/)** style here to take button
-right. Created a file named **index.less** and added following lines:
-
-```css
-#AllPeopleList {
-    .list-group-item-heading {
-        button.delete-person {
-            float: right;
-        }
-    }
-}
-```
-
-And add the style to your Index.cshtml page (You can also add minified
-versions of styles for other environments like production and staging):
-
-```html
-@section Styles
-{
-    <environment names="Development">
-        <link rel="stylesheet" href="~/view-resources/Areas/App/Views/PhoneBook/Index.css" asp-append-version="true" />
-    </environment>
-}
-```
 
 ### Javascript
 

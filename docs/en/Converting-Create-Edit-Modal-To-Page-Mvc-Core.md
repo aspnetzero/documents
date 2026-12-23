@@ -35,7 +35,7 @@ Then create view named **Create** in `Areas/[AppAreaName]/Views/Tenants` folder.
 
 Copy **_CreateModel.cshtml**  into your new **Create.cshtml** .
 
-Remove modal header, footer partialviews and  modal body tag. Add a portlet that surrounds the form tag.
+Remove modal header, footer partialviews and  modal body tag. Add a `card` that surrounds the form tag, and an `<abp-page-subheader>` for the page title.
 
 The result will be like seen below:
 
@@ -52,128 +52,110 @@ The result will be like seen below:
     </script>
 }
 
-<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor">
-    <div class="kt-subheader kt-grid__item">
-        <div class="@(await GetContainerClass())">
-            <div class="kt-subheader__main">
-                <h3 class="kt-subheader__title">
-                    <span>@L("CreateNewTenant")</span>
-                </h3>
-            </div>
-        </div>
-    </div>
-    <div class="@(await GetContainerClass()) kt-grid__item kt-grid__item--fluid">
-        <div class="kt-portlet">
-            <div class="kt-portlet__body">
-                <form name="TenantInformationsForm">
-                    <div class="form-group">
-                        <label for="TenancyName">@L("TenancyName")</label>
-                        <input id="TenancyName" class="form-control" type="text" name="TenancyName" required maxlength="@Tenant.MaxTenancyNameLength" regex="@Tenant.TenancyNameRegex">
-                    </div>
+<abp-page-subheader title="@L("CreateNewTenant")"></abp-page-subheader>
 
-                    <div class="form-group no-hint">
-                        <label for="Name">@L("Name")</label>
-                        <input id="Name" type="text" name="Name" class="form-control" required maxlength="@Tenant.MaxNameLength">
-                    </div>
-
-                    <div class="kt-checkbox-list">
-                        <label class="kt-checkbox">
-                            <input id="CreateTenant_UseHostDb" type="checkbox" name="UseHostDb" value="true" checked="checked">
-                            @L("UseHostDatabase")
-                            <span></span>
-                        </label>
-                    </div>
-
-                    <div class="form-group no-hint" style="display: none">
-                        <label for="ConnectionString">@L("DatabaseConnectionString")</label>
-                        <input id="ConnectionString" type="text" name="ConnectionString" class="form-control" required maxlength="@Tenant.MaxConnectionStringLength">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="AdminEmailAddress">@L("AdminEmailAddress")</label>
-                        <input id="AdminEmailAddress" type="email" name="AdminEmailAddress" class="form-control" required maxlength="@MyCompanyName.AbpZeroTemplate.Authorization.Users.User.MaxEmailAddressLength">
-                    </div>
-
-                    <div class="kt-checkbox-list">
-                        <label class="kt-checkbox">
-                            <input id="CreateTenant_SetRandomPassword" type="checkbox" name="SetRandomPassword" value="true" checked="checked" />
-                            @L("SetRandomPassword")
-                            <span></span>
-                        </label>
-                    </div>
-
-                    <div class="form-group no-hint tenant-admin-password" style="display: none">
-                        <label for="CreateTenant_AdminPassword">@L("Password")</label>
-                        <input id="CreateTenant_AdminPassword" type="password" name="AdminPassword" class="form-control" maxlength="@MyCompanyName.AbpZeroTemplate.Authorization.Users.User.MaxPlainPasswordLength" autocomplete="new-password">
-                    </div>
-
-                    <div class="form-group tenant-admin-password" style="display: none">
-                        <label for="AdminPasswordRepeat">@L("PasswordRepeat")</label>
-                        <input id="AdminPasswordRepeat" type="password" name="AdminPasswordRepeat" class="form-control" maxlength="@MyCompanyName.AbpZeroTemplate.Authorization.Users.User.MaxPlainPasswordLength" equalto="#CreateTenant_AdminPassword" autocomplete="new-password">
-                    </div>
-
-                    <div class="form-group no-hint">
-                        <label for="EditionId">@L("Edition")</label>
-                        <select class="form-control" id="EditionId" name="EditionId">
-                            @foreach (var edition in Model.EditionItems)
-                            {
-                                <option value="@edition.Value" data-isfree="@edition.IsFree">@edition.DisplayText</option>
-                            }
-                        </select>
-                    </div>
-
-                    <div class="kt-checkbox-list subscription-component">
-                        <label for="CreateTenant_IsUnlimited" class="kt-checkbox">
-                            <input id="CreateTenant_IsUnlimited" type="checkbox" name="IsUnlimited" />
-                            @L("UnlimitedTimeSubscription")
-                            <span></span>
-                        </label>
-                    </div>
-
-                    <div class="form-group subscription-component">
-                        <label for="SubscriptionEndDateUtc">@L("SubscriptionEndDateUtc")</label>
-                        <input id="SubscriptionEndDateUtc" type="datetime" name="SubscriptionEndDateUtc" class="form-control date-time-picker" required>
-                    </div>
-
-                    <div class="kt-checkbox-list subscription-component">
-                        <label for="CreateTenant_IsInTrialPeriod" class="kt-checkbox">
-                            <input id="CreateTenant_IsInTrialPeriod" class="md-check" type="checkbox" name="IsInTrialPeriod" value="true" />
-                            @L("IsInTrialPeriod")
-                            <span></span>
-                        </label>
-                    </div>
-
-                    <div class="kt-checkbox-list">
-                        <label for="CreateTenant_ShouldChangePasswordOnNextLogin" class="kt-checkbox">
-                            <input id="CreateTenant_ShouldChangePasswordOnNextLogin" type="checkbox" name="ShouldChangePasswordOnNextLogin" value="true" checked="checked">
-                            @L("ShouldChangePasswordOnNextLogin")
-                            <span></span>
-                        </label>
-                        <label for="CreateTenant_SendActivationEmail" class="kt-checkbox">
-                            <input id="CreateTenant_SendActivationEmail" type="checkbox" name="SendActivationEmail" value="true" checked="checked">
-                            @L("SendActivationEmail")
-                            <span></span>
-                        </label>
-                        <label for="CreateTenant_IsActive" class="kt-checkbox">
-                            <input id="CreateTenant_IsActive" type="checkbox" name="IsActive" value="true" checked="checked">
-                            @L("Active")
-                            <span></span>
-                        </label>
-                    </div>
-                </form>
-            </div>
-            <div class="kt-portlet__foot">
-                <div class="row align-items-center">
-                    <div class="col-md-12 kt-align-right pr-5">
-                        <a href="/AppAreaName/Tenants" class="kt-link kt-font-bold">Cancel</a>
-                        <span class="kt-margin-left-10">or</span>  <button id="btnCreateTenant" class="btn btn-brand">Submit</button>
-                    </div>
+<div class="@(await GetContainerClass())">
+    <div class="card">
+        <div class="card-body">
+            <form name="TenantInformationsForm">
+                <div class="mb-5">
+                    <label for="TenancyName" class="form-label required">@L("TenancyName")</label>
+                    <input id="TenancyName" class="form-control" type="text" name="TenancyName" required maxlength="@Tenant.MaxTenancyNameLength" regex="@Tenant.TenancyNameRegex">
                 </div>
-            </div>
+
+                <div class="mb-5">
+                    <label for="Name" class="form-label required">@L("Name")</label>
+                    <input id="Name" type="text" name="Name" class="form-control" required maxlength="@Tenant.MaxNameLength">
+                </div>
+
+                <div class="checkbox-list">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_UseHostDb" type="checkbox" name="UseHostDb" class="form-check-input" value="true" checked="checked">
+                        <span class="form-check-label">@L("UseHostDatabase")</span>
+                    </label>
+                </div>
+
+                <div class="form-group mb-5" style="display: none">
+                    <label for="ConnectionString" class="form-label required">@L("DatabaseConnectionString")</label>
+                    <input id="ConnectionString" type="text" name="ConnectionString" class="form-control" required maxlength="@Tenant.MaxConnectionStringLength">
+                </div>
+
+                <div class="mb-5">
+                    <label for="AdminEmailAddress" class="form-label required">@L("AdminEmailAddress")</label>
+                    <input id="AdminEmailAddress" type="email" name="AdminEmailAddress" class="form-control" required maxlength="@MyCompanyName.AbpZeroTemplate.Authorization.Users.User.MaxEmailAddressLength">
+                </div>
+
+                <div class="checkbox-list">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_SetRandomPassword" type="checkbox" name="SetRandomPassword" class="form-check-input" value="true" checked="checked">
+                        <span class="form-check-label">@L("SetRandomPassword")</span>
+                    </label>
+                </div>
+
+                <div class="mb-5 tenant-admin-password" style="display: none">
+                    <label for="CreateTenant_AdminPassword" class="form-label">@L("Password")</label>
+                    <input id="CreateTenant_AdminPassword" type="password" name="AdminPassword" class="form-control" maxlength="@MyCompanyName.AbpZeroTemplate.Authorization.Users.User.MaxPlainPasswordLength" autocomplete="new-password">
+                </div>
+
+                <div class="mb-5 tenant-admin-password" style="display: none">
+                    <label for="AdminPasswordRepeat" class="form-label">@L("PasswordRepeat")</label>
+                    <input id="AdminPasswordRepeat" type="password" name="AdminPasswordRepeat" class="form-control" maxlength="@MyCompanyName.AbpZeroTemplate.Authorization.Users.User.MaxPlainPasswordLength" equalto="#CreateTenant_AdminPassword" autocomplete="new-password">
+                </div>
+
+                <div class="mb-5">
+                    <label for="EditionId" class="form-label">@L("Edition")</label>
+                    <select class="form-select" id="EditionId" name="EditionId">
+                        @foreach (var edition in Model.EditionItems)
+                        {
+                            <option value="@edition.Value" data-isfree="@edition.IsFree">@edition.DisplayText</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="checkbox-list subscription-component">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_IsUnlimited" type="checkbox" name="IsUnlimited" class="form-check-input" value="true">
+                        <span class="form-check-label">@L("UnlimitedTimeSubscription")</span>
+                    </label>
+                </div>
+
+                <div class="mb-5 subscription-component">
+                    <label for="SubscriptionEndDateUtc" class="form-label required">@L("SubscriptionEndDateUtc")</label>
+                    <input id="SubscriptionEndDateUtc" type="datetime" name="SubscriptionEndDateUtc" class="form-control date-time-picker" required>
+                </div>
+
+                <div class="checkbox-list subscription-component">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_IsInTrialPeriod" type="checkbox" name="IsInTrialPeriod" class="form-check-input" value="true">
+                        <span class="form-check-label">@L("IsInTrialPeriod")</span>
+                    </label>
+                </div>
+
+                <div class="checkbox-list">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_ShouldChangePasswordOnNextLogin" type="checkbox" name="ShouldChangePasswordOnNextLogin" class="form-check-input" value="true" checked="checked">
+                        <span class="form-check-label">@L("ShouldChangePasswordOnNextLogin")</span>
+                    </label>
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_SendActivationEmail" type="checkbox" name="SendActivationEmail" class="form-check-input" value="true" checked="checked">
+                        <span class="form-check-label">@L("SendActivationEmail")</span>
+                    </label>
+                    <label class="form-check form-check-custom form-check-solid">
+                        <input id="CreateTenant_IsActive" type="checkbox" name="IsActive" class="form-check-input" value="true" checked="checked">
+                        <span class="form-check-label">@L("Active")</span>
+                    </label>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-3">
+            <a href="/AppAreaName/Tenants" class="btn btn-light-primary fw-bold">@L("Cancel")</a>
+            <button id="btnCreateTenant" type="button" class="btn btn-primary fw-bold">
+                <i class="fa fa-save" aria-hidden="true"></i>
+                <span>@L("Save")</span>
+            </button>
         </div>
     </div>
 </div>
-
 ```
 
 ### Create Javascript File
@@ -213,7 +195,7 @@ The result will be like seen below:
 
         //Show/Hide password inputs when "random password" checkbox is changed.
         var passwordInputs = $('input[name=AdminPassword],input[name=AdminPasswordRepeat]');
-        var passwordInputGroups = passwordInputs.closest('.form-group');
+        var passwordInputGroups = passwordInputs.closest('.tenant-admin-password');
 
         _passwordComplexityHelper.setPasswordComplexityRules(passwordInputs, window.passwordComplexitySetting);
 
@@ -368,7 +350,6 @@ public async Task<ActionResult> Edit(int id)
 ```html
 @using Abp.Extensions
 @using MyCompanyName.AbpZeroTemplate.MultiTenancy
-@using MyCompanyName.AbpZeroTemplate.Web.Areas.AppAreaName.Models.Common.Modals
 @using MyCompanyName.AbpZeroTemplate.Web.Areas.AppAreaName.Models.Tenants
 @model EditTenantViewModel
 
@@ -377,99 +358,77 @@ public async Task<ActionResult> Edit(int id)
     <script src="~/view-resources/Areas/AppAreaName/Views/Tenants/Edit.js"></script>
 }
 
-<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor">
+<abp-page-subheader title="@L("EditTenant")" description="@Model.Tenant.TenancyName"></abp-page-subheader>
 
-    <div class="kt-subheader kt-grid__item">
-        <div class="@(await GetContainerClass())">
-            <div class="kt-subheader__main">
-                <h3 class="kt-subheader__title">
-                    <span>@L("EditTenant")</span>
-                </h3>
-                <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-                <span class="kt-subheader__desc">
-                    @Model.Tenant.TenancyName
-                </span>
-            </div>
-        </div>
-    </div>
-    <div class="@(await GetContainerClass()) kt-grid__item kt-grid__item--fluid">
-        <div class="kt-portlet">
-            <div class="kt-portlet__body">
-                <form name="TenantInformationsForm">
+<div class="@(await GetContainerClass())">
+    <div class="card">
+        <div class="card-body">
+            <form name="TenantInformationsForm">
 
-                    <input type="hidden" name="Id" value="@Model.Tenant.Id" />
-                    <input type="hidden" name="TenancyName" value="@Model.Tenant.TenancyName" />
+                <input type="hidden" name="Id" value="@Model.Tenant.Id" />
+                <input type="hidden" name="TenancyName" value="@Model.Tenant.TenancyName" />
 
-                    <div class="form-group">
-                        <label for="Name">@L("Name")</label>
-                        <input id="Name" type="text" name="Name" value="@Model.Tenant.Name" class="form-control edited" required maxlength="@Tenant.MaxNameLength">
-                    </div>
-
-                    @if (!Model.Tenant.ConnectionString.IsNullOrEmpty())
-                    {
-                        <div class="form-group">
-                            <label for="ConnectionString">@L("DatabaseConnectionString")</label>
-                            <input id="ConnectionString" type="text" name="ConnectionString" class="form-control edited" value="@Model.Tenant.ConnectionString" required maxlength="@Tenant.MaxConnectionStringLength">
-                        </div>
-
-                        <div>
-                            <span class="help-block text-warning">@L("TenantDatabaseConnectionStringChangeWarningMessage")</span>
-                        </div>
-                    }
-
-                    <div class="form-group">
-                        <label for="EditionId">@L("Edition")</label>
-                        <select class="form-control" id="EditionId" name="EditionId">
-                            @foreach (var edition in Model.EditionItems)
-                            {
-                                <option value="@edition.Value" data-isfree="@edition.IsFree" selected="@edition.IsSelected">@edition.DisplayText</option>
-                            }
-                        </select>
-                    </div>
-
-                    <div class="kt-checkbox-list subscription-component">
-                        <label class="kt-checkbox">
-                            <input id="CreateTenant_IsUnlimited" type="checkbox" name="IsUnlimited" @(!Model.Tenant.SubscriptionEndDateUtc.HasValue ? "checked=\"checked\"" : "") />
-                            @L("UnlimitedTimeSubscription")
-                            <span></span>
-                        </label>
-                    </div>
-
-                    <div class="form-group position-relative">
-                        <label for="SubscriptionEndDateUtc">@L("SubscriptionEndDateUtc")</label>
-                        <input id="SubscriptionEndDateUtc" type="datetime" name="SubscriptionEndDateUtc" value="@(Model.Tenant.SubscriptionEndDateUtc)" class="form-control edited date-time-picker" @(!Model.Tenant.SubscriptionEndDateUtc.HasValue ? "required" : "")>
-                    </div>
-
-                    <div class="kt-checkbox-list subscription-component">
-                        <label class="kt-checkbox">
-                            <input id="EditTenant_IsInTrialPeriod" type="checkbox" name="IsInTrialPeriod" value="true" @(Model.Tenant.IsInTrialPeriod ? "checked=\"checked\"" : "") />
-                            @L("IsInTrialPeriod")
-                            <span></span>
-                        </label>
-                    </div>
-
-                    <div class="kt-checkbox-list">
-                        <label class="kt-checkbox">
-                            <input id="EditTenant_IsActive" type="checkbox" name="IsActive" value="true" @Html.Raw(Model.Tenant.IsActive ? "checked=\"checked\"" : "")>
-                            @L("Active")
-                            <span></span>
-                        </label>
-                    </div>
-
-                </form>
-            </div>
-            <div class="kt-portlet__foot">
-                <div class="row align-items-center">
-                    <div class="col-md-12 kt-align-right pr-5">
-                        <a href="/AppAreaName/Tenants" class="kt-link kt-font-bold">Cancel</a>
-                        <span class="kt-margin-left-10">or</span>  <button id="btnEditTenant" class="btn btn-brand">Submit</button>
-                    </div>
+                <div class="mb-5">
+                    <label for="Name" class="form-label required">@L("Name")</label>
+                    <input id="Name" type="text" name="Name" value="@Model.Tenant.Name" class="form-control" required maxlength="@Tenant.MaxNameLength">
                 </div>
-            </div>
+
+                @if (!Model.Tenant.ConnectionString.IsNullOrEmpty())
+                {
+                    <div class="mb-5">
+                        <label for="ConnectionString" class="form-label required">@L("DatabaseConnectionString")</label>
+                        <input id="ConnectionString" type="text" name="ConnectionString" class="form-control" value="@Model.Tenant.ConnectionString" required maxlength="@Tenant.MaxConnectionStringLength">
+                        <div class="form-text text-warning">@L("TenantDatabaseConnectionStringChangeWarningMessage")</div>
+                    </div>
+                }
+
+                <div class="mb-5">
+                    <label for="EditionId" class="form-label">@L("Edition")</label>
+                    <select class="form-select" id="EditionId" name="EditionId">
+                        @foreach (var edition in Model.EditionItems)
+                        {
+                            <option value="@edition.Value" data-isfree="@edition.IsFree" selected="@edition.IsSelected">@edition.DisplayText</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="checkbox-list subscription-component">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="CreateTenant_IsUnlimited" type="checkbox" name="IsUnlimited" class="form-check-input" value="true" @(!Model.Tenant.SubscriptionEndDateUtc.HasValue ? "checked=\"checked\"" : "")>
+                        <span class="form-check-label">@L("UnlimitedTimeSubscription")</span>
+                    </label>
+                </div>
+
+                <div class="mb-5 position-relative">
+                    <label for="SubscriptionEndDateUtc" class="form-label required">@L("SubscriptionEndDateUtc")</label>
+                    <input id="SubscriptionEndDateUtc" type="datetime" name="SubscriptionEndDateUtc" value="@(Model.Tenant.SubscriptionEndDateUtc)" class="form-control date-time-picker" @(!Model.Tenant.SubscriptionEndDateUtc.HasValue ? "required" : "")>
+                </div>
+
+                <div class="checkbox-list subscription-component">
+                    <label class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="EditTenant_IsInTrialPeriod" type="checkbox" name="IsInTrialPeriod" class="form-check-input" value="true" @(Model.Tenant.IsInTrialPeriod ? "checked=\"checked\"" : "")>
+                        <span class="form-check-label">@L("IsInTrialPeriod")</span>
+                    </label>
+                </div>
+
+                <div class="checkbox-list">
+                    <label class="form-check form-check-custom form-check-solid">
+                        <input id="EditTenant_IsActive" type="checkbox" name="IsActive" class="form-check-input" value="true" @Html.Raw(Model.Tenant.IsActive ? "checked=\"checked\"" : "")>
+                        <span class="form-check-label">@L("Active")</span>
+                    </label>
+                </div>
+
+            </form>
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-3">
+            <a href="/AppAreaName/Tenants" class="btn btn-light-primary fw-bold">@L("Cancel")</a>
+            <button id="btnEditTenant" type="button" class="btn btn-primary fw-bold">
+                <i class="fa fa-save" aria-hidden="true"></i>
+                <span>@L("Save")</span>
+            </button>
         </div>
     </div>
 </div>
-
 ```
 
 ### Create Javascript File

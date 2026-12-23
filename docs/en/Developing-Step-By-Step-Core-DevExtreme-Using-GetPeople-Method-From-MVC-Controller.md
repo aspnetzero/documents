@@ -74,7 +74,7 @@ below:
 
     <div class="@(await GetContainerClass())">
         <div class="col-12">
-            <div class="card card-custom gutter-b">
+            <div class="card">
                 <div class="card-body">
                     @(Html.DevExtreme()
                         .DataGrid()              

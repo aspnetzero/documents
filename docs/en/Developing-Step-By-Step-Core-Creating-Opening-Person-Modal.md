@@ -23,41 +23,27 @@ So, changing the **Index.cshtml** view header as shown below:
     </environment>
 }
 
-<div class="row kt-margin-b-5">
-    <div class="col-xs-6">
-        <div class="page-head">
-            <div class="page-title">
-                <h1>
-                    <span>@L("PhoneBook")</span>
-                </h1>
+<abp-page-subheader title="@L("PhoneBook")" description="@L("PhoneBookInfo")">
+    <button id="CreateNewPersonButton" class="btn btn-primary"><i class="fa fa-plus"></i> @L("CreateNewPerson")</button>
+</abp-page-subheader>
+
+<div class="@(await GetContainerClass())">
+    <div class="card">
+        <div class="card-body">
+
+            <h3>@L("AllPeople")</h3>
+
+            <div class="list-group">
+                @foreach (var person in Model.Items)
+                {
+                    <div class="list-group-item">
+                        <h4>@person.Name @person.Surname</h4>
+                        <p class="mb-0">@person.EmailAddress</p>
+                    </div>
+                }
             </div>
+
         </div>
-    </div>
-
-    <div class="col-xs-6 text-right">
-        <button id="CreateNewPersonButton" class="btn btn-primary"><i class="fa fa-plus"></i> @L("CreateNewPerson")</button>
-    </div>
-</div>
-
-<div class="portlet light">
-    <div class="portlet-body">
-
-        <h3>@L("AllPeople")</h3>
-
-        <div class="list-group">
-            @foreach (var person in Model.Items)
-            {
-                <a href="javascript:;" class="list-group-item">
-                    <h4 class="list-group-item-heading">
-                        @person.Name @person.Surname
-                    </h4>
-                    <p class="list-group-item-text">
-                        @person.EmailAddress
-                    </p>
-                </a>
-            }
-        </div>
-
     </div>
 </div>
 ```
