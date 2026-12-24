@@ -183,4 +183,4 @@ The `McpToolCatalog_Tests` class in the test project fails if a tool returns a p
 
 ## More
 
-See the [MCP document of ASP.NET Boilerplate](https://aspnetboilerplate.com/Pages/Documents/MCP) for all options.
+See the [MCP document of ASP.NET Boilerplate](https://docs.aspnetzero.com/aspnetboilerplate/latest/MCP) for all options.
