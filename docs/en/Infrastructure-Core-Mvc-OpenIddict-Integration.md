@@ -13,6 +13,7 @@ You can enable/disable or configure it from **appsettings.json** file
         "ClientId": "client",
         "ClientSecret": "def2edf7-5d42-4edc-a84a-30136c340e13",
         "DisplayName": "AbpZeroTemplate_App",
+        "ApplicationType": "web",
         "ConsentType": "Explicit",
         "RedirectUris": ["https://oauthdebugger.com/debug"],
         "PostLogoutRedirectUris": [],
@@ -28,7 +29,8 @@ You can enable/disable or configure it from **appsettings.json** file
             "gt:authorization_code",
             "rst:code",
             "rst:code id_token"
-        ]
+        ],
+        "Requirements": []
     }]
 }
 ```
@@ -38,11 +40,13 @@ You can enable/disable or configure it from **appsettings.json** file
   * **ClientId**: The client identifier associated with the current application.
   * **ClientSecret**: The client secret associated with the current application.
   * **DisplayName**: The display name associated with the current application.
+  * **ApplicationType**: The type of the current application, `web` or `native`. A `native` application can use any port in a `localhost` redirect URL.
   * **ConsentType**: The consent type associated with the current application (see [possible values](https://github.com/openiddict/openiddict-core/blob/dev/src/OpenIddict.Abstractions/OpenIddictConstants.cs#L178)). 
   * **RedirectUris**: The callback URLs associated with the current application, serialized as a JSON array.
   * **PostLogoutRedirectUris**: The logout callback URLs associated with the current application, serialized as a JSON array.
   * **Scopes**: The scopes associated with the current authorization, serialized as a JSON array (see [possible values](https://github.com/openiddict/openiddict-core/blob/dev/src/OpenIddict.Abstractions/OpenIddictConstants.cs#L402). You can also use custom values).
   * **Permissions**: The permissions associated with the current application, serialized as a JSON array (see [possible values](https://github.com/openiddict/openiddict-core/blob/dev/src/OpenIddict.Abstractions/OpenIddictConstants.cs#L360)).
+  * **Requirements**: The requirements associated with the current application, serialized as a JSON array. For example, `ft:pkce` makes PKCE mandatory.
 
 ## Testing with Client
 
@@ -108,6 +112,10 @@ Using this token, you can get details of the user using [https://localhost:44302
 
 Once OpenIddict integration is enabled, Web.Mvc application becomes an OpenId Connect server. That means another web application can use standard OpenId Connect protocol to authenticate users with your
 application and get permission to share their information (a.k.a. consent screen).
+
+## AI Agents
+
+AI agents can sign in with OpenIddict and call your application services. See the [MCP integration](Infrastructure-Core-Mvc-MCP-Integration.md) document.
 
 ## More
 

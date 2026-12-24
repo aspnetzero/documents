@@ -575,6 +575,10 @@
           "path": "Infrastructure-Core-Angular-OpenIddict-Integration.md"
         },
         {
+          "text": "MCP Integration",
+          "path": "Infrastructure-Core-Angular-MCP-Integration.md"
+        },
+        {
           "text": "Spinner service",
           "path": "Infrastructure-Angular-Spinner.md"
         },
