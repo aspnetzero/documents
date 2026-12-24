@@ -47,4 +47,14 @@ login in the public web site too. If not, you can enter your username and passwo
 
 To make this working, public web site must know URL of app. This is configured in the **appsettings.json** of the **Web.Public** project, set **AdminWebSiteRootAddress** to root URL of the main application.
 
+The main application must also know the URL of the public web site, because it only redirects to its own pages and to the web sites that you allow. Add the root URL of the public web site to the **RedirectAllowedExternalWebSites** setting. This setting is in the **appsettings.json** of the **Web.Mvc** project, or of the **Web.Host** project if you use the Angular or React UI:
+
+```json
+"App": {
+  "RedirectAllowedExternalWebSites": "https://www.mydomain.com/"
+}
+```
+
+Write the full URL, including `https://`. You can separate more than one URL with commas. If every tenant has its own subdomain, use `https://*.mydomain.com/`. If the public web site is not in this list, the user stays in the main application after the login.
+
 This configuration is properly set for the development environment. You should change it when you publish your project.
