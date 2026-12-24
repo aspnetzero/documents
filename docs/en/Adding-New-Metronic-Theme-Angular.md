@@ -2,6 +2,8 @@
 
 Metronic theme currently has 12 different themes and AspNet Zero includes them all. However, you might want to add a new theme option designed by your team to those options. This document explains step by step to add a new theme option to AspNet Zero. Just note that, the added theme must be a Metronic theme or at least it must be compatible with Metronic.
 
+> If you only want to change the colors, the corner radius or the input size of an existing theme, see [Theming](Theming-Angular.md).
+
 Rest of the document will use **ThemeX** as the new theme name.
 
 ##### 		*.Net Part*
@@ -102,4 +104,4 @@ if (theme === 'themeX') {
 
 * If your theme uses dynamic bundles, open the `bundle.js` and add your bundles.
 
-  _ng-zorro components (date picker, table, pagination etc.) are styled by `ng-zorro-antd.min.css`, which is registered in the `styles` section of `angular.json`. ASP.NET Zero adapts these components to the Metronic theme in [metronic-customize.css](https://github.com/aspnetzero/aspnet-zero-core/blob/dev/angular/src/assets/common/styles/metronic-customize.css). If the default design is not compatible with your theme, you can override the related `.ant-*` styles in that file._
+  _ng-zorro components (date picker, table, pagination etc.) are styled by `ng-zorro-antd.min.css`, or by `ng-zorro-antd.dark.min.css` in the dark mode. `DynamicResourcesHelper` loads this file before the CSS of the theme. ASP.NET Zero adapts these components to the Metronic theme in [metronic-customize.css](https://github.com/aspnetzero/aspnet-zero-core/blob/dev/angular/src/assets/common/styles/metronic-customize.css). If the default design is not compatible with your theme, you can override the related `.ant-*` styles in that file._

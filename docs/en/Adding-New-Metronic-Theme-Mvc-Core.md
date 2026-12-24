@@ -2,6 +2,8 @@
 
 Metronic theme currently has 12 different themes and AspNet Zero includes them all. However, you might want to add a new theme option designed by your team to those options. This document explains step by step to add a new theme option to AspNet Zero. Just note that, the added theme must be a Metronic theme or at least it must be compatible with Metronic.
 
+> If you only want to change the colors, the corner radius or the input size of an existing theme, see [Theming](Theming-Mvc-Core.md).
+
 Rest of the document will use **ThemeX** as the new theme name.
 
 * Go to  `*Application.Shared` project. Open `AppConsts.cs`  and add a new field named ThemeX. 
@@ -60,7 +62,7 @@ Rest of the document will use **ThemeX** as the new theme name.
      ...
     <!----Add These Part---->
      <li class="nav-item">
-        <a href="#themeX" class="nav-link @(Model.Theme == AppConsts.ThemeX ? "active" : "")" data-toggle="tab" role="tab">
+        <a href="#themeX" class="nav-link @(Model.Theme == AppConsts.ThemeX ? "active" : "")" data-bs-toggle="tab" role="tab">
             <img src="@(ApplicationPath)Common/Images/metronic-themes/themeX.png" width="150" /><!--Your theme image path-->
             <span class="theme-name">@L("Theme_" + AppConsts.ThemeX.ToPascalCase())</span>
         </a>

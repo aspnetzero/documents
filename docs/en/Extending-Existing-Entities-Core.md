@@ -139,8 +139,8 @@ public class UserEditDto : IPassivable
 Since **UserAppService** use **auto mapping**, no need to manually map Address to the User entity. So, server side code is just that. We can go to UI side to add an Address field to the form:
 
 ```html
-                        <div class="form-group">
-                            <label for="Address">@L("Address")</label>
+                        <div class="mb-5">
+                            <label for="Address" class="form-label">@L("Address")</label>
                             <input id="Address" type="text" name="Address" class="form-control" value="@Model.User.Address">
                         </div>
 ```

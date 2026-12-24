@@ -41,7 +41,7 @@ Creating an empty view, **Index.cshtml** under
     
     <div class="@(await GetContainerClass()">          
         <div class="col-12">
-            <div class="card card-custom gutter-b">
+            <div class="card">
                 <div class="card-body">
                     <p>PHONE BOOK CONTENT COMES HERE!</p>
                 </div>

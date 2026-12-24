@@ -83,19 +83,15 @@ below:
 ...
 @model Acme.PhoneBookDemo.Web.Areas.App.Models.PhoneBook.IndexViewModel
 ...
-        <h5 class="kt-subheader__title">@L("AllPeople")</h5>
+    <h3>@L("AllPeople")</h3>
 
     <div class="list-group">
     @foreach (var person in Model.Items)
     {
-        <a href="javascript:;" style="color: black" class="list-group-item">
-            <h5 class="list-group-item-heading" style="font-weight: lighter">
-                @person.Name @person.Surname
-            </h5>
-            <p class="list-group-item-text">
-                @person.EmailAddress
-            </p>
-        </a>
+        <div class="list-group-item">
+            <h4>@person.Name @person.Surname</h4>
+            <p class="mb-0">@person.EmailAddress</p>
+        </div>
     }
     </div>
 ...

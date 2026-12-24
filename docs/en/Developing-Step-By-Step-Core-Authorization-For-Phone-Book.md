@@ -103,7 +103,7 @@ Open the **index.cshtml** razor view and use **IsGranted** method:
 ```html
 @if (IsGranted(AppPermissions.Pages_Tenant_PhoneBook_CreatePerson))
 {
-    <button id="CreateNewPersonButton" class="btn btn-primary blue"><i class="fa fa-plus"></i> @L("CreateNewPerson")</button>
+    <button id="CreateNewPersonButton" class="btn btn-primary"><i class="fa fa-plus"></i> @L("CreateNewPerson")</button>
 }
 ```
 

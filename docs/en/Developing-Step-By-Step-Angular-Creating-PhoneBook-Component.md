@@ -34,7 +34,7 @@ As we declared in **phonebook.component.ts** we should create a
 <div [@routerTransition]>
     <sub-header [title]="'PhoneBook' | localize" [description]="'PhoneBooksHeaderInfo' | localize"></sub-header>
     <div [class]="containerClass">
-        <div class="card card-custom">
+        <div class="card">
             <div class="card-body">
                 <p>PHONE BOOK CONTENT COMES HERE!</p>
             </div>

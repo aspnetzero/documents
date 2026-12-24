@@ -2,6 +2,8 @@
 
 Metronic theme currently has 13 different themes and ASP.NET Zero includes them all. However, you might want to add a new theme option designed by your team to those options. This document explains step by step how to add a new theme option to ASP.NET Zero React UI. Note that the added theme must be a Metronic theme or at least be compatible with Metronic.
 
+> If you only want to change the colors, the corner radius or the input size of an existing theme, see [Theming](Theming-React.md).
+
 The rest of this document will use **ThemeX** as the new theme name.
 
 ---

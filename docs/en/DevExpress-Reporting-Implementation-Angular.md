@@ -216,7 +216,7 @@ dependencies: [
         </sub-header>
 
         <div [class]="containerClass">
-            <div class="card card-custom">
+            <div class="card">
                 <div class="card-body">
                     <dx-report-viewer [reportUrl]="reportUrl" height="400px">
                         <dxrv-request-options [invokeAction]="invokeAction" [host]="hostUrl"></dxrv-request-options>

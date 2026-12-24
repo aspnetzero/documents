@@ -25,12 +25,10 @@ Our widget filter name will be `FilterHelloWorld` . It will have one input and b
 *FilterHelloWorld.cshtml*
 
 ```html
-<div class="form-group filter-hello-world-container">
+<div class="filter-hello-world-container">
     <div class="input-group">
         <input type="text" class="form-control" name="input-filter-hello" placeholder="@L("SearchWithThreeDot")">
-        <div class="input-group-append">
-            <button class="btn btn-primary" name="btn-filter-hello" type="button">Go!</button>
-        </div>
+        <button class="btn btn-primary" name="btn-filter-hello" type="button">Go!</button>
     </div>
 </div>
 ```
@@ -162,14 +160,14 @@ public class TenantDashboardAppService ...
 *WidgetHelloWorld.cshtml*
 
 ```html
-<div class="card card-custom h-100">
+<div class="card h-100">
     <div class="card-header align-items-center border-0 mt-4">
         <div class="card-title">
             <span class="card-icon">
-                <i class="la la-pie-chart text-success"></i>
+                <i class="fa fa-chart-pie text-success" aria-hidden="true"></i>
             </span>
             <h3 class="card-label">
-                <span class="font-weight-bolder text-dark">@L("HelloWorld")</span>
+                <span class="fw-bolder text-gray-900">@L("HelloWorld")</span>
                 <small class="sub-title"></small>
             </h3>
         </div>

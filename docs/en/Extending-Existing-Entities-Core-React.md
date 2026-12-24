@@ -139,8 +139,8 @@ Since **UserAppService** uses **auto mapping**, no need to manually map Address 
 Open **src/pages/admin/users/components/CreateOrEditUserModal.tsx** and add the Address input field in the form:
 
 ```tsx
-<div className="form-group mb-3">
-  <label htmlFor="Address">{L("Address")}</label>
+<div className="mb-5">
+  <label htmlFor="Address" className="form-label">{L("Address")}</label>
   <input
     id="Address"
     type="text"

@@ -78,7 +78,7 @@ Now, we can use this people member from the view,
         </sub-header>
 
         <div [class]="containerClass">
-            <div class="card card-custom">
+            <div class="card">
                 <div class="card-body">
                     <dx-data-grid
                         id="phonebookgrid"

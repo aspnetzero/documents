@@ -500,6 +500,10 @@
               "path": "Customization-Angular.md"
             },
             {
+              "text": "Theming",
+              "path": "Theming-Angular.md"
+            },
+            {
               "text": "Adding a new Metronic theme",
               "path": "Adding-New-Metronic-Theme-Angular.md"
             },

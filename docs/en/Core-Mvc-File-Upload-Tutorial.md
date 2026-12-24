@@ -76,19 +76,19 @@ public class FileUploadController : AbpZeroTemplateControllerBase
     </abp-page-subheader>
 
     <div class="@(await GetContainerClass())">
-        <div class="card card-custom gutter-b">
+        <div class="card">
             <div class="card-body">
                 <form asp-action="Index" enctype="multipart/form-data">
-                   <div class="form-group">
-                        <label for="Description">@L("Description")</label>
+                    <div class="mb-5">
+                        <label for="Description" class="form-label required">@L("Description")</label>
                         <input class="form-control" type="text" id="Description" name="Description" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="Image">@L("Image")</label>
+                    <div class="mb-5">
+                        <label for="Image" class="form-label required">@L("Image")</label>
                         <input class="form-control" type="file" id="Image" name="Image" required>
                     </div>
-                    <button type="submit" class="btn btn-light-primary font-weight-bold close-button">@L("Upload")</button>
+                    <button type="submit" class="btn btn-light-primary fw-bold close-button">@L("Upload")</button>
                 </form>
             </div>
         </div>
@@ -200,19 +200,19 @@ public class FileUploadController : AbpZeroTemplateControllerBase
     </abp-page-subheader>
 
     <div class="@(await GetContainerClass())">
-        <div class="card card-custom gutter-b">
+        <div class="card">
             <div class="card-body">
                 <form id="fileUploadForm" enctype="multipart/form-data" method="post" action="UploadFile">
-                    <div class="form-group">
-                        <label for="Description">@L("Description")</label>
+                    <div class="mb-5">
+                        <label for="Description" class="form-label required">@L("Description")</label>
                         <input class="form-control" type="text" id="Description" name="Description" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="Image">@L("Image")</label>
+                    <div class="mb-5">
+                        <label for="Image" class="form-label required">@L("Image")</label>
                         <input class="form-control" type="file" id="Image" name="Image" required>
                     </div>
-                    <button type="submit" id="btn-upload" class="btn btn-light-primary font-weight-bold close-button">@L("Upload")</button>
+                    <button type="submit" id="btn-upload" class="btn btn-light-primary fw-bold close-button">@L("Upload")</button>
                 </form>
             </div>
         </div>

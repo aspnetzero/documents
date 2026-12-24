@@ -15,7 +15,7 @@ Create a file named **create-tenant.component.html** in the `src/app/admin/tenan
     <sub-header [title]="'CreateNewTenant' | localize" [breadcrumbs]="breadcrumbs" />
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card">
         </div>
     </div>
 </div>
@@ -37,7 +37,7 @@ Here is the final version of **create-tenant.component.html**:
     <sub-header [title]="'CreateNewTenant' | localize" [breadcrumbs]="breadcrumbs" />
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card">
             <form [formRoot]="tenantForm" role="form" class="form-validation">
                 <div class="card-body">
                     <div class="mb-5">
@@ -55,7 +55,10 @@ Here is the final version of **create-tenant.component.html**:
                     <div class="mb-5">
                         <label class="form-label required" for="Name">{{ 'Name' | localize }}</label>
                         <i
-                            class="flaticon2-information icon-md text-muted ms-1"
+                            class="fa fa-info-circle icon-md text-muted ms-1"
+                            tabindex="0"
+                            role="img"
+                            [attr.aria-label]="'TenantNameTooltip' | localize"
                             data-bs-toggle="tooltip"
                             data-bs-placement="right"
                             [title]="'TenantNameTooltip' | localize"></i>
@@ -591,7 +594,7 @@ Here is the final version of **edit-tenant.component.html**:
         [breadcrumbs]="breadcrumbs" />
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card">
             @if (loaded()) {
                 <form [formRoot]="tenantForm" role="form" class="form-validation">
                     <div class="card-body">

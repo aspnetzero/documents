@@ -500,6 +500,10 @@
               "path": "Changing-Logo-Mvc.md"
             },
             {
+              "text": "Theming",
+              "path": "Theming-Mvc-Core.md"
+            },
+            {
               "text": "Adding a new Metronic theme",
               "path": "Adding-New-Metronic-Theme-Mvc-Core.md"
             },

@@ -31,13 +31,9 @@ Our widget filter name will be `FilterHelloWorld` . It will have one input and b
 *filter-hello-world-component.html*
 
 ```html
-<div class="form-group">
-    <div class="input-group">
-        <input type="text" class="form-control" #inputFilterHello placeholder="{{'SearchWithThreeDot' | localize}}">
-        <div class="input-group-append">
-            <button class="btn btn-primary" (click)="publishName(inputFilterHello.value)" type="button">Go!</button>
-        </div>
-    </div>
+<div class="input-group">
+    <input type="text" class="form-control" #inputFilterHello placeholder="{{'SearchWithThreeDot' | localize}}">
+    <button class="btn btn-primary" (click)="publishName(inputFilterHello.value)" type="button">Go!</button>
 </div>
 ```
 
@@ -193,7 +189,7 @@ public class TenantDashboardAppService ...
 *widget-hello-world-component.html*
 
 ```html
-<div class="card card-custom">
+<div class="card">
     <div class="card-header align-items-center border-0">
         <h3 class="card-title align-items-start flex-column">
             <span class="fw-bolder text-gray-900">Hello World</span>

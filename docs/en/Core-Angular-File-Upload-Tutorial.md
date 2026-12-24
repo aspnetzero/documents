@@ -162,7 +162,7 @@ export class FileUploadComponent extends AppComponentBase implements OnInit {
         <sub-header [title]="'FileUpload' | localize">
         </sub-header>
         <div [class]="containerClass">
-            <div class="card card-custom">
+            <div class="card">
                 <div class="card-body">
                     <form id="fileUploadForm" enctype="multipart/form-data" #fileUploadForm="ngForm"
                         (ngSubmit)="save()">
@@ -178,7 +178,7 @@ export class FileUploadComponent extends AppComponentBase implements OnInit {
                                 (change)="fileChangeEvent($event)">
                         </div>
                         <button type="submit"
-                                class="btn btn-light-primary font-weight-bold close-button"
+                                class="btn btn-light-primary fw-bold close-button"
                                 [disabled]="!fileUploadForm.form.valid">{{"Upload" | localize}}
                         </button>
                     </form>

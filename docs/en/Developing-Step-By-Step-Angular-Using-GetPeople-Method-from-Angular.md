@@ -82,7 +82,7 @@ Now, we can use this people member from the view,
 <div [@routerTransition]>
     <sub-header [title]="'PhoneBook' | localize" [description]="'PhoneBooksHeaderInfo' | localize"></sub-header>
     <div [class]="containerClass">
-        <div class="card card-custom">
+        <div class="card">
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-responsive table-bordered">
