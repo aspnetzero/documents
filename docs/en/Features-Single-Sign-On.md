@@ -208,9 +208,9 @@ Accounts are connected to the user ID that one identity provider sends in one cl
 - Everyone who has signed in through this connection is signed out.
 - Users are connected to their accounts again by email address at their next sign-in.
 
-> Turn on **Connect users to the existing account with the same email address** before you publish such a change, and make sure that the email addresses of the accounts are confirmed. Otherwise the existing users cannot sign in with single sign-on.
+> Turn on **Connect users to the existing account with the same email address** before you test and publish such a change. If users are already connected through this connection, the change cannot be published without it. Also make sure that the email addresses of the accounts are confirmed. Users with an unconfirmed address cannot sign in with single sign-on until they confirm it.
 
-The same applies when you activate a different connection, because each connection has its own connected users. In that case, the connected users of the previous connection are kept, and nobody is signed out.
+When you activate a different connection, users must be connected again too, because each connection has its own connected users. Turn on the same option in the new connection. It is not checked in this case, and without it the existing users cannot sign in with single sign-on. The connected users of the previous connection are kept, and nobody is signed out.
 
 ### Deactivating or deleting a connection
 
@@ -333,6 +333,7 @@ The reason of every refused sign-in is also written to the application logs.
 | The **Single sign-on** page is not in the menu. | The user needs the **Single sign-on** permission, the host setting must be on, and `Authentication:Sso:IsEnabled` must be `true`. |
 | The connection cannot be tested. | Some required details are missing. The last step says so. |
 | The connection cannot be activated. | It has no successful test, or it was changed after the last one. If the test says that the user has no account, turn on one of the options under **User accounts**. |
+| The changes cannot be published because existing accounts must be linked again by email address. | You changed the protocol, the identity provider or the user ID claim, and users are already connected. Turn on **Connect users to the existing account with the same email address**, test again, then publish. |
 
 ## Next
 
