@@ -10,7 +10,7 @@ This document explains how to adapt the look of the React UI to your corporate d
 |---|---|
 | Primary color, corner radius, input and button size, font | [Build the theme with your own Sass variables](#building-the-theme-with-sass-variables) |
 | Colors of a theme that has no Sass source (themes 3, 5, 7 and 8) | [Override the CSS variables](#overriding-css-variables) |
-| Colors of the header and the sidebar | [Override the CSS variables of the layout](#overriding-css-variables) |
+| Colors of the header and the sidebar | [Override the CSS of the layout](#header-and-sidebar-colors) |
 
 Building the theme is the better way for the primary color and for sizes. Metronic writes some of these values directly into its rules, and a CSS variable cannot change them.
 
@@ -75,13 +75,13 @@ A new version of ASP.NET Zero can bring new CSS files for the themes. Keep your 
 
 * Themes 3, 5, 7 and 8 have no source in Metronic 8.3.3. The task stops with an error message for them. [Override the CSS variables](#overriding-css-variables) for these themes.
 * The task does not build `plugins.bundle.css`, which contains the styles of the third-party plugins. These styles read most of their colors from the CSS variables of the theme, so they follow your colors. A few fixed colors remain.
-* The layout values that a demo sets in its own `src/sass/layout` folder (for example the background color of the sidebar) replace the values in `metronic-variables.scss`. Override the [CSS variables of the layout](#overriding-css-variables) instead.
+* The layout values that a demo sets in its own `src/sass/layout` folder (for example the background color of the sidebar) replace the values in `metronic-variables.scss`. [Override the CSS of the layout](#header-and-sidebar-colors) instead.
 
 ## Overriding CSS Variables
 
 Write your values into `public/assets/common/styles/themes/<theme>/metronic-customize.css`. The folder of the default theme is `default`. This file is loaded after the theme, so your values win. Refresh the page to see the result.
 
-The example below changes the primary color of the light mode. Metronic keeps the primary color in more than one variable, so the list is long. It also writes the color of a checked checkbox directly into a rule, which is why the last rule is necessary.
+The example below changes the primary color of the light mode. Metronic keeps the primary color in more than one variable, so the list is long. It also writes the color directly into the rules of some components, such as checked checkboxes, outline buttons and pills. The rules after the variables are necessary for them.
 
 ```css
 [data-bs-theme="light"] {
@@ -105,15 +105,52 @@ The example below changes the primary color of the light mode. Metronic keeps th
 }
 
 .form-check-input:checked,
-.form-check-input[type="checkbox"]:indeterminate {
+.form-check-input[type="checkbox"]:indeterminate,
+.form-check.form-check-solid .form-check-input[type="checkbox"]:indeterminate {
     background-color: var(--bs-primary);
     border-color: var(--bs-primary);
 }
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+    --bs-btn-active-bg: var(--bs-primary);
+    --bs-btn-active-border-color: var(--bs-primary);
+    --bs-btn-disabled-color: var(--bs-primary);
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--bs-primary);
+}
 ```
+
+A few less common parts, such as range inputs and some focus shadows, still keep the original color. [Build the theme with Sass variables](#building-the-theme-with-sass-variables) if you need to change all of them.
 
 Add a second block with the `[data-bs-theme="dark"]` selector for the dark mode.
 
+### Header and Sidebar Colors
+
 The header and the sidebar have their own variables. In the default theme, they start with `--bs-app-header-` and `--bs-app-sidebar-`. In the other themes, most of them start with `--bs-header-` and `--bs-aside-`. Search for them in the `style.bundle.css` file of your theme, and override them in the same way.
+
+Some layouts write the background color directly into a rule, so a variable cannot change it. Write a rule of your own into the `metronic-customize` file of the theme for them:
+
+| Layout | Selector |
+|---|---|
+| Sidebar of theme 8 | `.aside` |
+| Sidebar of theme 13 | `.aside` |
+| Header of theme 13 | `.header-fixed .header, .header-tablet-and-mobile-fixed .header` |
+
+For example:
+
+```css
+.aside {
+    background-color: #0b3d2e;
+}
+```
 
 ## How the Other Controls Follow the Theme
 
@@ -132,7 +169,12 @@ The `useMetronicTokens` hook reads the CSS variables of the active theme, and `A
 | `colorError` | `--bs-danger` |
 | `borderRadius` | `--bs-border-radius` |
 
-An Ant Design input, select or date picker that has the `form-control` or `form-select` class also takes its size, padding and border from the `--app-control-*` variables below, so it looks the same as a Bootstrap input. Without that class it keeps the default size of Ant Design.
+Add the `form-control` or `form-select` class to an Ant Design control to make it look the same as a Bootstrap input. Without that class it keeps the default size of Ant Design. The controls use the `--app-control-*` variables below in different ways:
+
+* A select with the `form-select` class takes its size, padding, border and text color from them.
+* A date picker with the `form-control` class takes only its border color, corner radius and text color from them. Its size and padding come from the `form-control` class of the theme.
+* A number input with the `form-control` class takes only its text color from them.
+* A text input with the `form-control` class does not use them. It gets its style from the theme.
 
 | Variable | Default value |
 |---|---|
@@ -203,3 +245,5 @@ Some classes of earlier Metronic and Bootstrap versions have no effect in the cu
 | `font-weight-bold` | `fw-bold` |
 | `input-group-append` | Remove the wrapper and keep the button |
 | `data-toggle`, `data-dismiss` | `data-bs-toggle`, `data-bs-dismiss` |
+
+> Your scripts, styles or tests may use an old class as a selector, for example `closest('.form-group')`. Search for the class before you remove it, and update these places too.

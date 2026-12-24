@@ -178,7 +178,7 @@ The result will be like seen below:
         //Custom validation type for tenancy name
         $.validator.addMethod("tenancyNameRegex", function (value, element, regexpr) {
             return regexpr.test(value);
-        }, app.localize('TenantName_Regex_Description'));
+        }, app.localize('TenancyName_Regex_Description'));
 
         var _tenantService = abp.services.app.tenant;
         var _$tenantInformationForm = null;
@@ -224,9 +224,13 @@ The result will be like seen below:
             }
         });
 
-        $('.date-time-picker').datetimepicker({
-            locale: abp.localization.currentLanguage.name,
-            format: 'L'
+        $('.date-time-picker').daterangepicker({
+            singleDatePicker: true,
+            timePicker: true,
+            startDate: moment().startOf('minute'),
+            locale: {
+                format: 'L LT'
+            }
         });
 
         var $subscriptionEndDateDiv = $('input[name=SubscriptionEndDateUtc]').parent('div');
@@ -275,7 +279,7 @@ The result will be like seen below:
 
             //take selected date as UTC
             if ($('#CreateTenant_IsUnlimited').is(':visible') && !$('#CreateTenant_IsUnlimited').is(':checked')) {
-                tenant.SubscriptionEndDateUtc = $('.date-time-picker').data("DateTimePicker").date().format("YYYY-MM-DDTHH:mm:ss") + 'Z';
+                tenant.SubscriptionEndDateUtc = $('.date-time-picker').data('daterangepicker').startDate.format("YYYY-MM-DDTHH:mm:ss") + 'Z';
             } else {
                 tenant.SubscriptionEndDateUtc = null;
             }
@@ -445,9 +449,14 @@ public async Task<ActionResult> Edit(int id)
         _$tenantInformationForm = $('form[name=TenantInformationsForm]');
         _$tenantInformationForm.validate();
 
-        $('.date-time-picker').datetimepicker({
-            locale: abp.localization.currentLanguage.name,
-            format: 'L'
+        var $datePicker = $('.date-time-picker');
+        $datePicker.daterangepicker({
+            singleDatePicker: true,
+            timePicker: true,
+            startDate: $datePicker.val() ? $datePicker.val() : moment().startOf('minute'),
+            locale: {
+                format: 'L LT'
+            }
         });
 
         var $subscriptionEndDateDiv = $('input[name=SubscriptionEndDateUtc]').parent('div');
@@ -498,7 +507,7 @@ public async Task<ActionResult> Edit(int id)
 
             //take selected date as UTC
             if ($('#CreateTenant_IsUnlimited').is(':visible') && !$('#CreateTenant_IsUnlimited').is(':checked')) {
-                tenant.SubscriptionEndDateUtc = $('.date-time-picker').data('DateTimePicker').date().format("YYYY-MM-DDTHH:mm:ss") + 'Z';
+                tenant.SubscriptionEndDateUtc = $('.date-time-picker').data('daterangepicker').startDate.format("YYYY-MM-DDTHH:mm:ss") + 'Z';
             } else {
                 tenant.SubscriptionEndDateUtc = null;
             }
