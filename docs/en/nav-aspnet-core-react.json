@@ -189,6 +189,27 @@
               ]
             },
             {
+              "text": "Single Sign-On",
+              "items": [
+                {
+                  "text": "Overview",
+                  "path": "Features-Single-Sign-On.md"
+                },
+                {
+                  "text": "Okta",
+                  "path": "Features-Single-Sign-On-Okta.md"
+                },
+                {
+                  "text": "Microsoft Entra ID",
+                  "path": "Features-Single-Sign-On-Entra-Id.md"
+                },
+                {
+                  "text": "Google Workspace",
+                  "path": "Features-Single-Sign-On-Google-Workspace.md"
+                }
+              ]
+            },
+            {
               "text": "Sign Up",
               "items": [
                 {

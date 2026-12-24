@@ -121,14 +121,7 @@ public async Task<int?> TryGetTenantIdOfUser(string userEmail)
           await GetTenancyNameOrNull(model.UserNameOrEmailAddress)//use new GetTenancyNameOrNull method that you add previously
       );
       
-      var returnUrl = model.ReturnUrl;
-      if (model.SingleSignIn.HasValue && model.SingleSignIn.Value &&
-          loginResult.Result == AbpLoginResultType.Success)
-      {
-          loginResult.User.SetSignInToken();
-          returnUrl = AddSingleSignInParametersToReturnUrl(model.ReturnUrl, loginResult.User.SignInToken,
-              loginResult.User.Id, loginResult.User.TenantId);
-      }
+      var returnUrl = CreateReturnUrl(model.ReturnUrl, model.SingleSignIn, loginResult.User);
       
       //Password reset
       if (loginResult.User.ShouldChangePasswordOnNextLogin)
@@ -215,15 +208,7 @@ public async Task<int?> TryGetTenantIdOfUser(string userEmail)
                   tokenType: TokenType.RefreshToken));
               var accessToken = CreateAccessToken(await CreateJwtClaims(loginResult.Identity, loginResult.User,
                   refreshTokenKey: refreshToken.key));
-              var returnUrl = model.ReturnUrl;
-              
-              if (model.SingleSignIn.HasValue && model.SingleSignIn.Value &&
-                  loginResult.Result == AbpLoginResultType.Success)
-              {
-                  loginResult.User.SetSignInToken();
-                  returnUrl = AddSingleSignInParametersToReturnUrl(model.ReturnUrl, loginResult.User.SignInToken,
-                      loginResult.User.Id, loginResult.User.TenantId);
-              }
+              var returnUrl = CreateReturnUrl(model.ReturnUrl, model.SingleSignIn, loginResult.User);
               
               return new ExternalAuthenticateResultModel
               {
