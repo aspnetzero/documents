@@ -412,6 +412,39 @@
               "path": "Features-Mvc-Core-Email-Templates.md"
             },
             {
+              "text": "AI",
+              "items": [
+                {
+                  "text": "Overview",
+                  "path": "Features-AI.md"
+                },
+                {
+                  "text": "Setup and Configuration",
+                  "path": "Features-AI-Configuration.md"
+                },
+                {
+                  "text": "AI Assistant",
+                  "path": "Features-AI-Assistant.md"
+                },
+                {
+                  "text": "AI Documents",
+                  "path": "Features-AI-Documents.md"
+                },
+                {
+                  "text": "AI Usage and Limits",
+                  "path": "Features-AI-Usage-And-Limits.md"
+                },
+                {
+                  "text": "Developing AI Agents",
+                  "path": "Features-AI-Developing-Agents.md"
+                },
+                {
+                  "text": "Technical Reference",
+                  "path": "Features-AI-Technical-Reference.md"
+                }
+              ]
+            },
+            {
               "text": "Workflows",
               "items": [
                 {

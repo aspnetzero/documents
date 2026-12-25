@@ -121,7 +121,7 @@ An application service method is available to agents if all of these are true:
 * It reads data: it is a `GET` method, or its name starts with `Get` and it has the `[HttpPost]` attribute.
 * It requires authentication with `[AbpAuthorize]`. Anonymous methods are never available.
 * It does not take or return files.
-* It is not excluded with `[DisableMcpTool]`.
+* It is not excluded with `[DisableAgentTool]`.
 
 The name of a tool is `{Service}_{Method}`, for example `User_GetUsers`. An agent sees only the tools that its user has permission for.
 
@@ -129,27 +129,27 @@ ASP.NET Zero excludes services that return passwords, keys or tokens, such as th
 
 ### Enabling a Method
 
-To let agents call a method that creates, updates or deletes data, add the `[McpTool]` attribute to it:
+To let agents call a method that creates, updates or deletes data, add the `[AgentTool]` attribute to it and set `AllowOverMcp` to `true`:
 
 ```csharp
 [AbpAuthorize(AppPermissions.Pages_Administration_Users_Unlock)]
-[McpTool(Description = "Unlocks a user who is locked out.")]
+[AgentTool(Description = "Unlocks a user who is locked out.", AllowOverMcp = true)]
 public async Task UnlockUser(EntityDto<long> input)
 {
     //...
 }
 ```
 
-You can also use this attribute to change the `Name` or the `Description` of a tool. Agents select a tool by its description, so a good description gives better results.
+Without `AllowOverMcp`, the method is not available over MCP. You can also use this attribute to change the `Name` or the `Description` of a tool. Agents select a tool by its description, so a good description gives better results.
 
 > An agent decides by itself when it calls a tool, and text in your data can influence that decision. Enable only the methods whose effects you accept in this situation.
 
 ### Excluding a Service or a Method
 
-Your own application services follow the same rules, so their `Get` methods become available when you enable MCP. Add the `[DisableMcpTool]` attribute to a service or a method to exclude it:
+Your own application services follow the same rules, so their `Get` methods become available when you enable MCP. Add the `[DisableAgentTool]` attribute to a service or a method to exclude it:
 
 ```csharp
-[DisableMcpTool]
+[DisableAgentTool]
 public class SalaryAppService : AbpZeroTemplateAppServiceBase, ISalaryAppService
 {
     //...
@@ -158,7 +158,7 @@ public class SalaryAppService : AbpZeroTemplateAppServiceBase, ISalaryAppService
 
 > The result of a tool is sent to the provider of the AI model. Exclude every method that returns data that must not leave your system.
 
-The `McpToolCatalog_Tests` class in the test project fails if a tool returns a property with a name such as `Password`, `Secret` or `Token`. Run it after you add a new application service.
+The `AgentToolCatalog_Tests` class in the test project fails if a tool returns a property with a name such as `Password`, `Secret` or `Token`. Run it after you add a new application service.
 
 ## Security
 
@@ -166,7 +166,7 @@ The `McpToolCatalog_Tests` class in the test project fails if a tool returns a p
 * The tenant is read from the token. An agent can not change it with a header or a cookie.
 * Every call is saved to the [audit logs](Features-Mvc-Core-Audit-Logs.md). The custom data of the record contains the name of the tool and the client, for example `MCP: User_GetUsers (client: ai-agent)`.
 * You can limit the number of requests with a [rate limiting](Features-Rate-Limiting.md) policy. Use `/mcp` as the endpoint pattern.
-* MVC filters do not run for a tool. If you add a custom action filter to your application, write an `IMcpToolArgumentProcessor` for it. ASP.NET Zero does this for the HTML sanitizer.
+* MVC filters do not run for a tool. If you add a custom action filter to your application, write an `IAgentToolArgumentProcessor` for it. ASP.NET Zero does this for the HTML sanitizer.
 
 ## Troubleshooting
 
