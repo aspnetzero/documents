@@ -2,7 +2,7 @@
 
 This document explains how to let the [AI assistant](Features-AI-Assistant.md) use your own application services, and how to write a new agent for your own pages and background jobs.
 
-The agents are a part of ASP.NET Boilerplate. This document shows the common cases in an ASP.NET Zero solution. See the [AI](https://aspnetboilerplate.com/Pages/Documents/AI) and [Agent Tools](https://aspnetboilerplate.com/Pages/Documents/Agent-Tools) documents of the framework for all options.
+The agents are a part of ASP.NET Boilerplate. This document shows the common cases in an ASP.NET Zero solution. See the [AI](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI) and [Agent Tools](https://docs.aspnetzero.com/aspnetboilerplate/latest/Agent-Tools) documents of the framework for all options.
 
 ## Which One Do You Need?
 
@@ -120,7 +120,7 @@ A record that does not exist is shown as "42 (not found)", so the user can rejec
 
 ### External Agents
 
-ASP.NET Zero also has an [MCP endpoint](https://aspnetboilerplate.com/Pages/Documents/MCP) for external agents, such as Claude Code. It is turned off by default. External agents do not get a method that changes data, because they do not ask for an approval in your application. Set `AllowOverMcp` of the `[AgentTool]` attribute to `true` only if you accept this for the method.
+ASP.NET Zero also has an [MCP endpoint](https://docs.aspnetzero.com/aspnetboilerplate/latest/MCP) for external agents, such as Claude Code. It is turned off by default. External agents do not get a method that changes data, because they do not ask for an approval in your application. Set `AllowOverMcp` of the `[AgentTool]` attribute to `true` only if you accept this for the method.
 
 Add `[DisableAgentTool]` to a method or a service that must never be a tool, for example because it returns a password or a key.
 
