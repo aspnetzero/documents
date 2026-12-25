@@ -992,6 +992,8 @@ namespace YourProjectName.Web.ElsaServer;
 
 public abstract class ChildProcessHostedService : IDisposable
 {
+    private static readonly TimeSpan GracefulStopTimeout = TimeSpan.FromSeconds(5);
+
     private readonly ILogger _logger;
     private Process? _process;
 
@@ -1029,10 +1031,12 @@ public abstract class ChildProcessHostedService : IDisposable
             WorkingDirectory = Path.GetDirectoryName(executablePath)!,
             UseShellExecute = false,
             CreateNoWindow = true,
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
         };
 
+        startInfo.Environment["ExitWithParent"] = "true";
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = options.Environment;
         if (!string.IsNullOrWhiteSpace(options.Urls))
             startInfo.Environment["ASPNETCORE_URLS"] = options.Urls;
@@ -1065,6 +1069,8 @@ public abstract class ChildProcessHostedService : IDisposable
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to start {Name} process.", options.Name);
+            _process.Dispose();
+            _process = null;
         }
 
         return Task.CompletedTask;
@@ -1074,19 +1080,18 @@ public abstract class ChildProcessHostedService : IDisposable
     {
         if (_process == null || _process.HasExited) return;
 
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(GracefulStopTimeout);
+
         try
         {
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                _process.CloseMainWindow();
-            else
-                _process.Kill(entireProcessTree: false);
-
-            await _process.WaitForExitAsync(cancellationToken);
+            _process.StandardInput.Close();
+            await _process.WaitForExitAsync(timeout.Token);
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Error stopping {Name}. Forcing kill.", GetOptions().Name);
-            try { _process.Kill(entireProcessTree: true); } catch { }
+            _logger.LogWarning(ex, "{Name} did not stop in time. Killing it.", GetOptions().Name);
+            try { _process.Kill(entireProcessTree: true); } catch (InvalidOperationException) { }
         }
     }
 
@@ -1131,6 +1136,8 @@ public sealed class ChildProcessOptions
 ```
 
 `ResolveExecutablePath` navigates four levels up from the MVC host's `bin/Debug/net10.0/` directory to reach the `src/` folder, then constructs the path to the ElsaServer executable. This works automatically when both projects are siblings inside `src/`.
+
+`StopAsync` closes the standard input of the child process, which tells ElsaServer to shut down. If ElsaServer is still running after 5 seconds, `StopAsync` kills it. Keep this limit below 10 seconds, because that is how long IIS waits for the application to stop by default. With a longer limit, the IIS worker process ends first and ElsaServer keeps running in the background.
 
 ### ElsaServerHostedService
 
@@ -1182,6 +1189,23 @@ using YourProjectName.Web.ElsaServer;
 services.AddHostedService<ElsaServerHostedService>();
 ```
 
+### Shut Down ElsaServer with the MVC Host
+
+ElsaServer has to react when its standard input is closed. In the ElsaServer project's `Program.cs`, add the following right after `var app = builder.Build();`:
+
+```csharp
+if (app.Configuration.GetValue<bool>("ExitWithParent"))
+{
+    _ = Task.Run(async () =>
+    {
+        await Console.OpenStandardInput().CopyToAsync(Stream.Null);
+        app.Lifetime.StopApplication();
+    });
+}
+```
+
+`ChildProcessHostedService` sets `ExitWithParent` only for the process it starts, so ElsaServer isn't affected when you run it on its own. This also covers a crash of the MVC host: the operating system closes the standard input when the parent process ends, and ElsaServer shuts down.
+
 ### Add ElsaServer Configuration
 
 Add the `ElsaServer` section to `Web.Mvc/appsettings.json`:
@@ -1197,12 +1221,41 @@ Add the `ElsaServer` section to `Web.Mvc/appsettings.json`:
 }
 ```
 
-Leave `ExecutablePath` empty to use the automatic path resolution. You can set it to an absolute path if you need to point to a specific binary (e.g., in a production deployment).
+Leave `ExecutablePath` empty to use the automatic path resolution. You can set it to an absolute path if you need to point to a specific binary.
 
 > **Before running:** You must build the ElsaServer project at least once so the executable exists:
 > ```bash
 > dotnet build src/YourProjectName.ElsaServer
 > ```
+
+### Hosting ElsaServer in Production
+
+Starting ElsaServer as a child process is convenient during development. In production, we recommend hosting it as its own IIS site with its own application pool, or as a Windows Service. Recycling the MVC application then doesn't stop your workflows.
+
+To host ElsaServer as a separate IIS site:
+
+1. Publish the project:
+   ```bash
+   dotnet publish src/YourProjectName.ElsaServer -c Release -o ./publish/elsa-server
+   ```
+2. Create an IIS site with a new application pool for the published folder. Create an `App_Data` folder inside it and give the application pool identity write access to that folder, because Elsa keeps its lock files in `App_Data/locks`.
+3. In the MVC project's `appsettings.json`, set `ElsaServer:AutoStart` to `false` and `ElsaServer:Urls` to the public address of the ElsaServer site. The MVC page uses this address for the iframe.
+4. In the ElsaServer project's `appsettings.json`, replace the `localhost` addresses in the `App` and `Elsa` sections with your production addresses.
+
+Use these settings for the ElsaServer application pool:
+
+| Setting | Value | Reason |
+|---|---|---|
+| Start Mode | `AlwaysRunning` | Starts ElsaServer together with the application pool |
+| Idle Time-out (minutes) | `0` | Timers and scheduled workflows run only while ElsaServer is running |
+| Maximum Worker Processes | `1` | Each process has its own in-memory scheduler |
+| Disable Overlapped Recycle | `True` | Prevents two ElsaServer processes from running at the same time during a recycle |
+
+Also set **Preload Enabled** to `True` on the ElsaServer site, so ElsaServer starts without waiting for the first request. This setting requires the IIS Application Initialization feature.
+
+> **Note:** If you keep the child process approach on IIS, use the same settings for the MVC application pool and site. By default, IIS starts the new worker process before the old one has stopped. The new ElsaServer process then can't bind to its port and exits.
+
+Restarting ElsaServer doesn't delete your workflow instances, because they are stored in SQL Server. Waiting instances continue after the restart, and Elsa restarts the instances that were interrupted while they were executing. An activity can run more than once after a restart, so make sure that activities such as sending an email or calling an external API are safe to repeat.
 
 ## Step 9: Add the Elsa Workflows Page to the MVC UI
 
@@ -1413,6 +1466,8 @@ Web.Mvc listening on https://localhost:44302
 | Iframe shows blank / CSP error | Missing `frame-ancestors` header | Ensure the CSP middleware is in `Program.cs` and `App:WebSiteRootAddress` matches the MVC host URL |
 | Blazor connection error (401) | JWT key mismatch | Verify `SecurityKey`, `Issuer`, and `Audience` match in both `appsettings.json` files |
 | Workflows not isolated by tenant | Tenant middleware not resolving | Check that the ABP tenant ID claim (`http://www.aspnetboilerplate.com/identity/claims/tenantId`) is present in the generated JWT |
+| ElsaServer keeps running after the IIS site stops | The process was started before the shutdown code was added | Compare `ChildProcessHostedService.cs` and the ElsaServer `Program.cs` with Step 8, then end the remaining `YourProjectName.ElsaServer.exe` processes once |
+| ElsaServer logs "address already in use" after a recycle | The previous ElsaServer process still uses the port | Set **Disable Overlapped Recycle** to `True` on the MVC application pool |
 
 ## Summary
 
@@ -1424,7 +1479,7 @@ In this guide, we integrated the **Elsa v3 workflow engine** into an **ASP.NET Z
 4. **Implemented multi-tenancy** by mapping ABP integer tenant IDs to Elsa string tenant IDs
 5. **Built the Blazor token pipeline** (`TokenProvider` → `TokenCircuitHandler` → `AuthenticatingApiHttpMessageHandler`) so the Studio can authenticate its API calls
 6. **Added the `frame-ancestors` CSP header** to allow the MVC host to embed the Blazor Studio in an iframe
-7. **Auto-started the ElsaServer** as a child process via `ElsaServerHostedService`
+7. **Auto-started the ElsaServer** as a child process via `ElsaServerHostedService`, which also stops it with the MVC host
 8. **Added the MVC page** with a controller that generates a scoped JWT and a Razor view that renders the full-page iframe
 
 The architecture keeps a clean separation of concerns: the Elsa Server runs independently and can be scaled or updated without touching the MVC application. From the user's perspective, the workflow designer feels like a native part of the MVC application.

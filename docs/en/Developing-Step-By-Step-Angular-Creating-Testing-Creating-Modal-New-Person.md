@@ -148,7 +148,7 @@ below:
     class="modal fade"
     tabindex="-1"
     role="dialog"
-    aria-labelledby="modal"
+    aria-labelledby="createPersonModalTitle"
     aria-hidden="true"
     [config]="{ backdrop: 'static' }">
     <div class="modal-dialog modal-lg">
@@ -156,14 +156,14 @@ below:
             @if(active()){
                 <form [formRoot]="personForm">
                     <div class="modal-header">
-                        <h4 class="modal-title">
+                        <h4 id="createPersonModalTitle" class="modal-title">
                             <span>{{ 'CreateNewPerson' | localize }}</span>
                         </h4>
                         <button type="button" class="btn-close" (click)="close()" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-3">
-                            <label for="name" class="form-label">{{ 'Name' | localize }}</label>
+                        <div class="mb-5">
+                            <label for="name" class="form-label required">{{ 'Name' | localize }}</label>
                             <input
                                 #nameInput
                                 id="name"
@@ -173,8 +173,8 @@ below:
                             <validation-messages [field]="personForm.name" />
                         </div>
 
-                        <div class="mb-3">
-                            <label for="surname" class="form-label">{{ 'Surname' | localize }}</label>
+                        <div class="mb-5">
+                            <label for="surname" class="form-label required">{{ 'Surname' | localize }}</label>
                             <input
                                 id="surname"
                                 class="form-control"
@@ -183,8 +183,8 @@ below:
                             <validation-messages [field]="personForm.surname" />
                         </div>
 
-                        <div class="mb-3">
-                            <label for="emailAddress" class="form-label">{{ 'EmailAddress' | localize }}</label>
+                        <div class="mb-5">
+                            <label for="emailAddress" class="form-label required">{{ 'EmailAddress' | localize }}</label>
                             <input
                                 id="emailAddress"
                                 class="form-control"
@@ -284,7 +284,7 @@ following changes in **phonebook.component.html**:
 <div [@routerTransition]>
     <sub-header [title]="'PhoneBook' | localize" [description]="'PhoneBooksHeaderInfo' | localize"></sub-header>
     <div [class]="containerClass">
-        <div class="card card-custom">
+        <div class="card">
             <div class="card-header">
                 <div class="card-toolbar">
                     <button (click)="createPerson()" class="btn btn-primary">

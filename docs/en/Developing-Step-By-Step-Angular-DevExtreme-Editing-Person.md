@@ -121,7 +121,7 @@ Go to **phonebook.component.html** and add `dxo-editing` tag with `allowUpdating
         </sub-header>
 
         <div [class]="containerClass">
-            <div class="card card-custom">
+            <div class="card">
                 <div class="card-body">
                     <dx-data-grid
                         id="phonebookgrid"

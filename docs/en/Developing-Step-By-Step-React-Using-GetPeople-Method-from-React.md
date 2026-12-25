@@ -87,27 +87,28 @@ const PhoneBookPage: React.FC = () => {
       />
       <div className={containerClass}>
         <div className="container-fluid">
-          <div className="card card-custom gutter-b">
+          <div className="card">
             <div className="card-body">
               <form className="form" autoComplete="off" onSubmit={handleSearch}>
                 <div className="row align-items-center mb-4">
                   <div className="col-xl-12">
-                    <div className="mb-5 m-form__group align-items-center">
+                    <div className="mb-5">
                       <div className="input-group">
                         <input
                           value={filter}
                           name="filter"
                           autoFocus
-                          className="form-control m-input"
+                          className="form-control"
                           placeholder={L("SearchWithThreeDot")!}
                           type="text"
                           onChange={(e) => setFilter(e.target.value)}
                         />
-                        <button className="btn btn-primary" type="submit">
-                          <i
-                            className="flaticon-search-1"
-                            aria-label={L("Search")!}
-                          ></i>
+                        <button
+                          className="btn btn-primary"
+                          type="submit"
+                          aria-label={L("Search")!}
+                        >
+                          <i className="fa fa-search" aria-hidden="true"></i>
                         </button>
                       </div>
                     </div>

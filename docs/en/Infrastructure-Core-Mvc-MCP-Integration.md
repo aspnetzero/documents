@@ -88,17 +88,16 @@ claude mcp add --transport http --client-id ai-agent my-app https://localhost:44
 
 ### Visual Studio Code
 
-Add the server to the `.vscode/mcp.json` file:
+Add the server to the `.mcp.json` file in the root folder of your workspace:
 
 ```json
 {
-    "servers": {
+    "mcpServers": {
         "my-app": {
             "type": "http",
             "url": "https://localhost:44302/mcp",
-            "oauth": {
-                "clientId": "ai-agent"
-            }
+            "oauthClientId": "ai-agent",
+            "tools": ["*"]
         }
     }
 }
@@ -166,7 +165,7 @@ The `AgentToolCatalog_Tests` class in the test project fails if a tool returns a
 * The tenant is read from the token. An agent can not change it with a header or a cookie.
 * Every call is saved to the [audit logs](Features-Mvc-Core-Audit-Logs.md). The custom data of the record contains the name of the tool and the client, for example `MCP: User_GetUsers (client: ai-agent)`.
 * You can limit the number of requests with a [rate limiting](Features-Rate-Limiting.md) policy. Use `/mcp` as the endpoint pattern.
-* MVC filters do not run for a tool. If you add a custom action filter to your application, write an `IAgentToolArgumentProcessor` for it. ASP.NET Zero does this for the HTML sanitizer.
+* MVC filters do not run for a tool. If you add a custom action filter to your application, write an `IAgentToolArgumentProcessor` for it and add it to `agentTools.ArgumentProcessors` in the `AgentToolsConfigurer` class. ASP.NET Zero does this for the HTML sanitizer.
 
 ## Troubleshooting
 
@@ -182,4 +181,4 @@ The `AgentToolCatalog_Tests` class in the test project fails if a tool returns a
 
 ## More
 
-See the [MCP document of ASP.NET Boilerplate](https://aspnetboilerplate.com/Pages/Documents/MCP) for all options.
+See the [MCP document of ASP.NET Boilerplate](https://docs.aspnetzero.com/aspnetboilerplate/latest/MCP) for all options.

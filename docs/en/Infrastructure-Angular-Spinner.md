@@ -30,7 +30,7 @@ To use spinner on specific html elements you can use `busyIf` directive.
 The element which has `busyIf` directive will be blocked until input is false.
 
 ```html
- <div class="card card-custom">
+ <div class="card">
      ...
      <div class="card-body">
 		<div [busyIf]="loading">

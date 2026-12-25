@@ -17,26 +17,24 @@ Changes in view are shown below:
 <div id="AllPeopleList" class="list-group">
     @foreach (var person in Model.Items)
     {
-        <a href="javascript:;" class="list-group-item" data-person-id="@person.Id">
-            <h4 class="list-group-item-heading">
-                @person.Name @person.Surname
+        <div class="list-group-item" data-person-id="@person.Id">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>@person.Name @person.Surname</h4>
 
-                <span class="person-buttons">
-                    <button title="@L("Edit")" class="btn btn-circle btn-icon-only green edit-person">
-                        <i class="la la-pencil"></i>
+                <div class="d-flex gap-2">
+                    <button type="button" title="@L("Edit")" class="btn btn-sm btn-icon btn-light-success edit-person">
+                        <i class="fa fa-pen" aria-hidden="true"></i>
                     </button>
                     @if (IsGranted(AppPermissions.Pages_Tenant_PhoneBook_DeletePerson))
                     {
-                        <button title="@L("Delete")" class="btn btn-circle btn-icon-only red delete-person" href="javascript:;">
-                            <i class="la la-trash"></i>
+                        <button type="button" title="@L("Delete")" class="btn btn-sm btn-icon btn-light-danger delete-person">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
                         </button>
                     }
-                </span>
-            </h4>
-            <p class="list-group-item-text">
-                @person.EmailAddress
-            </p>
-            <div class="table-scrollable table-phones">
+                </div>
+            </div>
+            <p class="mb-0">@person.EmailAddress</p>
+            <div class="table-responsive table-phones">
                 <table class="table table-hover">
                     <thead>
                         <tr>
@@ -52,23 +50,23 @@ Changes in view are shown below:
                         }
                         <tr>
                             <td>
-                                <button class="btn btn-sm green button-save-phone">
-                                    <i class="la la-floppy-o"></i>
+                                <button type="button" title="@L("Save")" class="btn btn-sm btn-icon btn-light-success button-save-phone">
+                                    <i class="fa fa-save" aria-hidden="true"></i>
                                 </button>
                             </td>
                             <td>
-                                <select name="Type">
+                                <select name="Type" class="form-select" aria-label="@L("Type")">
                                     <option value="0">@L("PhoneType_Mobile")</option>
                                     <option value="1">@L("PhoneType_Home")</option>
                                     <option value="2">@L("PhoneType_Business")</option>
                                 </select>
                             </td>
-                            <td><input type="text" name="Number" /></td>
+                            <td><input type="text" name="Number" class="form-control" aria-label="@L("PhoneNumber")" /></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-        </a>
+        </div>
     }
 </div>
 ```
@@ -88,8 +86,8 @@ the same partial view when we create a new phone. The
 @model Acme.PhoneBookDemo.Web.Areas.App.Models.PhoneBook.PhoneRowInPersonListViewModel
 <tr data-phone-id="@Model.Phone.Id">
     <td>
-        <button class="btn btn-sm default button-delete-phone">
-            <i class="la la-trash"></i>
+        <button type="button" title="@L("Delete")" class="btn btn-sm btn-icon btn-light-danger button-delete-phone">
+            <i class="fa fa-trash" aria-hidden="true"></i>
         </button>
     </td>
     <td>@Model.GetPhoneTypeAsString()</td>
@@ -118,31 +116,39 @@ public class PhoneRowInPersonListViewModel
 
 ## Styles
 
-Changed **Index.less** a bit to adapt to the changed view:
+We're using a **[LESS](https://lesscss.org/)** style here to show the
+phones table only for the person that is being edited. Created a file
+named **Index.less** and added following lines:
 
 ```css
 #AllPeopleList {
-    .list-group-item-heading {
-        span.person-buttons {
-            float: right;
-        }
-    }
-
     .table-phones {
         display: none;
     }
 
     .person-editing {
-        background-color: #ccffcc;
+        background-color: var(--bs-success-light);
 
         h4 {
             font-weight: bold;
         }
 
         .table-phones {
-            display: table;
+            display: block;
         }
     }
+}
+```
+
+And add the style to your Index.cshtml page (You can also add minified
+versions of styles for other environments like production and staging):
+
+```html
+@section Styles
+{
+    <environment names="Development">
+        <link rel="stylesheet" href="~/view-resources/Areas/App/Views/PhoneBook/Index.css" asp-append-version="true" />
+    </environment>
 }
 ```
 
@@ -236,8 +242,8 @@ below:
 ```html
 <tr data-phone-id="19">
     <td>
-        <button class="btn btn-sm default button-delete-phone">
-            <i class="icon-trash"></i>
+        <button type="button" title="Delete" class="btn btn-sm btn-icon btn-light-danger button-delete-phone">
+            <i class="fa fa-trash" aria-hidden="true"></i>
         </button>
     </td>
     <td>Mobile</td>

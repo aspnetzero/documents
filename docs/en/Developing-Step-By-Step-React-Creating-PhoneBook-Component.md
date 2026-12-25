@@ -18,7 +18,7 @@ const PhoneBookPage: React.FC = () => {
         description={L("PhoneBooksHeaderInfo")}
       />
       <div className={containerClass}>
-        <div className="card card-custom">
+        <div className="card">
           <div className="card-body">
             <p>PHONE BOOK CONTENT COMES HERE!</p>
           </div>

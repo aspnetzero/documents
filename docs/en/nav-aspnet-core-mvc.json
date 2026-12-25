@@ -193,6 +193,27 @@
               ]
             },
             {
+              "text": "Single Sign-On",
+              "items": [
+                {
+                  "text": "Overview",
+                  "path": "Features-Single-Sign-On.md"
+                },
+                {
+                  "text": "Okta",
+                  "path": "Features-Single-Sign-On-Okta.md"
+                },
+                {
+                  "text": "Microsoft Entra ID",
+                  "path": "Features-Single-Sign-On-Entra-Id.md"
+                },
+                {
+                  "text": "Google Workspace",
+                  "path": "Features-Single-Sign-On-Google-Workspace.md"
+                }
+              ]
+            },
+            {
               "text": "Sign Up",
               "items": [
                 {
@@ -512,6 +533,10 @@
               "path": "Changing-Logo-Mvc.md"
             },
             {
+              "text": "Theming",
+              "path": "Theming-Mvc-Core.md"
+            },
+            {
               "text": "Adding a new Metronic theme",
               "path": "Adding-New-Metronic-Theme-Mvc-Core.md"
             },
@@ -738,6 +763,10 @@
     {
       "text": "Migration from Boilerplate to ASP.NET Zero",
       "path": "Migration-from-Boilerplate-to-AspNet-Zero-Mvc.md"
+    },
+    {
+      "text": "Migration from ASP.NET MVC 5.x & AngularJS",
+      "path": "Migrating-From-AspNet-Mvc-5-And-AngularJS.md"
     },
     {
       "text": "Migration from AutoMapper to Mapperly",

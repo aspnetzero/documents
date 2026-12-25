@@ -20,19 +20,19 @@ Copied and modified the view code as shown below
 
 <div class="modal-body">
     <form role="form" novalidate class="form-validation">
-        <div class="form-group form-md-line-input form-md-floating-label no-hint">
-            <input class="form-control" type="text" name="Name" required maxlength="@PersonConsts.MaxNameLength">
-            <label>@L("Name")</label>
+        <div class="mb-5">
+            <label for="Name" class="form-label required">@L("Name")</label>
+            <input id="Name" type="text" name="Name" class="form-control" required maxlength="@PersonConsts.MaxNameLength">
         </div>
 
-        <div class="form-group form-md-line-input form-md-floating-label no-hint">
-            <input type="text" name="Surname" class="form-control" required maxlength="@PersonConsts.MaxSurnameLength">
-            <label>@L("Surname")</label>
+        <div class="mb-5">
+            <label for="Surname" class="form-label required">@L("Surname")</label>
+            <input id="Surname" type="text" name="Surname" class="form-control" required maxlength="@PersonConsts.MaxSurnameLength">
         </div>
 
-        <div class="form-group form-md-line-input form-md-floating-label no-hint">
-            <input type="email" name="EmailAddress" class="form-control" maxlength="@PersonConsts.MaxEmailAddressLength">
-            <label>@L("EmailAddress")</label>
+        <div class="mb-5">
+            <label for="EmailAddress" class="form-label">@L("EmailAddress")</label>
+            <input id="EmailAddress" type="email" name="EmailAddress" class="form-control" maxlength="@PersonConsts.MaxEmailAddressLength">
         </div>
     </form>
 </div>

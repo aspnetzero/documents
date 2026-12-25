@@ -479,7 +479,7 @@ In ASP.NET Zero, modals for create and edit operations are often managed separat
     @if (IsGranted(AppPermissions.Pages_Administration_Books_Create))
     {
         <button id="CreateNewBookButton" class="btn btn-primary">
-            <i class="la la-plus btn-md-icon"></i>
+            <i class="fa fa-plus btn-md-icon"></i>
             <span class="d-none d-md-inline-block">
                 @L("CreateNewBook")
             </span>
@@ -494,7 +494,7 @@ In ASP.NET Zero, modals for create and edit operations are often managed separat
                 <div class="row mb-4">
                     <div class="col-12 text-end">
                         <button id="RefreshBooksButton" class="btn btn-primary">
-                            <i class="la la-refresh btn-md-icon"></i>
+                            <i class="fa fa-sync btn-md-icon"></i>
                             <span class="d-none d-md-inline-block">
                                 @L("Refresh")
                             </span>

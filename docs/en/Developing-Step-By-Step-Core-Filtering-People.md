@@ -8,29 +8,24 @@ We added a search input to filter people (showing the related part of
 the code):
 
 ```html
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-                @L("AllPeople") (@Model.Items.Count)
-            </h3>
-        </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-actions">
-                <form action="@Url.Action("Index")" method="GET">
-                    <div class="input-group">
-                        <input id="FilterPeopleText" name="Filter" value="@Model.Filter" class="form-control"
-                            placeholder="@L(" SearchWithThreeDot")" type="text">
-                        <span class="input-group-btn">
-                            <button id="FilterPeopleButton" class="btn default btn-success" type="submit"><i
-                                    class="la la-search-plus"></i></button>
-                        </span>
-                    </div>
-                </form>
-            </div>
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">
+            @L("AllPeople") (@Model.Items.Count)
+        </h3>
+        <div class="card-toolbar">
+            <form action="@Url.Action("Index")" method="GET">
+                <div class="input-group">
+                    <input id="FilterPeopleText" name="Filter" value="@Model.Filter" class="form-control"
+                        placeholder="@L("SearchWithThreeDot")" type="text">
+                    <button id="FilterPeopleButton" class="btn btn-primary" type="submit" aria-label="@L("Search")">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
         ...
     </div>
 </div>

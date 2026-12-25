@@ -49,18 +49,16 @@ const FilterHelloWorld: React.FC<FilterHelloWorldProps> = ({ onFilterChange }) =
   }, [inputValue, onFilterChange]);
 
   return (
-    <div className="form-group">
-      <Space.Compact style={{ width: "100%" }}>
-        <Input
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          placeholder={L("SearchWithThreeDot")}
-        />
-        <Button type="primary" onClick={handleClick}>
-          Go!
-        </Button>
-      </Space.Compact>
-    </div>
+    <Space.Compact className="w-100">
+      <Input
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+        placeholder={L("SearchWithThreeDot")}
+      />
+      <Button type="primary" onClick={handleClick}>
+        Go!
+      </Button>
+    </Space.Compact>
   );
 };
 

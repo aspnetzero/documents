@@ -12,7 +12,7 @@ the related part of the code):
 <div [@routerTransition]>
     <sub-header [title]="'PhoneBook' | localize" [description]="'PhoneBooksHeaderInfo' | localize"></sub-header>
     <div [class]="containerClass">
-        <div class="card card-custom">
+        <div class="card">
             <div class="card-header">
                 <div class="card-title">
                     <form (ngSubmit)="applyFilter()">
@@ -24,8 +24,8 @@ the related part of the code):
                                 class="form-control"
                                 [placeholder]="'SearchWithThreeDot' | localize"
                                 type="text" />
-                            <button type="submit" class="btn btn-primary">
-                                <i class="flaticon-search-1"></i>
+                            <button type="submit" class="btn btn-primary" [attr.aria-label]="'Search' | localize">
+                                <i class="fa fa-search" aria-hidden="true"></i>
                             </button>
                         </div>
                     </form>
