@@ -12,6 +12,8 @@ The agents are a part of ASP.NET Boilerplate. This document shows the common cas
 | The assistant changes your data after an approval | [Add a method that changes data](#adding-a-method-that-changes-data) |
 | A special query that does not have an application service | [Write a tool class](#writing-a-tool-class) |
 | Different rules or another language style for the assistant | [Change the instructions of the assistant](#changing-the-instructions-of-the-assistant) |
+| Hide personal data before it is sent to a model, or check every call | [Add a middleware](#middleware) |
+| See the calls of the agents in your monitoring tool | [Collect the traces](#traces) |
 | A button that scores, summarizes or classifies something | [Write an agent with a typed answer](#writing-an-agent) |
 | Work without a user, for example every night | [Use an agent in a background job](#using-an-agent-in-a-background-job) |
 | Your own chat page | [Stream an answer to your page](#streaming-an-answer-to-your-page) |
@@ -90,6 +92,19 @@ The user must approve every call of such a method. This can not be turned off. W
 
 <img src="images/features-ai-assistant-approval.png" alt="Approval card" class="img-thumbnail" />
 
+#### A Method That Looks Like It Reads Data
+
+ABP decides by the HTTP verb and the name whether a method reads data. This is wrong for a method such as `GetOrCreatePerson`, because it can create a record. Set `IsReadOnly` to `false` for it:
+
+```csharp
+[AgentTool(IsReadOnly = false, Description = "Gets a person by the email address. Creates the person if it does not exist.")]
+public async Task<PersonListDto> GetOrCreatePerson(GetOrCreatePersonInput input)
+```
+
+The method then needs an approval like the other methods that change data, and external agents do not get it.
+
+Set `IsReadOnly` to `true` for the opposite case: a method that only reads data, but has `[HttpPost]` and a name that does not start with `Get`, such as `SearchPeople`.
+
 #### Texts of the Approval Card
 
 Add these texts to the localization files:
@@ -150,6 +165,19 @@ The `Instructions` property of `AiAssistantAgent` is sent to the model with ever
 Keep the existing lines about tools, approvals and the results of the tools. They protect the user from wrong or harmful actions.
 
 Instructions are a request to the model, not a security rule. To prevent something, do not add the tool, or use a permission.
+
+### Instructions That Change
+
+Do not write a text that changes into `Instructions`, such as the current time or the name of the user. An AI service can cache the instructions and the tools, so the next call is cheaper. The cache is used only if this part is exactly the same as in the call before. See [Prompt Cache](Features-AI-Usage-And-Limits.md#prompt-cache).
+
+Write such a text into `DynamicInstructions`. It is sent as a second system message, after the part that is cached. The assistant uses it for the current time:
+
+```csharp
+public override string DynamicInstructions =>
+    $"The current time is {Clock.Now.ToUniversalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)} UTC.";
+```
+
+You can use the same property in [your own agents](#writing-an-agent).
 
 ## Writing a Tool Class
 
@@ -270,7 +298,16 @@ What you get without extra code:
 * **Limits:** The calls are counted for the [limits](Features-AI-Usage-And-Limits.md) of the current tenant and user.
 * **Report:** The **AI usage** page shows the agent with its name. This is the name of the class without `Agent`, for example `LeadScore`. Override the `Name` property to change it.
 
-The **Enable the AI assistant** setting is only for the assistant page. Your own agents work without it, so check your own permission or feature.
+The **Enable the AI assistant** setting and the [**AI assistant** feature](Features-AI-Usage-And-Limits.md#turning-ai-off-for-an-edition) of an edition are only for the pages of the assistant. Your own agents work without them, so check your own permission or feature. To use the feature of the assistant for your agent too, check it before you call the agent:
+
+```csharp
+if (AbpSession.TenantId.HasValue && !await FeatureChecker.IsEnabledAsync(AppFeatures.Ai))
+{
+    throw new UserFriendlyException(L("AiAssistantIsNotEnabled"));
+}
+```
+
+Host users do not have features, so the code checks the feature only for a tenant.
 
 ### Options of an Agent
 
@@ -295,6 +332,7 @@ public class HrAgent : AiAgent
 |---|---|
 | `Services` | The services and models, in order. The names are the keys in the `Ai:Services` section. If you leave out the model, the first model of the service is used. If the list is empty, the models of the settings page are used. |
 | `Tools` | The tools that the model can use. An agent without tools only knows its instructions and the prompt. |
+| `DynamicInstructions` | Instructions that change often, such as the current time. See [Instructions That Change](#instructions-that-change). You can also override the property of the agent with the same name. |
 | `MaxToolRounds` | How many times the model can call tools for one prompt. The default is 5. |
 | `MaxOutputTokens` | The longest answer, including the reasoning of the model. Use it to limit the cost. If `PromptAsync` gets no text or an incomplete typed answer because of this limit, the model is asked once more with four times the limit, but not more than 16,384 tokens. |
 | `Temperature`, `TopP` | How much the answers vary. Models that do not accept them do not get them. They are never sent to Anthropic. |
@@ -551,6 +589,53 @@ The format is the [UI message stream](https://ai-sdk.dev/docs/ai-sdk-ui/stream-p
 
 The answer is Markdown. To show it, use the `ai-markdown` file in the same folder as the reader. It shows HTML in the answer as plain text and does not load images, so an answer can not run a script or send data to another server.
 
+## Middleware
+
+A middleware sees every request to a model and every answer. Use it to change, check or log them in one place, for the assistant and for all of your agents. A middleware is a class that derives from `DelegatingChatClient` of Microsoft.Extensions.AI. Add it in the `PreInitialize` method of the `*.Core` module:
+
+```csharp
+var ai = Configuration.Modules.AbpAi();
+
+ai.ModelCallMiddlewares.Add(client => new EmailMaskingChatClient(client));
+```
+
+`AbpAi` is in the `Abp.AI.Configuration` namespace.
+
+| Collection | Runs | Use it to |
+|---|---|---|
+| `ModelCallMiddlewares` | For every call to a model. A question with tools has more than one call. | Change what a model receives, for example to hide personal data. |
+| `AgentMiddlewares` | One time for a question, around all calls to the model and to the tools. | Check or limit a question, or measure the whole run. |
+
+The [AI document of the framework](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#middleware) has the code of `EmailMaskingChatClient`, which hides the email addresses in the messages.
+
+* A middleware must not change the messages that it gets. It must copy them, because the same messages are saved to the conversation.
+* The limits and the usage report count the tokens after the middlewares, so they count what was really sent.
+* AI documents are sent to the embedding model without a middleware. Do not upload a document with data that must not leave your network.
+
+## Traces
+
+ABP writes a trace for every question to an agent: the run of the agent, each call to a model with its tokens, each tool, each retry and each change to the next model. It also writes the token usage and the duration of the calls as metrics. The names follow the [OpenTelemetry conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/), so tools that know these conventions can show them.
+
+ASP.NET Zero does not collect the traces by default. To collect them, add the OpenTelemetry packages and an exporter to the `*.Web.Host` or `*.Web.Mvc` project, and add the source of ABP in the `Startup` class:
+
+```csharp
+services.AddOpenTelemetry()
+    .WithTracing(tracing => tracing
+        .AddAspNetCoreInstrumentation()
+        .AddSource(AiTelemetry.SourceName)
+        .AddOtlpExporter())
+    .WithMetrics(metrics => metrics
+        .AddMeter(AiTelemetry.SourceName)
+        .AddOtlpExporter());
+```
+
+`AiTelemetry` is in the `Abp.AI.Telemetry` namespace. The sample needs the `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore` and `OpenTelemetry.Exporter.OpenTelemetryProtocol` packages.
+
+* Prompts, answers and the messages of exceptions are not written to a trace, because they can contain personal data.
+* The trace id of a request is saved to its [audit logs](Features-AI-Assistant.md#seeing-what-the-assistant-did) and to its usage records. So you can go from an audit log to the trace of the same question.
+
+See [Telemetry](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#telemetry) in the documents of the framework for the list of the spans.
+
 ## Testing
 
 Tests must not call a real AI service, because it costs money and the answers change. Derive your test class from `AiAssistantTestBase` in the test project. It replaces the model with a fake one, and you decide what it answers:
@@ -627,7 +712,7 @@ A fake model shows that your code works. It does not show that a real model sele
 * **Do not trust a typed answer blindly.** Check the values before you save them or use them in a decision.
 * **Set a limit** before you use an agent in a loop or in a job that runs often.
 
-Every tool call of an application service is written to the audit logs with the name of the agent and the tool, for example `Assistant: Person_CreatePerson`. The calls of tool classes and delegates are not. If one of them changes data, write a log yourself.
+Every tool call of an application service is written to the audit logs with the name of the agent and the tool, for example `Assistant: Person_CreatePerson`. For the assistant, the id of the conversation is added. The calls of tool classes and delegates are not written. If one of them changes data, write a log yourself.
 
 ## Next
 

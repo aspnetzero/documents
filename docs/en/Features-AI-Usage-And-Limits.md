@@ -4,9 +4,31 @@ Every call to an AI service has a cost. ASP.NET Zero counts the calls of the [AI
 
 All limits are unlimited by default. Set at least a monthly token limit before you give the assistant to many users.
 
+## Turning AI Off for an Edition
+
+**AI assistant** (`App.Ai`) is a [feature](https://aspnetboilerplate.com/Pages/Documents/Feature-Management). It is turned on by default, so every edition has AI. To sell an edition without AI:
+
+1. Log in as a host administrator and go to **Saas > Editions**.
+2. Click **Actions > Edit** of the edition and open the **Features** tab.
+3. Clear **AI assistant** and save.
+
+To do the same for a single tenant, go to **Saas > Tenants** and click **Actions > Features** of the tenant.
+
+The users of such a tenant do not have the **AI assistant**, **AI documents** and **AI usage** pages:
+
+* The [permissions](Features-AI-Configuration.md#permissions) of these pages are not granted, and they are not shown when a role or a user is edited.
+* The application services and the other endpoints of these pages refuse the calls.
+* The documents and the conversations of the tenant are not deleted. They are there again when the feature is turned on.
+
+What the feature does not change:
+
+* **Host users.** They do not have an edition.
+* **The Enable the AI assistant setting** of the host. It turns the assistant on for the whole application. A tenant can use the assistant only if both of them are turned on.
+* **Workflows that use AI, your own agents and the MCP endpoint.** They work without this feature. The monthly token limit still applies to them. To turn off your own agent with the same feature, see [Developing AI Agents](Features-AI-Developing-Agents.md#writing-an-agent).
+
 ## Limits of a Tenant
 
-The limits are [features](https://aspnetboilerplate.com/Pages/Documents/Feature-Management), so you can set them for an edition or for a single tenant:
+The limits are features under the **AI assistant** feature, so you can set them for an edition or for a single tenant:
 
 | Feature | Description |
 |---|---|
@@ -31,7 +53,22 @@ The limits are [features](https://aspnetboilerplate.com/Pages/Documents/Feature-
 
 ### On the Pricing Table
 
-The limits are not shown on the pricing table by default. If you sell AI usage with your editions, set `IsVisibleOnPricingTable` to `true` in the `CreateAiLimit` method of the `AppFeatureProvider` class.
+The page where a new tenant selects an edition shows the AI features of each edition:
+
+| Row | Value |
+|---|---|
+| **AI assistant** | A check mark if the edition has AI, otherwise a cross |
+| **AI tokens per month** | The limit, or **Unlimited** |
+| **AI requests per user per day** | The limit, or **Unlimited** |
+| **AI documents** | The limit, or **Unlimited** |
+
+If AI is turned off for an edition, a cross is shown for its three limits too.
+
+The rows are defined in the `AppFeatureProvider` class:
+
+* To hide a row, set `IsVisibleOnPricingTable` of the feature to `false`. For the limits, this is in the `CreateAiLimit` method.
+* The text of a limit on this page is `PricingTableDisplayName`. It is shorter than the name on the **Features** tab, which also explains that `0` means unlimited. You can use this property for your own features too.
+* A child feature has no value on this page if its parent is turned off. This is true for all features, not only for AI.
 
 ## Limits of the Host
 
@@ -87,11 +124,28 @@ Go to **Administration > AI usage**. The report shows the last 30 days, and you 
 | **By model** | Use this part to compare the cost of your models. |
 | **By feature** | AI assistant, AI documents, workflow agents, workflow design assistant, and each of your own agents. |
 
+The tables have these columns for the tokens:
+
+| Column | Meaning |
+|---|---|
+| **Input tokens** | All tokens that were sent to the model: the instructions, the tools, the messages and the results of the tools. |
+| **Read from cache** | The part of the input tokens that the AI service read from its prompt cache. |
+| **Written to cache** | The part of the input tokens that the AI service wrote to its prompt cache. Only Anthropic reports this number. |
+| **Output tokens** | The tokens of the answer, with the reasoning of the model. |
+
 The host sees the usage of all tenants, with their limits. Click a tenant to see its users:
 
 <img src="images/features-ai-usage-host.png" alt="AI usage report of the host" class="img-thumbnail" />
 
 The report shows tokens, not prices. The price of a token depends on your agreement with the AI service.
+
+### Prompt Cache
+
+The instructions and the tools of the assistant are the same in every call. An AI service can keep this part of a prompt in a cache, so the next call is cheaper and faster. For Anthropic, this part is marked for the cache automatically. OpenAI and Google Gemini cache the beginning of a long prompt on their own.
+
+* A token that is read from the cache costs much less than a normal input token. For Anthropic, a token that is written to the cache costs more.
+* The limits count a cached token like every other input token. The cache changes your cost, not the limit of a tenant.
+* If **Read from cache** stays `0` for a model, the prompt is shorter than the minimum of the model, or its beginning is different in every call. See [Instructions That Change](Features-AI-Developing-Agents.md#instructions-that-change).
 
 ## Limiting the Speed
 
@@ -100,6 +154,8 @@ To limit the number of questions in a minute, create a [rate limiting](Features-
 ## For Developers
 
 * The records are in the `AppAiUsageRecords` table of the host database, also for tenants that have their own database. Each call to a model is one record.
+* A record has the provider, the service and the model that answered. It has the input tokens, the output tokens and the tokens of the prompt cache in separate columns. This is what you need to calculate the price of a call later.
+* A record of the assistant also has the id of the conversation (`ConversationId`). If the request has a trace, the record has its id (`TraceId`), like the [audit logs](Features-AI-Assistant.md#seeing-what-the-assistant-did) of the same request.
 * The limits are checked with the `AppAiUsageCounters` table. Do not change it by hand.
 * Your own agents are counted automatically. You do not need to write code for the limits.
 * To use the numbers in your own page or invoice, inject `IAiUsageReader`:

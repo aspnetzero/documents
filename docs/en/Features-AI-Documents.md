@@ -63,7 +63,7 @@ A warning at the top of the page shows the number of these documents. Click **In
 ## Who Can Get Answers From a Document
 
 * Every tenant has its own documents. The documents of the host are only for the users of the host.
-* **Everyone who can use the assistant can get answers from all documents of the tenant.** There is no permission for a single document. Do not upload a document that some of these users must not see.
+* **Everyone who can use the assistant can get answers from all documents of the tenant.** There is no permission for a single document. Do not upload a document that some of these users must not see. The page shows a warning about this above the documents.
 * Seeing the page, uploading and deleting have separate [permissions](Features-AI-Configuration.md#permissions).
 
 > The text of a document is sent to the embedding model when it is indexed, and the matching parts are sent to the model of the assistant with each question.
