@@ -168,13 +168,13 @@ The scripts of the MVC pages are in the `wwwroot/view-resources/Areas/App/Views`
 * The conversations of a user are a part of the collected data that the user can download (`AiConversations.json`).
 * When a user is deleted, their conversations are deleted too.
 * Usage records contain the tokens, the model and the user, but not the text of a message.
-* Prompts and answers are not written to the audit logs. The tool calls are, for example `Assistant: User_GetUsers`.
+* Prompts and answers are not written to the audit logs. The calls of application services are, for example `Assistant: User_GetUsers`. The calls of tool classes, such as the search in the AI documents, are not.
 
 ## Upgrading an Existing Project
 
 1. Merge the changes and run the `*.Migrator` project.
 2. Copy the new services in the `Ai:Services` section to your own **appsettings.json** files, and keep your API keys.
-3. Replace the old OpenAI models. OpenAI turned off `gpt-5` and `gpt-5-mini` on 11 December 2026, and turns off the `gpt-4.1` and `gpt-4o` families on 14 January 2027.
+3. Replace the old OpenAI models. OpenAI turned off `gpt-4.1-nano` on 23 October 2026, and `gpt-5` and `gpt-5-mini` on 11 December 2026. It turns off the other models of the `gpt-4.1` and `gpt-4o` families on 14 January 2027.
 4. Install the npm packages, because `markdown-it` is new.
 5. Give the new permissions to your roles. Only the static **Admin** roles get them automatically.
 6. Turn on the assistant in **Administration > Settings > AI**. It is turned off by default.

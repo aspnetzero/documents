@@ -196,7 +196,9 @@ options.Tools.Add<CountNewUsersTool>();
 
 > A tool class does not have the rules of an application service. **Check the permission yourself**, as in the sample, and check the input if it is used in a query.
 
-If the tool changes data, override `RequiresApproval` and return `true`. The user then gets the same approval card. The name of its title is `AiTool_` and the name of the tool.
+If the tool changes data, override `RequiresApproval` and return `true`. On the **AI assistant** page, the user then gets the same approval card. The name of its title is `AiTool_` and the name of the tool.
+
+> Only the **AI assistant** page has an approval card. Add the tools and the methods that change data to the assistant, not to your own agents. In your own agent, the change does not run: `PromptAsync` returns an empty `Text`, and the request is in `ApprovalRequests`. An agent with a typed answer throws an `AbpException`.
 
 If the tool saves more than one record, do it in a [unit of work](https://aspnetboilerplate.com/Pages/Documents/Unit-Of-Work) that you begin with `TransactionScopeOption.RequiresNew`. If the tool fails, nothing is saved then, even if your own code calls the agent in a unit of work.
 
@@ -295,7 +297,7 @@ public class HrAgent : AiAgent
 | `Tools` | The tools that the model can use. An agent without tools only knows its instructions and the prompt. |
 | `MaxToolRounds` | How many times the model can call tools for one prompt. The default is 5. |
 | `MaxOutputTokens` | The longest answer, including the reasoning of the model. Use it to limit the cost. If `PromptAsync` gets no text or an incomplete typed answer because of this limit, the model is asked once more with four times the limit, but not more than 16,384 tokens. |
-| `Temperature`, `TopP` | How much the answers vary. Models that do not accept them do not get them. |
+| `Temperature`, `TopP` | How much the answers vary. Models that do not accept them do not get them. They are never sent to Anthropic. |
 | `Timeout` | Replaces the timeout of the service. |
 | `ConfigureChat` | Changes any other setting of the call. |
 
@@ -327,7 +329,70 @@ The selected model must support the file type.
 
 ### Remembering Previous Messages
 
-An agent does not remember the previous prompt. Send the previous messages with the `History` property of `AiAgentRequest`.
+An agent does not remember the previous prompt. Save the questions and the answers on the server, and send them with the `History` property of `AiAgentRequest`. This sample saves them in an entity of your own:
+
+```csharp
+public class HrQuestion : CreationAuditedEntity<long>, IMayHaveTenant
+{
+    public int? TenantId { get; set; }
+
+    public string Question { get; set; }
+
+    public string Answer { get; set; }
+}
+```
+
+```csharp
+public class AskHrInput
+{
+    [DisableAuditing]
+    public string Question { get; set; }
+}
+```
+
+```csharp
+[UnitOfWork(IsDisabled = true)]
+public async Task<string> Ask(AskHrInput input)
+{
+    var answer = await _hrAgent.PromptAsync(new AiAgentRequest
+    {
+        History = await GetHistoryAsync(),
+        Prompt = input.Question
+    });
+
+    await _questionRepository.InsertAsync(new HrQuestion
+    {
+        TenantId = AbpSession.TenantId,
+        Question = input.Question,
+        Answer = answer.Text
+    });
+
+    return answer.Text;
+}
+
+private async Task<List<ChatMessage>> GetHistoryAsync()
+{
+    var userId = AbpSession.GetUserId();
+    var questions = await UnitOfWorkManager.WithUnitOfWorkAsync(() => _questionRepository.GetAll()
+        .Where(question => question.CreatorUserId == userId)
+        .OrderByDescending(question => question.Id)
+        .Take(10)
+        .ToListAsync());
+
+    return questions
+        .OrderBy(question => question.Id)
+        .SelectMany(question => new[]
+        {
+            new ChatMessage(ChatRole.User, question.Question),
+            new ChatMessage(ChatRole.Assistant, question.Answer)
+        })
+        .ToList();
+}
+```
+
+`ChatMessage` and `ChatRole` are in the `Microsoft.Extensions.AI` namespace.
+
+> **Do not accept the history from the browser.** The agent trusts it. A user could add an answer or the result of a tool that never existed, or an approval request that the model never made, and then approve it. The browser should send only the new question.
 
 Do not use `ConversationId` for your own agents. The conversations are for the assistant page, and your messages would be shown there as conversations of the assistant.
 
@@ -558,10 +623,11 @@ A fake model shows that your code works. It does not show that a real model sele
 * **Do not return secrets.** Results are sent to the AI service. The `AgentToolCatalog_Tests` class fails if an application service tool returns a property with a name such as `Password`, `Secret` or `Token`. Run it after you add a tool.
 * **Keep prompts out of the audit logs.** Add `[DisableAuditing]` to every input property that contains a prompt or another private text. The parameters of application services and controllers are written to the audit logs.
 * **Do not remove an approval** by moving a change into a tool class without `RequiresApproval`.
+* **Keep the history on the server.** Never fill `History` with messages that the browser sends. See [Remembering Previous Messages](#remembering-previous-messages).
 * **Do not trust a typed answer blindly.** Check the values before you save them or use them in a decision.
 * **Set a limit** before you use an agent in a loop or in a job that runs often.
 
-Every tool call of an application service is written to the audit logs with the name of the agent and the tool, for example `Assistant: Person_CreatePerson`.
+Every tool call of an application service is written to the audit logs with the name of the agent and the tool, for example `Assistant: Person_CreatePerson`. The calls of tool classes and delegates are not. If one of them changes data, write a log yourself.
 
 ## Next
 

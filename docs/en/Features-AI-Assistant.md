@@ -78,9 +78,9 @@ In this example, the user does not have the **Users** permission. The assistant 
 
 ### Seeing What the Assistant Did
 
-Every tool call is written to **Administration > Audit logs** like any other call of the application service, with the user, the parameters and the time. In the details of an audit log, **Custom data** shows that the call came from the assistant, for example `Assistant: OrganizationUnit_CreateOrganizationUnit`.
+When the assistant uses an application service, the call is written to **Administration > Audit logs** like any other call of this service, with the user, the parameters and the time. In the details of an audit log, **Custom data** shows that the call came from the assistant, for example `Assistant: OrganizationUnit_CreateOrganizationUnit`.
 
-The questions and the answers are not written to the audit logs.
+The questions, the answers and the searches in the AI documents are not written to the audit logs. If you add your own [tool class](Features-AI-Developing-Agents.md#writing-a-tool-class), its calls are not written either.
 
 ### Keeping Conversations
 
