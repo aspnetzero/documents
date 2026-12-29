@@ -39,6 +39,8 @@ This is enough for a method that reads data. A user can now ask "Which people ha
 * A method that takes or returns a file can not be a tool.
 * Methods that read data are GET methods, and methods whose names start with `Get` and that have the `[HttpPost]` attribute.
 
+A method that does not meet these conditions is not skipped. The agent throws an `AbpException` with the name of the method, so one wrong line stops the whole assistant. Ask a question on the **AI assistant** page after you change this list.
+
 ### Helping the Model to Select the Tool
 
 The model does not see your code. It selects a tool by its name and description, and it fills the input by the names of the properties. Describe the ones that are not clear:
@@ -118,9 +120,21 @@ A record that does not exist is shown as "42 (not found)", so the user can rejec
 
 `AiAssistantAgentTools_Tests` in the test project contains a list of all tools of the assistant, and which of them need an approval. Add your tools to this list. The test fails if somebody adds a tool that changes data by mistake.
 
+A [tool class](#writing-a-tool-class) needs two more changes in `AiAssistantAgentTools_Tests`:
+
+1. The test does not use the real dependency injection, so it can not create your class and fails with an error. Register the class in the `CreateToolsAsync` method:
+
+   ```csharp
+   resolver.Resolve<CountNewUsersTool>().Returns(new CountNewUsersTool(
+       Substitute.For<IRepository<User, long>>(),
+       Substitute.For<IPermissionChecker>()));
+   ```
+
+2. A tool class is offered to every user, because it checks the permission when it runs. `Should_Not_Offer_A_Tool_That_The_User_Can_Not_Use` expects an empty list, so change it to expect only your class.
+
 ### External Agents
 
-ASP.NET Zero also has an [MCP endpoint](https://docs.aspnetzero.com/aspnetboilerplate/latest/MCP) for external agents, such as Claude Code. It is turned off by default. External agents do not get a method that changes data, because they do not ask for an approval in your application. Set `AllowOverMcp` of the `[AgentTool]` attribute to `true` only if you accept this for the method.
+ASP.NET Zero also has an [MCP endpoint](https://docs.aspnetzero.com/aspnetboilerplate/latest/MCP) for external agents, such as Claude Code. It is turned off by default. External agents do not get a method that changes data, because they do not ask for an approval in your application. Set `AllowOverMcp` of the `[AgentTool]` attribute to `true` only if you accept this for the method. The `Should_Not_Change_Data_Over_Mcp` test then fails, so add the method to the test as an exception.
 
 Add `[DisableAgentTool]` to a method or a service that must never be a tool, for example because it returns a password or a key.
 
@@ -184,6 +198,8 @@ options.Tools.Add<CountNewUsersTool>();
 
 If the tool changes data, override `RequiresApproval` and return `true`. The user then gets the same approval card. The name of its title is `AiTool_` and the name of the tool.
 
+If the tool saves more than one record, do it in a [unit of work](https://aspnetboilerplate.com/Pages/Documents/Unit-Of-Work) that you begin with `TransactionScopeOption.RequiresNew`. If the tool fails, nothing is saved then, even if your own code calls the agent in a unit of work.
+
 ## Writing an Agent
 
 An agent is a class with instructions. It can also have tools, its own models and a typed answer. Add it to the `*.Application` project. It is registered for dependency injection automatically.
@@ -209,6 +225,12 @@ public class LeadScoreAgent : AiAgent<LeadScore>
 Use it in an application service:
 
 ```csharp
+public class ScoreLeadInput
+{
+    [DisableAuditing]
+    public string Notes { get; set; }
+}
+
 [AbpAuthorize(AppPermissions.Pages_Leads)]
 public class LeadAppService : AbpZeroTemplateAppServiceBase, ILeadAppService
 {
@@ -230,6 +252,8 @@ public class LeadAppService : AbpZeroTemplateAppServiceBase, ILeadAppService
 ```
 
 An answer can take many seconds. `[UnitOfWork(IsDisabled = true)]` prevents an open database transaction during this time. If you need data from the database, read it in a short unit of work before you call the agent.
+
+The parameters of a method are written to the audit logs. `[DisableAuditing]`, in the `Abp.Auditing` namespace, leaves out the text that is sent to the model. The assistant does the same for the messages of the users.
 
 To get a text, derive from `AiAgent` and use `answer.Text`:
 
@@ -270,7 +294,7 @@ public class HrAgent : AiAgent
 | `Services` | The services and models, in order. The names are the keys in the `Ai:Services` section. If you leave out the model, the first model of the service is used. If the list is empty, the models of the settings page are used. |
 | `Tools` | The tools that the model can use. An agent without tools only knows its instructions and the prompt. |
 | `MaxToolRounds` | How many times the model can call tools for one prompt. The default is 5. |
-| `MaxOutputTokens` | The longest answer. Use it to limit the cost. |
+| `MaxOutputTokens` | The longest answer, including the reasoning of the model. Use it to limit the cost. If `PromptAsync` gets no text or an incomplete typed answer because of this limit, the model is asked once more with four times the limit, but not more than 16,384 tokens. |
 | `Temperature`, `TopP` | How much the answers vary. Models that do not accept them do not get them. |
 | `Timeout` | Replaces the timeout of the service. |
 | `ConfigureChat` | Changes any other setting of the call. |
@@ -315,11 +339,13 @@ A background job does not have a user. Send the tenant and the user as arguments
 public class ScoreLeadJob : AsyncBackgroundJob<ScoreLeadJobArgs>, ITransientDependency
 {
     private readonly LeadScoreAgent _leadScoreAgent;
+    private readonly IBackgroundJobManager _backgroundJobManager;
     private readonly IAbpSession _session;
 
-    public ScoreLeadJob(LeadScoreAgent leadScoreAgent, IAbpSession session)
+    public ScoreLeadJob(LeadScoreAgent leadScoreAgent, IBackgroundJobManager backgroundJobManager, IAbpSession session)
     {
         _leadScoreAgent = leadScoreAgent;
+        _backgroundJobManager = backgroundJobManager;
         _session = session;
     }
 
@@ -327,9 +353,16 @@ public class ScoreLeadJob : AsyncBackgroundJob<ScoreLeadJobArgs>, ITransientDepe
     {
         using (_session.Use(args.TenantId, args.UserId))
         {
-            LeadScore score = await _leadScoreAgent.PromptAsync(args.Notes);
+            try
+            {
+                LeadScore score = await _leadScoreAgent.PromptAsync(args.Notes);
 
-            //Save the score...
+                //Save the score...
+            }
+            catch (AiUsageLimitException)
+            {
+                await _backgroundJobManager.EnqueueAsync<ScoreLeadJob, ScoreLeadJobArgs>(args, delay: TimeSpan.FromDays(1));
+            }
         }
     }
 }
@@ -337,7 +370,9 @@ public class ScoreLeadJob : AsyncBackgroundJob<ScoreLeadJobArgs>, ITransientDepe
 
 Without the session, the tokens are counted for the host instead of the tenant, the tools do not have any permission, and the documents of the tenant are not found.
 
-If a limit is reached, the job fails and is tried again later, like every background job.
+A job that fails is tried again later, but not forever. By default, ABP abandons a job about two days after it is created (`BackgroundJobInfo.DefaultTimeout`). A monthly token limit can be renewed much later, and the work would be lost. This is why the sample catches `AiUsageLimitException` and creates a new job for the next day, until the limit is renewed.
+
+> Do not use a delay of two days or more. The two days are counted from the creation of the job, so it would be abandoned at its first error.
 
 ## Handling Errors
 
@@ -367,6 +402,12 @@ catch (AiException exception)
 A long answer is easier to wait for if the user sees it while it is written. Return an `AiMessageStreamResult` from a controller. Add the controller to the `*.Web.Host` project (Angular and React) or to the `Areas/App/Controllers` folder of the `*.Web.Mvc` project:
 
 ```csharp
+public class HrChatInput
+{
+    [DisableAuditing]
+    public string Question { get; set; }
+}
+
 [AbpMvcAuthorize(AppPermissions.Pages_Hr)]
 [ApiExplorerSettings(IgnoreApi = true)]
 public class HrChatController : AbpZeroTemplateControllerBase
@@ -391,6 +432,7 @@ public class HrChatController : AbpZeroTemplateControllerBase
 }
 ```
 
+* Without `[DisableAuditing]`, the questions of the users are written to the audit logs.
 * Use `object` or `Task<object>` as the return type. With `IActionResult`, an error before the stream starts is not sent as JSON.
 * `EnableRateLimiting` with this policy limits a user to two answers at the same time. The assistant uses the same limit.
 * In the MVC project, also add `[Area("App")]`.
@@ -472,16 +514,41 @@ public class LeadScoreAgent_Tests : AiAssistantTestBase
 | `Model.Fail(exception)` | Test an error |
 | `Model.Calls` | Check what was sent to the model |
 
-You can chain them. This test checks that a tool runs:
+You can chain them to test a tool. The agent must have the tool, otherwise the call of the model is not answered. This agent uses the [tool class](#writing-a-tool-class) above:
 
 ```csharp
-Model.CallTool("count_new_users", new { days = 7 }).Answer("Done.");
+public class UserStatisticsAgent : AiAgent
+{
+    public override string Instructions => "You answer questions about the number of users. Use the tools.";
 
-var answer = await Resolve<HrAgent>().PromptAsync("How many users are new?");
-
-answer.Text.ShouldBe("Done.");
-Model.Calls.Count.ShouldBe(2);
+    protected override void Configure(AiAgentOptions options)
+    {
+        options.Tools.Add<CountNewUsersTool>();
+    }
+}
 ```
+
+```csharp
+[Fact]
+public async Task Should_Count_The_New_Users()
+{
+    Model.CallTool("count_new_users", new { days = 7 }).Answer("Done.");
+
+    var answer = await Resolve<UserStatisticsAgent>().PromptAsync("How many users are new?");
+
+    answer.Text.ShouldBe("Done.");
+
+    var userCount = UsingDbContext(context => context.Users.Count(user => user.TenantId == AbpSession.TenantId));
+    var result = Model.Calls[1].Messages
+        .SelectMany(message => message.Contents)
+        .OfType<FunctionResultContent>()
+        .Single();
+
+    result.Result.ToString().ShouldBe(userCount.ToString());
+}
+```
+
+Always check the `FunctionResultContent`. If a tool fails, the error is sent to the model as the result of the tool and the agent still answers, so the text of the answer does not show that the tool worked.
 
 A fake model shows that your code works. It does not show that a real model selects the right tool. Ask a few real questions on the **AI assistant** page after you change a tool or the instructions.
 
@@ -489,6 +556,7 @@ A fake model shows that your code works. It does not show that a real model sele
 
 * **Treat every tool as public for the model.** A text in your data, for example in a customer note, can influence what the model does next. The permissions of the user and the approval limit what can happen.
 * **Do not return secrets.** Results are sent to the AI service. The `AgentToolCatalog_Tests` class fails if an application service tool returns a property with a name such as `Password`, `Secret` or `Token`. Run it after you add a tool.
+* **Keep prompts out of the audit logs.** Add `[DisableAuditing]` to every input property that contains a prompt or another private text. The parameters of application services and controllers are written to the audit logs.
 * **Do not remove an approval** by moving a change into a tool class without `RequiresApproval`.
 * **Do not trust a typed answer blindly.** Check the values before you save them or use them in a decision.
 * **Set a limit** before you use an agent in a loop or in a job that runs often.

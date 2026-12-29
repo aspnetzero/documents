@@ -108,7 +108,7 @@ The answer is sent as [server-sent events](https://developer.mozilla.org/en-US/d
 | The assistant says that it can not read something | The user does not have the permission, or there is no tool for it. |
 | "You reached your AI request limit for today" | See [AI Usage and Limits](Features-AI-Usage-And-Limits.md). |
 | "This request is already answered, or the conversation continued without it" | The approval card was answered in another tab, or a new message was written. Ask for the change again. |
-| "The AI service did not accept the message" | The conversation is too long for the model, or the service refused the content. Start a new conversation. |
+| "The AI service did not accept the message" | The conversation is too long for the model, or the service refused the content. Start a new conversation. If a new conversation gets the same message, the name of the model or the deployment is probably wrong. See [Setting Up the AI Features](Features-AI-Configuration.md#troubleshooting). |
 | "The connection was lost before the answer was complete" | Click **Try again**. If it happens often, check the timeout of your proxy. |
 
 For the errors of an AI service, see [Setting Up the AI Features](Features-AI-Configuration.md#troubleshooting).

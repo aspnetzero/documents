@@ -11,7 +11,7 @@ The limits are [features](https://aspnetboilerplate.com/Pages/Documents/Feature-
 | Feature | Description |
 |---|---|
 | **AI tokens per month** (`App.Ai.MonthlyTokenLimit`) | The number of tokens that the tenant can use in a calendar month. |
-| **AI requests per user per day** (`App.Ai.DailyRequestLimitPerUser`) | The number of questions that each user can ask in a day. |
+| **AI requests per user per day** (`App.Ai.DailyRequestLimitPerUser`) | The number of requests that each user can make in a day. A question is a request, and so is the decision about an approval card. See [How the Limits Work](#how-the-limits-work). |
 | **Maximum number of AI documents** (`App.Ai.MaxKnowledgeDocumentCount`) | The number of documents that the tenant can upload. |
 
 `0` means unlimited.
@@ -62,7 +62,9 @@ If a tenant needs more before the limit is renewed, increase the feature of the 
 ## How the Limits Work
 
 * Days and months are UTC.
-* One question is one request, even if the assistant calls the model several times to use its tools. The tokens of all calls are counted. The decision about an approval card continues a question, so it needs tokens too.
+* One question is one request, even if the assistant calls the model several times to use its tools. The tokens of all calls are counted.
+* The decision about an approval card and **Try again** start the assistant again, so each of them is one more request. A question with one approval card is two requests. Consider this when you select a daily limit.
+* An approved change is made before the model is called again. If a limit is reached at that moment, the change is made, but the user sees the message of the limit instead of an answer.
 * Before a call, the expected number of tokens is reserved in the database with a single update. Two requests that arrive at the same time can not use the same tokens. After the call, the number is corrected with the real value of the AI service.
 * The real length of an answer is not known before it ends, so the last answers of a month can exceed the limit a little.
 * If an answer is stopped, or the AI service does not report the tokens, the number is estimated. The report shows how many calls are estimated.
@@ -77,7 +79,7 @@ Go to **Administration > AI usage**. The report shows the last 30 days, and you 
 | Part | Meaning |
 |---|---|
 | Tokens of this month | How much of the monthly limit is used. It is shown if the tenant has a limit. |
-| **Requests** | The questions of the users and the runs of agents. |
+| **Requests** | The questions of the users, their decisions about approval cards, and the runs of agents. |
 | **Model calls** | The calls to the AI services. One request can need several calls. |
 | **Failed calls** | Calls that ended with an error. The reason is in the logs. |
 | **Tokens** | Input and output tokens per day. |

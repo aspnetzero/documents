@@ -143,6 +143,15 @@ public async Task UnlockUser(EntityDto<long> input)
 
 Without `AllowOverMcp`, the method is not available over MCP. You can also use this attribute to change the `Name` or the `Description` of a tool. Agents select a tool by its description, so a good description gives better results.
 
+The `Should_Not_Change_Data_Over_Mcp` test in the `AiAssistantAgentTools_Tests` class fails after this change, because it does not accept a method that changes data over MCP. Replace its check with a list of the methods that you enabled:
+
+```csharp
+_fixture.Tools
+    .Where(tool => !tool.IsReadOnly && tool.IsAllowedOverMcp)
+    .Select(tool => tool.Name)
+    .ShouldBe(["User_UnlockUser"]);
+```
+
 > An agent decides by itself when it calls a tool, and text in your data can influence that decision. Enable only the methods whose effects you accept in this situation.
 
 ### Excluding a Service or a Method

@@ -148,10 +148,14 @@ Log in as a host administrator and go to **Administration > Settings > AI**. The
 | Problem of the first model | What happens |
 |---|---|
 | Its service has a rate limit, is not available, does not answer in time or has no credit left | The next model answers. The user does not see a difference. |
-| The API key, the endpoint or the name of the model is wrong | The user sees an error, and the details are written to the logs. This must be corrected, so it is not hidden by the next model. |
+| `Endpoint` is not a valid address, or it can not be reached | The next model answers here too, so the user does not see the problem. It is only written to the logs. |
+| The API key or a required `Endpoint` is missing | The model is left out and the next model answers. This is not written to the logs. |
+| The API key or the name of the model is wrong | The user sees an error, and the details are written to the logs. This must be corrected, so it is not hidden by the next model. |
 | The connection is lost after the first words of the answer | The user sees an error and can click **Try again**. |
 
 Select a backup model of **another** service. A model of the same service usually has the same problem at the same time.
+
+After you change the services, check **By model** on the [AI usage](Features-AI-Usage-And-Limits.md#usage-report) page. If only the backup model is used, check the API key and `Endpoint` of the first model, and look for the reason in the logs.
 
 ## Permissions
 
@@ -187,7 +191,9 @@ The user sees a short message. The full answer of the AI service is in the logs,
 |---|---|
 | "No AI service is ready" in the settings | No service has an API key, or the application is not restarted after the change. |
 | The **AI assistant** menu is missing | The assistant is not enabled in the host settings, or the user does not have the permission. Refresh the page after a change. |
-| "The AI service is not configured correctly" | The API key, the endpoint or the name of the model is wrong, or the account has no credit left. |
+| "The AI service is not configured correctly" | The API key is missing or wrong, `Endpoint` is not a valid address, or the account has no credit left. |
+| "The AI service did not accept the message" | The service does not know the name of the model. For Azure OpenAI, this is the name of the **deployment**. If the name is correct, the conversation is too long for the model, or the service refused the content. |
+| "The AI service is not available" | The service has a problem, or `Endpoint` can not be reached. Check the address and the firewall. |
 | "The AI service is busy" | The service has a rate limit. Add a model of a second service. |
 | "The AI service did not answer in time" | Increase `TimeoutInSeconds`, or select a faster model. |
 | "The embedding model can not be used" | See the [requirements](Features-AI-Documents.md#requirements) of AI documents. |
