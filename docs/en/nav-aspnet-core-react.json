@@ -670,6 +670,10 @@
           "path": "Power-Tools-Upgrade.md"
         },
         {
+          "text": "Code Quality",
+          "path": "Power-Tools-Code-Quality.md"
+        },
+        {
           "text": "Development Guide",
           "items": [
             {

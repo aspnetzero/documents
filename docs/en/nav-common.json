@@ -46,6 +46,10 @@
           "path": "Power-Tools-Upgrade.md"
         },
         {
+          "text": "Code Quality",
+          "path": "Power-Tools-Code-Quality.md"
+        },
+        {
           "text": "Migrating from ASP.NET MVC 5.x & AngularJS",
           "path": "Migrating-From-AspNet-Mvc-5-And-AngularJS.md"
         },
