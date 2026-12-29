@@ -7,7 +7,7 @@ The request comes from a customer's developer, not from their security team: "Ca
 
 Their people already work in Claude Code or Visual Studio Code. They want to ask "Which of our tickets are still open?" or "Who changed this user's roles last week?" there, without opening your application. The protocol for that is the [Model Context Protocol](https://modelcontextprotocol.io), MCP.
 
-This is a different problem from an [AI assistant inside your application](https://aspnetzero.com/blog/ai-assistant-that-respects-user-permissions-in-dotnet). There, you choose the model and you can ask the user before anything changes. Here, the agent belongs to the user. It runs on their computer, with a model you did not choose, and you can not ask anyone anything.
+This is a different problem from an [AI assistant inside your application](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet). There, you choose the model and you can ask the user before anything changes. Here, the agent belongs to the user. It runs on their computer, with a model you did not choose, and you can not ask anyone anything.
 
 This post builds an MCP endpoint for a small help desk in plain ASP.NET Core, first the way most people start and then the way it should work, and measures both. Then we look at the MCP endpoint of ASP.NET Zero 16.1.
 
@@ -232,7 +232,7 @@ public class SalaryAppService : AbpZeroTemplateAppServiceBase, ISalaryAppService
 
 A test in the template fails when a tool returns a text property with a name such as `Password`, `Secret`, `Token`, `ApiKey`, `ConnectionString` or `Credential`. Run it after you add a service.
 
-**Only reading.** Over MCP, ASP.NET Zero offers no method that changes data. A method with the `[AgentTool]` attribute can be used by the [in-app AI assistant](https://aspnetzero.com/blog/ai-assistant-that-respects-user-permissions-in-dotnet), which asks the user before it calls it. An external agent can not be asked, so the endpoint does not offer it. Lucas closes the ticket in the application.
+**Only reading.** Over MCP, ASP.NET Zero offers no method that changes data. A method with the `[AgentTool]` attribute can be used by the [in-app AI assistant](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet), which asks the user before it calls it. An external agent can not be asked, so the endpoint does not offer it. Lucas closes the ticket in the application.
 
 **The rest of the rules:**
 
@@ -254,7 +254,7 @@ A test in the template fails when a tool returns a text property with a name suc
 
 ## When Something Else Is the Better Choice
 
-- **Your users want answers inside your application:** an [in-app assistant](https://aspnetzero.com/blog/ai-assistant-that-respects-user-permissions-in-dotnet). You choose the model, and it can ask before it changes something.
+- **Your users want answers inside your application:** an [in-app assistant](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet). You choose the model, and it can ask before it changes something.
 - **Another system needs your data, without a person:** an API key and your web API. MCP is for agents that work for a person.
 - **Only your own developers need it, on a test database:** a local MCP server with a connection string is enough. Never with production data.
 
@@ -265,4 +265,4 @@ Whichever you choose, write one test that signs in as a user without permissions
 - [MCP Integration](https://docs.aspnetzero.com/aspnet-core-angular/latest/Infrastructure-Core-Angular-MCP-Integration): Enabling the endpoint, connecting agents and selecting tools in ASP.NET Zero.
 - [MCP authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization): How agents find the identity provider and sign in.
 - [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk): The SDK used in the first half of this post.
-- [Add an AI Assistant to Your .NET App, With Permissions](https://aspnetzero.com/blog/ai-assistant-that-respects-user-permissions-in-dotnet): The assistant inside the application.
+- [Add an AI Assistant to Your .NET App, With Permissions](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet): The assistant inside the application.

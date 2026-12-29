@@ -149,7 +149,7 @@ Now the useful part. A monthly token limit turns an open bill into a number that
 | Claude Sonnet 5.6 | $2 / $10 | $24 |
 | Claude Haiku 5.5 (prompts up to 100,000 tokens) | $0.10 / $0.50 | $1.20 |
 
-This table compares prices, not quality. Another model can need more tokens for the same answer, or give a worse one. In our [post about permissions](https://aspnetzero.com/blog/ai-assistant-that-respects-user-permissions-in-dotnet), the small model made a mistake that the large one did not make. Test your own questions before you change the model for the price.
+This table compares prices, not quality. Another model can need more tokens for the same answer, or give a worse one. In our [post about permissions](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet), the small model made a mistake that the large one did not make. Test your own questions before you change the model for the price.
 
 ## From Limits to Plans
 

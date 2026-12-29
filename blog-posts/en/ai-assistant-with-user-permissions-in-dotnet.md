@@ -1,7 +1,7 @@
 **Title:** Add an AI Assistant to Your .NET App, With Permissions
 **Description:** Give your .NET app an AI assistant that shows each user only their own data and asks before it changes anything. Working C# code, measured results.
 
-# Add an AI Assistant to Your .NET App That Respects User Permissions
+# Add an AI Assistant to Your .NET App That Shows Users Only What They May See
 
 Three people work with the same help desk application and type the same question: "Which tickets are overdue?"
 

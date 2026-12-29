@@ -194,7 +194,7 @@ The program is a good way to understand the idea. For real users, you also need:
 - the separation of your customers in every query, not only in this one
 - a limit for the costs, because each question can send several pages of text to the model
 
-[ASP.NET Zero](https://aspnetzero.com) 16.1 contains these parts, together with the [AI assistant](https://aspnetzero.com/blog/ai-assistant-that-respects-user-permissions-in-dotnet) of our previous post. It uses the same `vector` column and the same EF Core function as the program above.
+[ASP.NET Zero](https://aspnetzero.com) 16.1 contains these parts, together with the [AI assistant](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet) of our previous post. It uses the same `vector` column and the same EF Core function as the program above.
 
 ## The Same Documents in ASP.NET Zero
 
