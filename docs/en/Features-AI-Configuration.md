@@ -145,7 +145,7 @@ Log in as a host administrator and go to **Administration > Settings > AI**. The
 
 ### When Is the Next Model Used?
 
-A request that fails because of a rate limit, a server error or a lost connection is first sent again to the same service, two times by default. If the service still fails, the next model is used:
+A request that fails because of a rate limit, a server error or a lost connection is first sent again to the same service, two times by default. If the service asks to wait longer than 10 seconds, the request is not sent again. If the service still fails, or the wait is too long, the next model is used:
 
 | Problem of the first model | What happens |
 |---|---|
@@ -158,7 +158,7 @@ A request that fails because of a rate limit, a server error or a lost connectio
 
 Select a backup model of **another** service. A model of the same service usually has the same problem at the same time.
 
-If you have only one model, the user sees an error after the retries. To change the number of the retries or their wait times, see [Retry and Circuit Breaker](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#retry-and-circuit-breaker) in the documents of the framework.
+If you have only one model, the user sees an error instead. To change the number of the retries or the longest wait (`MaxRetryDelay`), see [Retry and Circuit Breaker](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#retry-and-circuit-breaker) in the documents of the framework.
 
 After you change the services, check **By model** on the [AI usage](Features-AI-Usage-And-Limits.md#usage-report) page. If only the backup model is used, check the API key and `Endpoint` of the first model, and look for the reason in the logs.
 

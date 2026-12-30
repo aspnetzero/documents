@@ -105,6 +105,8 @@ The method then needs an approval like the other methods that change data, and e
 
 Set `IsReadOnly` to `true` for the opposite case: a method that only reads data, but has `[HttpPost]` and a name that does not start with `Get`, such as `SearchPeople`.
 
+> Never set `IsReadOnly` to `true` for a method that creates, updates or deletes data. ABP does not check what the method does. The assistant then calls it without an approval, and external agents get it too if the [MCP endpoint](#external-agents) is turned on. `AllowOverMcp = false` does not prevent this, and the `Should_Not_Change_Data_Over_Mcp` test does not find the mistake.
+
 #### Texts of the Approval Card
 
 Add these texts to the localization files:
@@ -606,9 +608,12 @@ ai.ModelCallMiddlewares.Add(client => new EmailMaskingChatClient(client));
 | `ModelCallMiddlewares` | For every call to a model. A question with tools has more than one call. | Change what a model receives, for example to hide personal data. |
 | `AgentMiddlewares` | One time for a question, around all calls to the model and to the tools. | Check or limit a question, or measure the whole run. |
 
-The [AI document of the framework](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#middleware) has the code of `EmailMaskingChatClient`, which hides the email addresses in the messages.
+The [AI document of the framework](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#middleware) has the code of `EmailMaskingChatClient`, which hides the email addresses in the messages and in the results of the tools.
+
+> Most of the personal data comes from the results of the tools, not from the questions. For example, the `GetUsers` tool of the assistant returns the email address and the phone number of each user. A result is a `FunctionResultContent`, so a middleware that changes only `TextContent` does not hide it. `EmailMaskingChatClient` hides only email addresses. Extend it if you also want to hide other data, such as names, phone numbers or files.
 
 * A middleware must not change the messages that it gets. It must copy them, because the same messages are saved to the conversation.
+* The model does not know what you hide. For example, if a user writes an email address in a question, the model can not give this address to a tool.
 * The limits and the usage report count the tokens after the middlewares, so they count what was really sent.
 * AI documents are sent to the embedding model without a middleware. Do not upload a document with data that must not leave your network.
 
@@ -632,7 +637,7 @@ services.AddOpenTelemetry()
 `AiTelemetry` is in the `Abp.AI.Telemetry` namespace. The sample needs the `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore` and `OpenTelemetry.Exporter.OpenTelemetryProtocol` packages.
 
 * Prompts, answers and the messages of exceptions are not written to a trace, because they can contain personal data.
-* The trace id of a request is saved to its [audit logs](Features-AI-Assistant.md#seeing-what-the-assistant-did) and to its usage records. So you can go from an audit log to the trace of the same question.
+* The trace id of a request is saved to its [audit logs](Features-AI-Assistant.md#seeing-what-the-assistant-did) and to its usage records. So you can go from an audit log to the trace of the same request. The decision about an approval card is a separate request, so an approved change is in the trace of the decision, not in the trace of the question.
 
 See [Telemetry](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#telemetry) in the documents of the framework for the list of the spans.
 

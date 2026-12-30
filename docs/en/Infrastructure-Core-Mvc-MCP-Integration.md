@@ -117,7 +117,7 @@ The agent renews its token in the background. The user is checked again every ti
 
 An application service method is available to agents if all of these are true:
 
-* It reads data: it is a `GET` method, or its name starts with `Get` and it has the `[HttpPost]` attribute.
+* It reads data: it is a `GET` method, or its name starts with `Get` and it has the `[HttpPost]` attribute. `IsReadOnly` of the `[AgentTool]` attribute changes this for a method. See [A Method That Looks Like It Reads Data](Features-AI-Developing-Agents.md#a-method-that-looks-like-it-reads-data).
 * It requires authentication with `[AbpAuthorize]`. Anonymous methods are never available.
 * It does not take or return files.
 * It is not excluded with `[DisableAgentTool]`.

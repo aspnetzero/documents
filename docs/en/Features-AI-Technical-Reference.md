@@ -196,7 +196,8 @@ The scripts of the MVC pages are in the `wwwroot/view-resources/Areas/App/Views`
 3. Replace the old OpenAI models. OpenAI turned off `gpt-4.1-nano` on 23 October 2026, and `gpt-5` and `gpt-5-mini` on 11 December 2026. It turns off the other models of the `gpt-4.1` and `gpt-4o` families on 14 January 2027.
 4. Install the npm packages, because `markdown-it` is new.
 5. Give the new permissions to your roles. Only the static **Admin** roles get them automatically.
-6. Turn on the assistant in **Administration > Settings > AI**. It is turned off by default.
+6. Check your editions. The `App.Ai` feature is turned on for all of them and its limits are unlimited, so the pricing table shows AI even before you turn on the assistant. Set the limits, turn off the feature or hide the rows. See [On the Pricing Table](Features-AI-Usage-And-Limits.md#on-the-pricing-table).
+7. Turn on the assistant in **Administration > Settings > AI**. It is turned off by default.
 
 ### Changes That Can Affect Your Code
 
