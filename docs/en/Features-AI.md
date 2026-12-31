@@ -26,14 +26,16 @@ The same features are available in the MVC, Angular and React UIs. The assistant
 
 * Select the models, and add a second one as a backup.
 * Decide who can use the assistant with a permission. The assistant never gets more rights than the user.
-* Sell or limit the AI usage with your editions.
+* Sell or limit the AI usage with your editions. An edition can also be without AI.
 * See the used tokens per day, model, feature, user and tenant.
+* Find what the assistant changed in the audit logs, with the id of the conversation and the trace id.
 
 ### For Developers
 
 * An application service becomes a tool of the assistant with one line of code. Its permission, validation and audit logging rules stay the same.
 * An agent is a class with instructions, tools and, if you want, a typed answer.
-* Failover, limits and usage records work without extra code.
+* Failover, retries, prompt caching, limits and usage records work without extra code.
+* A middleware can change or check everything that is sent to a model, and the calls are written as OpenTelemetry traces.
 * Agents can be tested without a network connection.
 
 ## How It Works
@@ -58,7 +60,7 @@ The model never connects to your database. It only sees the results of the tools
 | **Administration > AI documents** | Uploading the documents | **Administration > AI documents** |
 | **Administration > AI usage** | The usage report | **Administration > AI usage** |
 | **Administration > Settings > AI** (host) | Turning on the assistant, selecting the models, limits of the host | **Settings** |
-| **Saas > Editions** and **Saas > Tenants** (host) | Limits of an edition or a tenant | **Editing edition**, **Changing features** |
+| **Saas > Editions** and **Saas > Tenants** (host) | Turning AI on or off for an edition or a tenant, and their limits | **Editing edition**, **Changing features** |
 
 ## Requirements
 

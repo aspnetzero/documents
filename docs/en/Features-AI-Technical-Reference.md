@@ -95,6 +95,16 @@ In the MVC project, the addresses start with `/App`. A user can get two answers 
 
 The tables are created by the migrations `Added_AiUsage`, `Added_AiConversations` and `Added_AiDocuments`. `AppAiDocumentChunkEmbeddings` is created only if the database supports the `vector` type. On an older SQL Server, the migration completes without this table.
 
+The `Added_AuditLog_TraceId_And_AiUsage_Details` migration adds these columns:
+
+| Table | Column | Content |
+|---|---|---|
+| `AbpAuditLogs` | `TraceId` | The trace id of the request. It is a column of ABP for all audit logs, not only for AI. |
+| `AppAiUsageRecords` | `ProviderName` | The provider of the service that answered, for example `anthropic` |
+| `AppAiUsageRecords` | `CacheCreationInputTokens` | The input tokens that were written to the prompt cache. `CachedInputTokens` contains the ones that were read from it. |
+| `AppAiUsageRecords` | `ConversationId` | The conversation of the assistant, or empty |
+| `AppAiUsageRecords` | `TraceId` | The trace id of the request, or empty |
+
 > `AppAiDocumentChunkEmbeddings` is in the EF Core model only for SQL Server. If you use another database, AI documents are not available until you implement [`IAiEmbeddingStore`](Features-AI-Documents.md#using-another-vector-database).
 
 ## Permissions, Features and Settings
@@ -110,13 +120,18 @@ The tables are created by the migrations `Added_AiUsage`, `Added_AiConversations
 | `Pages.Administration.AiDocuments.Delete` | **Deleting AI documents** |
 | `Pages.Administration.AiUsage` | **AI usage** |
 
+All of them depend on the `App.Ai` feature (`AiFeatureDependency` in `AppAuthorizationProvider`). A tenant without the feature does not have them. Give the same dependency to a new permission of an AI page.
+
 ### Features
 
 | Name | Default |
 |---|---|
+| `App.Ai` | `true` |
 | `App.Ai.MonthlyTokenLimit` | `0` (unlimited) |
 | `App.Ai.DailyRequestLimitPerUser` | `0` (unlimited) |
 | `App.Ai.MaxKnowledgeDocumentCount` | `0` (unlimited) |
+
+The three limits are children of `App.Ai`. See [Turning AI Off for an Edition](Features-AI-Usage-And-Limits.md#turning-ai-off-for-an-edition).
 
 ### Settings
 
@@ -161,23 +176,28 @@ The scripts of the MVC pages are in the `wwwroot/view-resources/Areas/App/Views`
 | Another way to calculate the limits | [`IAiUsageLimitProvider`](Features-AI-Usage-And-Limits.md#for-developers) |
 | Other error texts | `IAiErrorTextProvider`, or the texts in the localization files |
 | Services that are not in the configuration, for example in a table | `IAiServiceCatalog` |
+| Change or check everything that is sent to a model, for example to hide personal data | A [middleware](Features-AI-Developing-Agents.md#middleware) |
+| Traces and metrics of the agents | The `Abp.AI` source of [OpenTelemetry](Features-AI-Developing-Agents.md#traces) |
+| Other retry or circuit breaker values | `Configuration.Modules.AbpAi().Resilience`, see [Retry and Circuit Breaker](https://docs.aspnetzero.com/aspnetboilerplate/latest/AI#retry-and-circuit-breaker) |
 
 ## Privacy
 
 * A user can only see their own conversations. There is no page for administrators to read them.
 * The conversations of a user are a part of the collected data that the user can download (`AiConversations.json`).
 * When a user is deleted, their conversations are deleted too.
-* Usage records contain the tokens, the model and the user, but not the text of a message.
-* Prompts and answers are not written to the audit logs. The calls of application services are, for example `Assistant: User_GetUsers`. The calls of tool classes, such as the search in the AI documents, are not.
+* Usage records contain the tokens, the model, the user and the id of the conversation, but not the text of a message.
+* Prompts and answers are not written to the audit logs. The calls of application services are, for example `Assistant: User_GetUsers (conversation: 0b0e7a52-6c1d-4f0e-9a43-2f6a8f1d2c11)`. The calls of tool classes, such as the search in the AI documents, are not.
+* Prompts and answers are not written to the traces of the agents.
 
 ## Upgrading an Existing Project
 
-1. Merge the changes and run the `*.Migrator` project.
+1. Merge the changes and run the `*.Migrator` project. Do this before you start the application: ABP writes the trace id to every audit log, so audit logs can not be saved without the new `TraceId` column.
 2. Copy the new services in the `Ai:Services` section to your own **appsettings.json** files, and keep your API keys.
 3. Replace the old OpenAI models. OpenAI turned off `gpt-4.1-nano` on 23 October 2026, and `gpt-5` and `gpt-5-mini` on 11 December 2026. It turns off the other models of the `gpt-4.1` and `gpt-4o` families on 14 January 2027.
 4. Install the npm packages, because `markdown-it` is new.
 5. Give the new permissions to your roles. Only the static **Admin** roles get them automatically.
-6. Turn on the assistant in **Administration > Settings > AI**. It is turned off by default.
+6. Check your editions. The `App.Ai` feature is turned on for all of them and its limits are unlimited, so the pricing table shows AI even before you turn on the assistant. Set the limits, turn off the feature or hide the rows. See [On the Pricing Table](Features-AI-Usage-And-Limits.md#on-the-pricing-table).
+7. Turn on the assistant in **Administration > Settings > AI**. It is turned off by default.
 
 ### Changes That Can Affect Your Code
 
@@ -191,4 +211,5 @@ The scripts of the MVC pages are in the `wwwroot/view-resources/Areas/App/Views`
 * Creating images, and converting speech to text or text to speech
 * The assistant page in the mobile application
 * API keys per tenant. All tenants use the services of the host.
-* Prices. The usage report shows tokens, not money.
+* Permissions for a single AI document. Every user of the assistant gets answers from all documents of the tenant.
+* Prices. The usage report shows tokens, not money. The usage records contain what you need to calculate the price yourself.

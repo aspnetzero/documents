@@ -78,7 +78,11 @@ In this example, the user does not have the **Users** permission. The assistant 
 
 ### Seeing What the Assistant Did
 
-When the assistant uses an application service, the call is written to **Administration > Audit logs** like any other call of this service, with the user, the parameters and the time. In the details of an audit log, **Custom data** shows that the call came from the assistant, for example `Assistant: OrganizationUnit_CreateOrganizationUnit`.
+When the assistant uses an application service, the call is written to **Administration > Audit logs** like any other call of this service, with the user, the parameters and the time. In the details of an audit log, **Custom data** shows that the call came from the assistant and the id of the conversation, for example `Assistant: OrganizationUnit_CreateOrganizationUnit (conversation: 0b0e7a52-6c1d-4f0e-9a43-2f6a8f1d2c11)`.
+
+* All of these audit logs of a conversation have the same conversation id. Use it to find the calls that the assistant made in one conversation, also the changes that the user approved.
+* The details also show the **Trace id** of the request. All audit logs of one request have the same trace id. The decision about an approval card is a separate request, so an approved change has another trace id than the calls before the card. To follow a question together with its approved changes, use the conversation id.
+* If you collect traces with OpenTelemetry, you find the request in your monitoring tool with its trace id. See [Traces](Features-AI-Developing-Agents.md#traces).
 
 The questions, the answers and the searches in the AI documents are not written to the audit logs. If you add your own [tool class](Features-AI-Developing-Agents.md#writing-a-tool-class), its calls are not written either.
 
@@ -104,7 +108,7 @@ The answer is sent as [server-sent events](https://developer.mozilla.org/en-US/d
 
 | Problem | Reason |
 |---|---|
-| The **AI assistant** menu is missing | The assistant is not enabled in the host settings, or the user does not have the permission. |
+| The **AI assistant** menu is missing | The assistant is not enabled in the host settings, the edition of the tenant does not have the [**AI assistant** feature](Features-AI-Usage-And-Limits.md#turning-ai-off-for-an-edition), or the user does not have the permission. |
 | The assistant says that it can not read something | The user does not have the permission, or there is no tool for it. |
 | "You reached your AI request limit for today" | See [AI Usage and Limits](Features-AI-Usage-And-Limits.md). |
 | "This request is already answered, or the conversation continued without it" | The approval card was answered in another tab, or a new message was written. Ask for the change again. |
