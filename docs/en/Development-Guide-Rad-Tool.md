@@ -25,4 +25,5 @@ aspnetzero-powertools
 * [Using Power Tools Web UI](Power-Tools-Using-Web-UI.md)
 * [How Power Tools Works](Power-Tools-How-It-Works.md)
 * [Upgrading Your Project with Power Tools](Power-Tools-Upgrade.md)
+* [Measuring and Improving Code Quality with Power Tools](Power-Tools-Code-Quality.md)
 * [Power Tools Configuration](Power-Tools-Configuration.md)
