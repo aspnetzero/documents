@@ -116,7 +116,7 @@ public class TenantOidcSchemes(
 
         var scheme = $"oidc-{connection.Tenant}";
 
-        cache.TryAdd(scheme, CreateOptions(scheme, connection));
+        cache.GetOrAdd(scheme, () => CreateOptions(scheme, connection));
         schemes.TryAddScheme(new AuthenticationScheme(scheme, null, typeof(OpenIdConnectHandler)));
 
         return scheme;

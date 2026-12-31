@@ -40,6 +40,16 @@ The line falls after the seventh question because the last three answers were al
 
 All ten questions cost 61 cents in one conversation and 24 cents in ten. Nobody did anything wrong in the first case. The user just never clicked "New conversation".
 
+### What a Prompt Cache Changes
+
+Many AI services can keep the beginning of a prompt in a [cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching). If the next call starts with exactly the same text, that part is read from the cache and costs less. Some services do this on their own. For others, the application has to mark the part.
+
+With Claude Opus 5.6, a million tokens from the cache cost $0.20 instead of $4. Writing them to the cache costs $5, and by default they stay there for five minutes after the last use. So the cache helps with text that is sent again soon: the instructions, the descriptions of the tools and, if your application marks them, the earlier messages of a conversation.
+
+We asked the assistant to assign a ticket. This took three calls to the model, with 6,446 input tokens and 255 output tokens. The first call wrote 1,408 tokens to the cache, and the other two calls read them. The cost was 2.2 cents instead of 3.1.
+
+A cache makes these tokens cheaper, but it does not make them fewer. All other amounts in this post are without a prompt cache.
+
 ## Why a Request Limit Is Not Enough
 
 The first idea is usually a limit such as "50 questions per day". It is easy to explain, and you should have one. But it does not protect your bill, because the questions in our test needed between 2,513 and 27,543 tokens. The same 50 questions can cost less than one dollar or more than five.
@@ -141,11 +151,11 @@ In our test, a question needed about 5,000 tokens. For a customer with 20 users 
 
 If the same people keep one conversation open, as in the blue line of the chart, a question needs about 14,000 tokens, and the result is 29 million. That is why you should measure your own users.
 
-Now the useful part. A monthly token limit turns an open bill into a number that you know in advance. For 10 million tokens with our mix of 95% input and 5% output:
+Now the useful part. A monthly token limit turns an open bill into a number that you know in advance. For 10 million tokens with our mix of 95% input and 5% output, without a prompt cache:
 
 | Model | List price per million tokens (input / output) | 10 million tokens |
 |---|---|---|
-| Claude Opus 5.6 | $4 / $20 | $49 |
+| Claude Opus 5.6 | $4 / $20 | $48 |
 | Claude Sonnet 5.6 | $2 / $10 | $24 |
 | Claude Haiku 5.5 (prompts up to 100,000 tokens) | $0.10 / $0.50 | $1.20 |
 
@@ -160,7 +170,7 @@ Put the limits into the plans that you already sell. An example with the numbers
 | Tokens per month | 10 million | 50 million |
 | Questions per user per day | 50 | 200 |
 | Documents | 100 | 1,000 |
-| AI cost if everything is used (Claude Opus 5.6) | about $49 | about $243 |
+| AI cost if everything is used (Claude Opus 5.6) | about $48 | about $240 |
 
 Compare the last row with the price of the plan. If Standard costs $99 a month, the AI alone can take half of it. It is better to find this out in a table than on an invoice.
 
@@ -176,6 +186,8 @@ Some decisions are not technical:
 
 ![The AI limits in the features of the Standard edition](/Images/Blog/llm-costs-05-plan-limits.png)
 
+The limits belong to the **AI assistant** feature. Clear it to sell a plan without the assistant, its documents and the usage report. Workflows that use AI continue to work.
+
 `0` means unlimited, and this is the default. Set a monthly limit before you give the assistant to your customers. A value for a single tenant replaces the value of its edition.
 
 One of our test users had already asked more than 50 questions that day. After we saved the limit, her next question was refused:
@@ -186,6 +198,8 @@ We raised the limit for this tenant to 200, and the same question was answered w
 
 The tables at the start of this post are from the usage report. The host sees all tenants and can open one of them to see its users, models and features. The administrator of a tenant sees the same for their own company, with the used part of the month. The tokens are reserved with a single update, as in the code above.
 
+The report also shows how many input tokens were read from the prompt cache and written to it. For Anthropic, the assistant marks its tools and its instructions for the cache, but not the messages of the conversation. In our screenshots, both columns are 0 because the generated data does not contain cached tokens.
+
 The report shows tokens and not prices, because your price depends on your contract. If you want an amount, a few lines are enough:
 
 ```csharp
@@ -193,15 +207,24 @@ var usage = await _usageReader.ReadTenantAsync(tenantId, fromUtc, toUtc);
 
 // prices: US dollars per million tokens, from your own contract
 var cost = usage.Models.Sum(model =>
-    model.InputTokens / 1_000_000m * prices[model.Key.ModelName].Input +
-    model.OutputTokens / 1_000_000m * prices[model.Key.ModelName].Output);
+{
+    var price = prices[model.Key.ModelName];
+    var normalInput = model.InputTokens - model.CachedInputTokens - model.CacheCreationInputTokens;
+
+    return (normalInput * price.Input +
+            model.CachedInputTokens * price.CacheRead +
+            model.CacheCreationInputTokens * price.CacheWrite +
+            model.OutputTokens * price.Output) / 1_000_000m;
+});
 ```
+
+`InputTokens` contains the tokens of the cache too, so the code subtracts them before it uses the normal price.
 
 Long conversations have a limit too. By default, the assistant sends the last 50 messages, including the results of its tools. A developer can lower this number with `MaxHistoryMessages`. The assistant then costs less and forgets earlier.
 
 ## What It Does Not Do
 
-- **It limits tokens, not money.** An output token costs five times as much as an input token in the prices above, but both count as one. If you change the model, check your limits again.
+- **It limits tokens, not money.** In the prices above, an output token costs five times as much as an input token, and a token from a prompt cache costs much less. All of them count as one. If you change the model, check your limits again.
 - **It can exceed the limit a little.** Nobody knows the length of an answer before it ends. The last answers of a month can go over the limit.
 - **It sends no warning before the limit.** The administrator of the tenant sees the used part on the report page, but gets no e-mail at 80%.
 - **It uses UTC.** For a customer in California, the new day starts in the afternoon.

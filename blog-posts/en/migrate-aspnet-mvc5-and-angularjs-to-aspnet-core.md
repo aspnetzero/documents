@@ -70,6 +70,7 @@ This is what the preview said about Acme.PhoneBook, a project with its own modul
 |---|---|
 | Files of your own, carried over | 27 |
 | Template files you changed, merged | 29 (13 settled automatically, 9 with conflicts) |
+| Configuration and project files of .NET Framework, translated or listed | 7 |
 | AngularJS files, for the page step | 16 |
 | Entity Framework 6 migrations, replaced by the database script | 6 |
 | Template files you never changed | 3,399 |
@@ -164,7 +165,9 @@ On the day itself, stop the old application, take a last backup, run the script 
 - **No side-by-side run.** The port is a branch that replaces the old solution. Old and new do not run together.
 - **No releases before 2.2.2** without help: for those, you give the clean templates yourself.
 
-Every step works on a git branch behind a backup tag. `aspnetzero-powertools upgrade rollback` undoes the last step, and running it again goes back further, until the MVC 5 solution is back.
+Every step works on a git branch behind a backup tag. `aspnetzero-powertools upgrade rollback --yes` undoes the last step, and running it again goes back further, until the MVC 5 solution is back. Without `--yes`, the command only shows what it would undo.
+
+A rollback discards your uncommitted changes. If you made commits of your own after the backup, such as resolved conflicts, it lists them and stops. Add `--force` only if you want to lose them too.
 
 ## When Something Else Is the Better Choice
 

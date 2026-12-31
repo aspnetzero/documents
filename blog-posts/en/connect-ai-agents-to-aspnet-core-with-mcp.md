@@ -232,7 +232,15 @@ public class SalaryAppService : AbpZeroTemplateAppServiceBase, ISalaryAppService
 
 A test in the template fails when a tool returns a text property with a name such as `Password`, `Secret`, `Token`, `ApiKey`, `ConnectionString` or `Credential`. Run it after you add a service.
 
-**Only reading.** Over MCP, ASP.NET Zero offers no method that changes data. A method with the `[AgentTool]` attribute can be used by the [in-app AI assistant](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet), which asks the user before it calls it. An external agent can not be asked, so the endpoint does not offer it. Lucas closes the ticket in the application.
+**Only reading, by default.** Over MCP, ASP.NET Zero does not offer a method that changes data unless you allow it. A method with the `[AgentTool]` attribute can be used by the [in-app AI assistant](https://aspnetzero.com/blog/ai-assistant-with-user-permissions-in-dotnet), which asks the user before it calls it. Your application can not ask anyone through an external agent, so the endpoint leaves the method out, and Lucas closes the ticket in the application.
+
+If you accept a change without this approval, allow it for that one method:
+
+```csharp
+[AgentTool(Description = "Closes a ticket.", AllowOverMcp = true)]
+```
+
+The permission of the user is still checked. A test in the template fails for each method that you allow, until you add it to the test as an exception. So nobody opens one by accident.
 
 **The rest of the rules:**
 
@@ -245,12 +253,12 @@ A test in the template fails when a tool returns a text property with a name suc
 
 ## What It Does Not Do
 
-- **No changes over MCP.** Agents can read. Creating, changing and deleting stay in the application and in the in-app assistant.
+- **No changes over MCP by default.** Agents can read. Creating, changing and deleting stay in the application and in the in-app assistant, except for the methods that you allow with `AllowOverMcp`.
 - **No list of connected agents.** There is no page where a user or an administrator sees or revokes agents. To stop the agents of a user at once, remove the permission or deactivate the user.
 - **A password change is not immediate.** The agent's access token works until it expires. Only its renewal is refused, after which the agent must sign in again.
 - **No two-factor authentication on this login page.** The login page of the `*.Web.Host` project does not support it, and it does not let a user change an expired password. Such a user can not connect an agent.
 - **Only tools.** No MCP resources or prompts.
-- **No protection against text in your data.** The model decides which tool to call, and the text of a ticket can influence that decision. Reading is the limit of the damage, which is one more reason the endpoint does not offer changes.
+- **No protection against text in your data.** The model decides which tool to call, and the text of a ticket can influence that decision. As long as you allow no changes, reading is the limit of the damage. Remember this before you set `AllowOverMcp`.
 
 ## When Something Else Is the Better Choice
 

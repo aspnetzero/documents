@@ -275,11 +275,13 @@ The model noticed it in all three questions that we tried. That is good, but it 
 
 ## Who Did It?
 
-A month later, somebody asks why ticket 1044 went to Daniel. Every tool call is in the audit log under the name of the user, like a call from a page. The difference is the custom data at the bottom:
+A month later, somebody asks why ticket 1044 went to Daniel. Every call to an application service is in the audit log under the name of the user, like a call from a page. The difference is the custom data at the bottom:
 
 ![The audit log shows the method, the values and that the call came from the assistant](/Images/Blog/ai-assistant-06-audit-log.png)
 
-The questions and the answers are not in this log. They are in the conversation, and only its owner sees that.
+The custom data also contains the id of the conversation. With this id, you find all calls that the assistant made in the same conversation, including the changes that Laura approved.
+
+The questions and the answers are not in this log. They are in the conversation, and only its owner sees that. Searches in the AI documents and calls to tool classes of your own are not in the log either. If such a class changes data, write the log entry yourself.
 
 ## Not Everything Needs a Chat
 

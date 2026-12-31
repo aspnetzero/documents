@@ -149,7 +149,7 @@ These are medians of ten runs on a laptop (Ryzen 9 5900HX, SQL Server 2025 Expre
 
 ## Three Tests That Demos Leave Out
 
-The languages were not the problem. We asked 16 questions in English, German, Turkish, Spanish and French about four English documents, divided into 24 small parts. The right part was always among the first three results. The problems were somewhere else.
+The languages were not the problem. We asked 16 questions in English, German, Turkish, Spanish and French about four English documents, divided into 24 small parts (500 characters). The right part was always among the first three results. The problems were somewhere else.
 
 ### 1. A Question Without an Answer
 
@@ -168,7 +168,7 @@ So the search can not decide whether an answer exists. The model has to do it, a
 
 We added the manual of the older CX-100. It has the same structure, but the error codes E03 and E04 have swapped meanings. On the CX-200, E03 means that the pump runs dry. On the CX-100, it means a blocked rotor.
 
-Then we made the parts smaller, 500 characters instead of 2,000. Small parts are cheaper to send. They also lose their context: 17 of the 24 parts of the two manuals no longer contained the name of the pump. For "What does error E03 mean on a CX-200?", the closest part came from the wrong manual.
+Then we used the small parts again, 500 characters instead of 2,000. Small parts are cheaper to send. They also lose their context: the CX-200 manual became 13 parts and the CX-100 manual 11, and 17 of these 24 parts did not contain the name of the pump. For "What does error E03 mean on a CX-200?", the closest part came from the wrong manual.
 
 Both manuals were among the results, so everything depended on one detail of the prompt:
 
