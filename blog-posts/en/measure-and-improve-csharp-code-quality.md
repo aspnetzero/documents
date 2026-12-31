@@ -326,6 +326,11 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with: { dotnet-version: 11.0.x }
+
+      # The ABP packages and Power Tools are on this feed
+      - run: dotnet nuget add source "$ASPNETZERO_NUGET_FEED" --name AspNetZero
+        env:
+          ASPNETZERO_NUGET_FEED: ${{ secrets.ASPNETZERO_NUGET_FEED }}
       - run: dotnet restore Acme.Helpdesk.Web.sln
 
       # Fails on one method that is too complex, and on the architecture tests
@@ -333,21 +338,19 @@ jobs:
       - run: dotnet test Acme.Helpdesk.Web.sln --no-build
 
       # Fails when the score of the whole solution falls
-      - run: dotnet tool install -g AspNetZero.PowerTools --add-source "$POWER_TOOLS_FEED"
-        env:
-          POWER_TOOLS_FEED: ${{ secrets.POWER_TOOLS_FEED }}
+      - run: dotnet tool install -g AspNetZero.PowerTools
       - run: aspnetzero-powertools quality analyze --quiet --fail-under 93.4 --format sarif,html --output artifacts
       - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: aspnet-core/artifacts/quality.sarif }
 ```
 
-The first part needs only the .NET SDK. It catches the single bad method. The second part catches the slow decline that no single rule sees. The last step shows the findings in the pull request. For private repositories, GitHub needs a Code Security license for that step.
+The first part needs no extra tool. It catches the single bad method. The second part catches the slow decline that no single rule sees. The last step shows the findings in the pull request. For private repositories, GitHub needs a Code Security license for that step.
 
 Two details depend on your project:
 
 - **The folder.** ASP.NET Zero has its solution files in `aspnet-core`. There are three of them, so each `dotnet` command has to name one. If your solution is in the root folder, remove the `defaults` block and `aspnet-core/` from the last line.
-- **The feed.** The Power Tools package is not on nuget.org. The address of its feed is in `aspnet-core/NuGet.Config`. It contains your license key, and the `.gitignore` file of the template keeps `NuGet.Config` out of the repository. Save the address as a repository secret, here `POWER_TOOLS_FEED`.
+- **The feed.** The ABP packages of the template and Power Tools are on the ASP.NET Zero feed, not on nuget.org. The address of the feed is in `aspnet-core/NuGet.Config`. It contains your license key, and the `.gitignore` file of the template keeps `NuGet.Config` out of the repository. Save the address as a repository secret, here `ASPNETZERO_NUGET_FEED`, and add the feed before the restore.
 
 Set the score to what you have today, and raise it when it gets better. We tried this command on our own machine with the two versions. The new code passed. The old code stopped the build with exit code 2:
 
